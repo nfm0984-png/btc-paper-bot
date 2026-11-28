@@ -70,8 +70,8 @@
     "val_windows": 399,
     "promoted_from": 8,
     "candidate": "v2.2_fair_value_gate+reversal_exit",
-    "metrics_updated_at": "2026-11-28T19:52:16Z",
-    "metrics_updated_at_pt": "Nov 28, 2026, 11:52 AM PT"
+    "metrics_updated_at": "2026-11-28T20:46:44Z",
+    "metrics_updated_at_pt": "Nov 28, 2026, 12:46 PM PT"
   },
   "plain_english": "Buys Yes/No when the 1-minute trend is clean, BTC is at least $40 from the strike, the ask is 35\u201375\u00a2, and 2\u201315 minutes remain in the window. Requires the 50-period EMA to agree. Requires the 5-minute trend to agree. Only buys when the spot-derived fair probability is at least the ask (no overpaying vs fair value). No extra chop filter. Sells early at the live Kalshi bid only when BTC breaks back through the strike and the 1m EMA 9/21 plus MACD both flip against the ticket. Otherwise holds to official settlement.",
   "last_promoted_at": "2026-11-27T23:55:39Z",
@@ -255,33 +255,33 @@
         "kind": "reader",
         "train": {
           "trade_count": 77,
-          "wins": 54,
-          "losses": 23,
-          "win_rate": 70.1,
-          "net_pnl": 47.37,
-          "profit_factor": 1.307,
-          "max_drawdown_pct": 19.2,
-          "ending_equity": 147.37
+          "wins": 53,
+          "losses": 24,
+          "win_rate": 68.8,
+          "net_pnl": 35.81,
+          "profit_factor": 1.222,
+          "max_drawdown_pct": 19.83,
+          "ending_equity": 135.81
         },
         "val": {
-          "trade_count": 34,
+          "trade_count": 33,
           "wins": 25,
-          "losses": 9,
-          "win_rate": 73.5,
-          "net_pnl": 33.24,
-          "profit_factor": 1.585,
-          "max_drawdown_pct": 9.22,
-          "ending_equity": 133.24
+          "losses": 8,
+          "win_rate": 75.8,
+          "net_pnl": 40.56,
+          "profit_factor": 1.819,
+          "max_drawdown_pct": 8.73,
+          "ending_equity": 140.56
         },
         "overall": {
-          "trade_count": 111,
-          "wins": 79,
+          "trade_count": 110,
+          "wins": 78,
           "losses": 32,
-          "win_rate": 71.2,
-          "net_pnl": 80.61,
-          "profit_factor": 1.382,
-          "max_drawdown_pct": 19.2,
-          "ending_equity": 180.61
+          "win_rate": 70.9,
+          "net_pnl": 76.37,
+          "profit_factor": 1.362,
+          "max_drawdown_pct": 19.83,
+          "ending_equity": 176.37
         }
       },
       {
@@ -722,24 +722,24 @@
     },
     "metrics": {
       "overall": {
-        "trade_count": 74,
-        "wins": 50,
+        "trade_count": 75,
+        "wins": 51,
         "losses": 24,
-        "win_rate": 67.6,
-        "net_pnl": 59.95,
-        "profit_factor": 1.345,
-        "max_drawdown_pct": 18.21,
-        "ending_equity": 159.95
+        "win_rate": 68.0,
+        "net_pnl": 64.93,
+        "profit_factor": 1.373,
+        "max_drawdown_pct": 17.55,
+        "ending_equity": 164.93
       },
       "train": {
-        "trade_count": 50,
-        "wins": 33,
+        "trade_count": 51,
+        "wins": 34,
         "losses": 17,
-        "win_rate": 66.0,
-        "net_pnl": 35.78,
-        "profit_factor": 1.293,
-        "max_drawdown_pct": 18.21,
-        "ending_equity": 135.78
+        "win_rate": 66.7,
+        "net_pnl": 40.76,
+        "profit_factor": 1.334,
+        "max_drawdown_pct": 17.55,
+        "ending_equity": 140.76
       },
       "val": {
         "trade_count": 24,
@@ -758,7 +758,7 @@
     "rules": "Buys the side BTC is on (Yes above the strike, No below) when BTC is at least $25 from the strike, the ask is 35\u201360\u00a2, and 2+ minutes remain. Scores the 1m EMA 9/21/50, MACD, RSI and the 5-minute trend to pick its conviction. The 15-minute trend must not point against the side. Spot-derived fair value must be at least the ask (no overpaying). Price must be on the trade\u2019s side of 1m VWAP. At most 1 ticket per 15-minute window and never the opposite side of a held ticket. Takes profit at the live Kalshi bid once it reaches 90\u00a2+ and 1m momentum stalls. Otherwise holds to official settlement.",
     "last_promoted_at": "2026-11-28T18:48:29Z",
     "last_promoted_at_pt": "Nov 28, 2026, 10:48 AM PT",
-    "metrics_updated_at": "2026-11-28T19:52:16Z",
-    "metrics_updated_at_pt": "Nov 28, 2026, 11:52 AM PT"
+    "metrics_updated_at": "2026-11-28T20:46:44Z",
+    "metrics_updated_at_pt": "Nov 28, 2026, 12:46 PM PT"
   }
 }
