@@ -70,8 +70,8 @@
     "val_windows": 399,
     "promoted_from": 11,
     "candidate": "chart_mtf",
-    "metrics_updated_at": "2026-11-29T12:57:27Z",
-    "metrics_updated_at_pt": "Nov 29, 2026, 4:57 AM PT"
+    "metrics_updated_at": "2026-11-29T14:03:45Z",
+    "metrics_updated_at_pt": "Nov 29, 2026, 6:03 AM PT"
   },
   "plain_english": "Buys Yes/No when the 1-minute trend is clean, BTC is at least $40 from the strike, the ask is 35\u201375\u00a2, and 2\u201315 minutes remain in the window. Requires the 50-period EMA to agree. Requires a multi-timeframe consensus (at least two of the 5-minute, 15-minute, and 1-hour charts agreeing). Only buys when the spot-derived fair probability is at least the ask (no overpaying vs fair value). No extra chop filter. Sells early at the live Kalshi bid only when BTC breaks back through the strike and the 1m EMA 9/21 plus MACD both flip against the ticket. Otherwise holds to official settlement.",
   "last_promoted_at": "2026-11-29T11:49:09Z",
@@ -700,10 +700,10 @@
   },
   "v1": {
     "label": "Version 1.2 \u00b7 Chart-Confirmed Active",
-    "version_n": 8,
+    "version_n": 9,
     "params": {
       "min_ask_cents": 35,
-      "max_ask_cents": 62,
+      "max_ask_cents": 65,
       "min_strike_gap_usd": 25.0,
       "min_mins_left": 2,
       "max_entries_per_window": 1,
@@ -721,43 +721,43 @@
     },
     "metrics": {
       "overall": {
-        "trade_count": 99,
-        "wins": 66,
-        "losses": 33,
-        "win_rate": 66.7,
-        "net_pnl": 57.99,
-        "profit_factor": 1.246,
-        "max_drawdown_pct": 27.49,
-        "ending_equity": 157.99
+        "trade_count": 130,
+        "wins": 92,
+        "losses": 38,
+        "win_rate": 70.8,
+        "net_pnl": 111.14,
+        "profit_factor": 1.407,
+        "max_drawdown_pct": 16.6,
+        "ending_equity": 211.14
       },
       "train": {
-        "trade_count": 69,
-        "wins": 45,
-        "losses": 24,
-        "win_rate": 65.2,
-        "net_pnl": 31.56,
-        "profit_factor": 1.183,
-        "max_drawdown_pct": 27.49,
-        "ending_equity": 131.56
+        "trade_count": 89,
+        "wins": 63,
+        "losses": 26,
+        "win_rate": 70.8,
+        "net_pnl": 82.02,
+        "profit_factor": 1.439,
+        "max_drawdown_pct": 16.6,
+        "ending_equity": 182.02
       },
       "val": {
-        "trade_count": 30,
-        "wins": 21,
-        "losses": 9,
-        "win_rate": 70.0,
-        "net_pnl": 26.43,
-        "profit_factor": 1.42,
-        "max_drawdown_pct": 17.04,
-        "ending_equity": 126.43
+        "trade_count": 41,
+        "wins": 29,
+        "losses": 12,
+        "win_rate": 70.7,
+        "net_pnl": 29.12,
+        "profit_factor": 1.337,
+        "max_drawdown_pct": 25.96,
+        "ending_equity": 129.12
       },
       "train_windows": 929,
       "val_windows": 399
     },
-    "candidate": "v1_vwap",
-    "rules": "Buys the side BTC is on (Yes above the strike, No below) when BTC is at least $25 from the strike, the ask is 35\u201362\u00a2, and 2+ minutes remain. Scores the 1m EMA 9/21/50, MACD, RSI and the 5-minute trend to pick its conviction. The 15-minute trend must not point against the side. Spot-derived fair value must be at least the ask (no overpaying). At most 1 ticket per 15-minute window and never the opposite side of a held ticket. Takes profit at the live Kalshi bid once it reaches 90\u00a2+ and 1m momentum stalls. Otherwise holds to official settlement.",
-    "last_promoted_at": "2026-11-29T10:52:33Z",
-    "last_promoted_at_pt": "Nov 29, 2026, 2:52 AM PT",
-    "metrics_updated_at": "2026-11-29T12:57:27Z",
-    "metrics_updated_at_pt": "Nov 29, 2026, 4:57 AM PT"
+    "candidate": "v1_max_ask_65",
+    "rules": "Buys the side BTC is on (Yes above the strike, No below) when BTC is at least $25 from the strike, the ask is 35\u201365\u00a2, and 2+ minutes remain. Scores the 1m EMA 9/21/50, MACD, RSI and the 5-minute trend to pick its conviction. The 15-minute trend must not point against the side. Spot-derived fair value must be at least the ask (no overpaying). At most 1 ticket per 15-minute window and never the opposite side of a held ticket. Takes profit at the live Kalshi bid once it reaches 90\u00a2+ and 1m momentum stalls. Otherwise holds to official settlement.",
+    "last_promoted_at": "2026-11-29T14:03:45Z",
+    "last_promoted_at_pt": "Nov 29, 2026, 6:03 AM PT",
+    "metrics_updated_at": "2026-11-29T14:03:45Z",
+    "metrics_updated_at_pt": "Nov 29, 2026, 6:03 AM PT"
   }
 }
