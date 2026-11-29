@@ -36,13 +36,16 @@ KALSHI_API = "https://api.elections.kalshi.com/trade-api/v2"
 KALSHI_MARKET_URL = "https://kalshi.com/markets/kxbtc15m/{ticker}"
 
 STARTING_BALANCE = 100.00
-# Flat conviction sizing: $4 normal, $6 strong, $8 top-conviction. No 2× press.
+# Flat band is $4–$8 per trade. No 2× press or martingale.
+# Version 1.2 still uses $4 / $6 / $8 by chart-conviction score.
+# Version 2.2 uses edge-weighted sizing: $4 when fair-value edge is under 8¢, $8 at 8¢ or more.
 # Every ticket’s total cost (contracts × price + taker fee) stays in [$4, $8].
 STAKE_NORMAL = 4.00
 STAKE_STRONG = 6.00
 STAKE_TOP = 8.00
 STAKE_MIN = 4.00
 STAKE_MAX = 8.00
+V2_EDGE_SIZE_THRESHOLD = 0.08  # 8¢
 PRESS_ENABLED = False
 STAKE = STAKE_NORMAL  # default / display alias
 SESSION_STARTING = 40.00
@@ -1407,20 +1410,43 @@ def grade_signal(
     return "normal", STAKE_NORMAL, notes
 
 
+def v2_edge_stake(edge: Optional[float]) -> float:
+    """V2.2 only: $4 when fair-value edge is under 8¢, $8 when it is 8¢ or more.
+
+    A missing edge is treated as thin and gets $4. Never returns $6 and never presses.
+    """
+    if edge is not None and float(edge) >= V2_EDGE_SIZE_THRESHOLD:
+        return STAKE_TOP
+    return STAKE_NORMAL
+
+
 def apply_strength(
     sig: Signal,
     ind: Optional[Indicators],
     trend: Optional[Indicators],
     btc_price: float,
     strike: Optional[float],
+    edge: Optional[float] = None,
 ) -> Signal:
-    grade, stake, notes = grade_signal(sig.side, sig.ask, ind, trend, btc_price, strike)
-    sig.strength = grade
+    # Chart-quality notes are kept for the log; the live V2.2 ticket size is
+    # set only by fair-value edge. Version 1.2 does not call this function.
+    _grade, _chart_stake, notes = grade_signal(sig.side, sig.ask, ind, trend, btc_price, strike)
+    stake = v2_edge_stake(edge)
+    sig.strength = "top" if stake >= STAKE_TOP else "normal"
     sig.base_stake = stake
-    if notes:
-        sig.reason = sig.reason + f" {grade.capitalize()} signal (${stake:.0f} ticket)" + (": " + "; ".join(notes) + "." if notes else ".")
+    if edge is not None:
+        edge_txt = f"{float(edge) * 100:+.0f}¢"
     else:
-        sig.reason = sig.reason + f" {grade.capitalize()} signal (${stake:.0f} ticket)."
+        edge_txt = "n/a"
+    thresh = V2_EDGE_SIZE_THRESHOLD * 100
+    size_why = (
+        f"Edge-weighted ${stake:.0f} ticket (spot-fair edge {edge_txt}; "
+        f"$4 under {thresh:.0f}¢, $8 at {thresh:.0f}¢+)"
+    )
+    if notes:
+        sig.reason = sig.reason + f" {size_why}. Chart notes: " + "; ".join(notes) + "."
+    else:
+        sig.reason = sig.reason + f" {size_why}."
     return sig
 
 
@@ -1604,6 +1630,7 @@ def make_signal(
         return apply_strength(
             Signal("BUY_YES", f"BUY YES @ {cents_label(yes_ask)}", reason, side="yes", ask=yes_ask, bid=yes_bid),
             ind_1m, ind_5m, btc_price, strike,
+            edge=edge,
         )
 
     if bear_ok and dist < 0:
@@ -1635,6 +1662,7 @@ def make_signal(
         return apply_strength(
             Signal("BUY_NO", f"BUY NO @ {cents_label(no_ask)}", reason, side="no", ask=no_ask, bid=no_bid),
             ind_1m, ind_5m, btc_price, strike,
+            edge=edge,
         )
 
     bits = []
@@ -1868,7 +1896,7 @@ def ensure_press_fields(book: dict) -> dict:
     if "press_stake" in book:
         book["press_stake"] = None
     book.setdefault("stake", STAKE)
-    book["next_stake_label"] = next_stake_label(False, None, book.get("cash"))
+    book["next_stake_label"] = next_stake_label(False, None, book.get("cash"), book_id=book.get("id"))
     return book
 
 
@@ -1899,7 +1927,14 @@ def apply_press_from_trade(press_next: bool, last_win_stake: Optional[float], tr
     return False, None
 
 
-def next_stake_label(press_next: bool = False, last_win_stake: Optional[float] = None, cash: Optional[float] = None) -> str:
+def next_stake_label(
+    press_next: bool = False,
+    last_win_stake: Optional[float] = None,
+    cash: Optional[float] = None,
+    book_id: Optional[str] = None,
+) -> str:
+    if book_id == "v2":
+        return "Next stake: $4 or $8 by fair-value edge (no press)"
     return "Next stake: $4–$8 flat (no press)"
 
 
@@ -2028,7 +2063,7 @@ def lift_race_bankroll(book: dict, target: float = RACE_STARTING) -> dict:
         except (TypeError, ValueError):
             pass
     book["next_stake_label"] = next_stake_label(
-        bool(book.get("press_next")), book.get("last_win_stake"), book.get("cash")
+        bool(book.get("press_next")), book.get("last_win_stake"), book.get("cash"), book_id=book.get("id")
     )
     return book
 
@@ -2488,8 +2523,8 @@ def run_backtest(
         "assumption_note": (
             "Each window is evaluated once, 1 minute after it opens, using the real Kalshi Yes/No "
             "quotes at that minute and Coinbase 1-minute / 5-minute / 15-minute / 1-hour BTC candles, "
-            "plus a spot-derived fair probability from realized 1-minute volatility. Trades use a $4–$8 "
-            "flat stake by signal strength (no 2× press) and the official quadratic taker fee. "
+            "plus a spot-derived fair probability from realized 1-minute volatility. Trades use Version 2's "
+            "$4 / $8 edge-weighted stake (no 2× press) and the official quadratic taker fee. "
             "When a full 15-minute Kalshi bid path is available, early take-profit and cut-loss rules "
             "are applied on that path; otherwise the ticket is held to official Yes/No settlement. "
             "The live bot can also enter later in a window (on a 5-minute scan) and uses live order-book "
@@ -3596,7 +3631,7 @@ def new_race_book(book_id: str, now: datetime, strategy_version: Optional[int] =
         "losses": 0,
         "trade_count": 0,
         "win_rate": None,
-        "next_stake_label": "Next stake: $4–$8 flat (no press)",
+        "next_stake_label": next_stake_label(book_id=book_id),
         "created_at": iso_utc(now),
         "events": [],
     }
@@ -3898,7 +3933,9 @@ def finalize_race_book(book: dict, yes_bid: Optional[float], no_bid: Optional[fl
     out["losses"] = stats["losses"]
     out["win_rate"] = stats["win_rate"]
     out["net_pnl"] = out["pnl"]
-    out["next_stake_label"] = next_stake_label(bool(book.get("press_next")), book.get("last_win_stake"), cash)
+    out["next_stake_label"] = next_stake_label(
+        bool(book.get("press_next")), book.get("last_win_stake"), cash, book_id=out.get("id") or book.get("id")
+    )
     out["updated_at"] = iso_utc(now)
     out["updated_at_pt"] = fmt_pt(now)
     return out
@@ -4208,10 +4245,11 @@ def rules_summary_from_params(p: StrategyParams) -> dict:
         "buy_no": no,
         "exits": exit_rules_text(p),
         "sizing": (
-            "Normal qualifying signal $4, strong $6, top-conviction $8 — flat $4–$8 per trade (no press). "
-            "Every ticket’s total cost, including the Kalshi taker fee, stays between $4 and $8. "
+            "Every ticket stays inside a flat $4–$8 band, including the Kalshi taker fee (no 2× press). "
+            "Version 2.2 sizes by fair-value edge only: $4 when the edge is under 8¢, $8 when it is 8¢ or more. "
+            "Version 1.2 still uses $4 / $6 / $8 by chart-conviction score. "
             "If cash is under $4 the book skips the trade. "
-            "The $100 race books, the archived 1-hour $40 run, and the ongoing $100 book each use the same flat sizing."
+            "The ongoing $100 book follows Version 2's edge-weighted sizing. Historical 2× PRESS badges stay in the log."
         ),
         "learning": (
             "Every hour a GitHub Action studies the last 7–14 days of settled 15-minute windows, walk-forward "
@@ -4226,7 +4264,8 @@ def rules_summary_from_params(p: StrategyParams) -> dict:
             "a 35¢–65¢ ask, a 15-minute trend that is not against it, and spot fair value ≥ ask all line up — at most one "
             "ticket per window and never the opposite side of a held ticket. "
             "Version 2.2 (Strict + Fair-Value Edge) follows the learned strategy config, takes at most one trade per window, "
-            "only when every trend, strike-gap, price, and fair-value filter passes. Both use flat $4–$8 sizing (no press)."
+            "only when every trend, strike-gap, price, and fair-value filter passes, and sizes $4 under 8¢ of fair-value edge "
+            "or $8 at 8¢ or more. Version 1.2 still uses $4 / $6 / $8 by chart conviction. No 2× press."
         ),
     }
 
@@ -4465,7 +4504,7 @@ def main() -> int:
         },
         "race_archive": state.get("race_archive") or [],
         "learning": load_existing_dashboard().get("learning"),
-        "fee_note": "Every paper trade uses Kalshi’s taker fee, ceil(0.07 × contracts × price × (1 − price)), rounded up to the next cent. The Head-to-Head $100 Race starts two books at $100 together (Race 2: Version 1.2 Chart-Confirmed Active vs Version 2.2 Strict + Fair-Value Edge; Race 1 is archived). Existing $40 race books are lifted to $100 by adding the cash delta, so prior trades and P&L stay accurate. The completed 1-hour $40 run and the ongoing $100 book stay in the Trades tab. All books use flat $4–$8 sizing by signal strength (no 2× press). Every ticket costs $4–$8 including fees.",
+        "fee_note": "Every paper trade uses Kalshi’s taker fee, ceil(0.07 × contracts × price × (1 − price)), rounded up to the next cent. The Head-to-Head $100 Race starts two books at $100 together (Race 2: Version 1.2 Chart-Confirmed Active vs Version 2.2 Strict + Fair-Value Edge; Race 1 is archived). Existing $40 race books are lifted to $100 by adding the cash delta, so prior trades and P&L stay accurate. The completed 1-hour $40 run and the ongoing $100 book stay in the Trades tab. Version 2.2 (and the ongoing $100 book) uses $4 or $8 by fair-value edge; Version 1.2 uses $4 / $6 / $8 by chart conviction. No 2× press. Every ticket costs $4–$8 including fees.",
         "rules_summary": rules_summary_from_params(params),
     }
     save_json(DASHBOARD_PATH, dashboard)

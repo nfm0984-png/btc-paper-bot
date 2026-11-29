@@ -31,6 +31,10 @@ from bot import (
     resolve_entry_stake,
     size_ticket,
     utc_now,
+    v2_edge_stake,
+    apply_strength,
+    Signal,
+    V2_EDGE_SIZE_THRESHOLD,
 )
 
 
@@ -109,6 +113,8 @@ def test_press_is_disabled_and_sizing_is_flat():
 
     assert next_stake_label(True, 16.0, 100) == "Next stake: $4–$8 flat (no press)"
     assert next_stake_label(False, None) == "Next stake: $4–$8 flat (no press)"
+    assert next_stake_label(book_id="v1") == "Next stake: $4–$8 flat (no press)"
+    assert next_stake_label(book_id="v2") == "Next stake: $4 or $8 by fair-value edge (no press)"
 
 
 def test_tickets_stay_in_4_to_8_across_prices():
@@ -229,10 +235,60 @@ def test_dedupe_open_then_closed_and_open_trade_records_stake():
     assert closed_t["pnl"] > 0
 
 
+
+def test_v2_edge_weighted_sizing_is_4_or_8():
+    assert V2_EDGE_SIZE_THRESHOLD == 0.08
+    assert v2_edge_stake(None) == STAKE_NORMAL
+    assert v2_edge_stake(0.0) == STAKE_NORMAL
+    assert v2_edge_stake(0.079) == STAKE_NORMAL
+    assert v2_edge_stake(0.03) == STAKE_NORMAL
+    assert v2_edge_stake(0.08) == STAKE_TOP
+    assert v2_edge_stake(0.11) == STAKE_TOP
+    assert v2_edge_stake(0.18) == STAKE_TOP
+
+    # A "top" chart score still gets $4 when the fair-value edge is thin.
+    strong_1m = ind(ema9=60300, ema21=60400, ema50=60450, rsi14=38, macd_hist=-12, close=60280)
+    strong_5m = ind(ema9=60340, ema21=60420, ready=True)
+    thin = apply_strength(
+        Signal("BUY_NO", "BUY NO @ 65¢", "test thin edge.", side="no", ask=0.65),
+        strong_1m, strong_5m, 60280, 60400, edge=0.04,
+    )
+    assert thin.base_stake == STAKE_NORMAL and thin.strength == "normal"
+    assert "Edge-weighted $4 ticket" in thin.reason
+    assert "+4¢" in thin.reason
+
+    fat = apply_strength(
+        Signal("BUY_NO", "BUY NO @ 65¢", "test real edge.", side="no", ask=0.65),
+        strong_1m, strong_5m, 60280, 60400, edge=0.14,
+    )
+    assert fat.base_stake == STAKE_TOP and fat.strength == "top"
+    assert "Edge-weighted $8 ticket" in fat.reason
+    assert "+14¢" in fat.reason
+
+    # Missing edge is conservative ($4), even on a strong chart.
+    missing = apply_strength(
+        Signal("BUY_NO", "BUY NO @ 65¢", "test missing edge.", side="no", ask=0.65),
+        strong_1m, strong_5m, 60280, 60400, edge=None,
+    )
+    assert missing.base_stake == STAKE_NORMAL
+    assert "n/a" in missing.reason
+
+    # Sized tickets still stay inside the $4–$8 band after fees.
+    for edge, target in ((0.03, 4.0), (0.08, 8.0), (0.18, 8.0)):
+        stake = v2_edge_stake(edge)
+        assert stake == target
+        sized = size_ticket(0.65, stake, cash=100)
+        assert sized is not None
+        contracts, cost, fee, total = sized
+        assert 4.0 - 1e-9 <= total <= 8.0 + 1e-9, (edge, total)
+        assert contracts >= 1
+
+
 if __name__ == "__main__":
     tests = [
         test_grade_normal_strong_top,
         test_press_is_disabled_and_sizing_is_flat,
+        test_v2_edge_weighted_sizing_is_4_or_8,
         test_tickets_stay_in_4_to_8_across_prices,
         test_lift_race_bankroll_preserves_pnl_and_trades,
         test_legacy_state_upgrades_without_reset,
