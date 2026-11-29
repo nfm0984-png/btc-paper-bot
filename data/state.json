@@ -3809,11 +3809,16 @@
       "t": 1795966776,
       "t_pt": "Nov 29, 2026, 7:39 AM PT",
       "equity": 94.1
+    },
+    {
+      "t": 1795966822,
+      "t_pt": "Nov 29, 2026, 7:40 AM PT",
+      "equity": 94.1
     }
   ],
   "created_at": "2026-11-26T18:33:31Z",
-  "updated_at": "2026-11-29T15:39:36Z",
-  "updated_at_pt": "Nov 29, 2026, 7:39 AM PT",
+  "updated_at": "2026-11-29T15:40:22Z",
+  "updated_at_pt": "Nov 29, 2026, 7:40 AM PT",
   "session": {
     "starting_balance": 40.0,
     "stake": 5.0,
@@ -4064,8 +4069,8 @@
         "reason": "Picked YES @ 49\u00a2 \u2014 BTC is +$29 above strike with 1m trending up & 5m trending up.",
         "kalshi_url": "https://kalshi.com/markets/kxbtc15m/kxbtc15m-26nov291045-45",
         "window_entry": 1,
-        "mark": 7.48,
-        "pnl": 1.89,
+        "mark": 9.57,
+        "pnl": 3.98,
         "pnl_kind": "unrealized",
         "book_id": "v1",
         "book_label": "Version 1.2"
@@ -4093,8 +4098,8 @@
           "reason": "Picked YES @ 49\u00a2 \u2014 BTC is +$29 above strike with 1m trending up & 5m trending up.",
           "kalshi_url": "https://kalshi.com/markets/kxbtc15m/kxbtc15m-26nov291045-45",
           "window_entry": 1,
-          "mark": 7.48,
-          "pnl": 1.89,
+          "mark": 9.57,
+          "pnl": 3.98,
           "pnl_kind": "unrealized",
           "book_id": "v1",
           "book_label": "Version 1.2"
@@ -5581,11 +5586,35 @@
           "book_id": "v1",
           "book_label": "Version 1.2",
           "open_count": 1
+        },
+        {
+          "t": "2026-11-29T15:40:22Z",
+          "t_pt": "Nov 29, 2026, 7:40 AM PT",
+          "ticker": "KXBTC15M-26NOV291045-45",
+          "close_time": "2026-11-29T15:45:00Z",
+          "close_time_pt": "Nov 29, 2026, 7:45 AM PT",
+          "window_label": "7:30 AM \u2013 7:45 AM PT",
+          "action": "HOLD",
+          "label": "WAIT \u2014 No tradable ask",
+          "reason": "Neither Yes nor No is in Version 1\u2019s 35\u00a2\u201365\u00a2 buy band, so it stands aside.",
+          "reason_full": "Neither Yes nor No is in Version 1\u2019s 35\u00a2\u201365\u00a2 buy band, so it stands aside.",
+          "btc_price": 59920.43,
+          "strike": 59861.7,
+          "yes_ask": 0.88,
+          "no_ask": 0.13,
+          "side": "yes",
+          "ask": null,
+          "contracts": 11,
+          "entry_price": 0.49,
+          "cash": 85.01,
+          "book_id": "v1",
+          "book_label": "Version 1.2",
+          "open_count": 1
         }
       ],
-      "equity": 92.49,
-      "pnl": -7.51,
-      "pnl_pct": -7.51,
+      "equity": 94.58,
+      "pnl": -5.42,
+      "pnl_pct": -5.42,
       "amount_bought": 33.99,
       "contracts_total": 67,
       "wins": 2,
@@ -5607,9 +5636,9 @@
         "Settled YES on KXBTC15M-26NOV290930-30: Settled YES at BTC 59621.76 vs strike 59575.09. PnL +5.08",
         "Opened YES 11x KXBTC15M-26NOV291045-45 @ 49\u00a2 (bought $5.59, $6 ticket, entry #1 in window)"
       ],
-      "net_pnl": -7.51,
-      "updated_at": "2026-11-29T15:39:36Z",
-      "updated_at_pt": "Nov 29, 2026, 7:39 AM PT"
+      "net_pnl": -5.42,
+      "updated_at": "2026-11-29T15:40:22Z",
+      "updated_at_pt": "Nov 29, 2026, 7:40 AM PT"
     },
     "v2": {
       "id": "v2",
@@ -6920,6 +6949,30 @@
           "book_id": "v2",
           "book_label": "Version 2.2",
           "open_count": 0
+        },
+        {
+          "t": "2026-11-29T15:40:22Z",
+          "t_pt": "Nov 29, 2026, 7:40 AM PT",
+          "ticker": "KXBTC15M-26NOV291045-45",
+          "close_time": "2026-11-29T15:45:00Z",
+          "close_time_pt": "Nov 29, 2026, 7:45 AM PT",
+          "window_label": "7:30 AM \u2013 7:45 AM PT",
+          "action": "WAIT",
+          "label": "WAIT \u2014 No Edge",
+          "reason": "70 strike, but Yes is already 88\u00a2 \u2014 too expensive (bot only buys 35\u00a2\u201375\u00a2).",
+          "reason_full": "70 strike, but Yes is already 88\u00a2 \u2014 too expensive (bot only buys 35\u00a2\u201375\u00a2).",
+          "btc_price": 59920.43,
+          "strike": 59861.7,
+          "yes_ask": 0.88,
+          "no_ask": 0.13,
+          "side": null,
+          "ask": null,
+          "contracts": null,
+          "entry_price": null,
+          "cash": 100.0,
+          "book_id": "v2",
+          "book_label": "Version 2.2",
+          "open_count": 0
         }
       ],
       "equity": 100.0,
@@ -6935,13 +6988,13 @@
       "created_at": "2026-11-29T11:35:26Z",
       "events": [],
       "net_pnl": 0.0,
-      "updated_at": "2026-11-29T15:39:36Z",
-      "updated_at_pt": "Nov 29, 2026, 7:39 AM PT"
+      "updated_at": "2026-11-29T15:40:22Z",
+      "updated_at_pt": "Nov 29, 2026, 7:40 AM PT"
     },
     "leader": "v2",
     "leader_label": "Version 2 ahead",
-    "leader_margin": 7.51,
-    "leader_text": "Version 2 ahead by +$7.51",
+    "leader_margin": 5.42,
+    "leader_text": "Version 2 ahead by +$5.42",
     "choice": {
       "v1": {
         "action": "HOLD",
@@ -6954,16 +7007,16 @@
       },
       "v2": {
         "action": "WAIT",
-        "label": "WAIT \u2014 No Trade",
-        "reason": "Choppy / no clean edge: price is above the strike, but the 1-minute trend/momentum is not cleanly bullish (RSI 49 is short of the 54 momentum mark); Yes ask 69\u00a2.",
+        "label": "WAIT \u2014 No Edge",
+        "reason": "70 strike, but Yes is already 88\u00a2 \u2014 too expensive (bot only buys 35\u00a2\u201375\u00a2).",
         "side": null,
         "ask": null,
         "strength": null,
         "base_stake": null
       }
     },
-    "updated_at": "2026-11-29T15:39:36Z",
-    "updated_at_pt": "Nov 29, 2026, 7:39 AM PT"
+    "updated_at": "2026-11-29T15:40:22Z",
+    "updated_at_pt": "Nov 29, 2026, 7:40 AM PT"
   },
   "race_archive": [
     {
