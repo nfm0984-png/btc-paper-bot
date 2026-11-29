@@ -1,16 +1,16 @@
 {
-  "start": "2026-11-24T11:00:00Z",
-  "end": "2026-11-29T10:45:00Z",
-  "start_pt": "Nov 24, 2026, 3:00 AM PT",
-  "end_pt": "Nov 29, 2026, 2:45 AM PT",
+  "start": "2026-11-24T11:15:00Z",
+  "end": "2026-11-29T11:00:00Z",
+  "start_pt": "Nov 24, 2026, 3:15 AM PT",
+  "end_pt": "Nov 29, 2026, 3:00 AM PT",
   "days": 5.0,
   "windows_scanned": 471,
   "windows_traded": 22,
   "windows_skipped": 449,
   "skip_reasons": {
-    "WAIT \u2014 Too close to strike": 306,
     "WAIT \u2014 No Edge": 19,
-    "WAIT \u2014 No Trade": 124
+    "WAIT \u2014 No Trade": 124,
+    "WAIT \u2014 Too close to strike": 306
   },
   "starting_balance": 100.0,
   "stake": 4.0,
@@ -27,11 +27,6 @@
   "gross_loss": 13.47,
   "net_pnl": 53.24,
   "equity_history": [
-    {
-      "t": 1795518060,
-      "t_pt": "Nov 24, 2026, 3:01 AM PT",
-      "equity": 100.0
-    },
     {
       "t": 1795518960,
       "t_pt": "Nov 24, 2026, 3:16 AM PT",
@@ -2381,6 +2376,11 @@
       "t": 1795948260,
       "t_pt": "Nov 29, 2026, 2:31 AM PT",
       "equity": 153.24
+    },
+    {
+      "t": 1795949160,
+      "t_pt": "Nov 29, 2026, 2:46 AM PT",
+      "equity": 153.24
     }
   ],
   "trades": [
@@ -2432,7 +2432,7 @@
       "expiration_value": 59545.72,
       "strike": 59403.91,
       "pnl": 3.03,
-      "reason_entry": "EMA 9 > 21 ($59,404 > $59,394); price above the 50-period EMA; MACD histogram is positive; RSI 65; 5-minute trend agrees. BTC +$55.37 vs the $59,403.91 strike, Yes ask 71\u00a2 \u2014 Buy Yes. Spot-fair edge +6\u00a2. Top signal ($8 ticket): MACD hist 8.1; RSI 65 in the heart of the bullish band; BTC $55 from the strike; 5-minute trend is clearly aligned ($56 EMA spread).",
+      "reason_entry": "EMA 9 > 21 ($59,404 > $59,394); price above the 50-period EMA; MACD histogram is positive; RSI 65; 5-minute trend agrees. BTC +$53.17 vs the $59,403.91 strike, Yes ask 71\u00a2 \u2014 Buy Yes. Spot-fair edge +6\u00a2. Top signal ($8 ticket): MACD hist 8.0; RSI 65 in the heart of the bullish band; BTC $53 from the strike; 5-minute trend is clearly aligned ($56 EMA spread).",
       "reason_exit": "Held to settlement: official result was YES (BTC 59545.72 vs strike 59403.91).",
       "kalshi_url": "https://kalshi.com/markets/kxbtc15m/kxbtc15m-26nov281200-00",
       "running_balance": 149.12,
@@ -2462,7 +2462,7 @@
       "expiration_value": 59730.66,
       "strike": 59931.32,
       "pnl": 1.77,
-      "reason_entry": "EMA 9 < 21 ($59,923 < $59,938); price below the 50-period EMA; MACD histogram is negative; RSI 33; 5-minute trend agrees. BTC $-48.19 vs the $59,931.32 strike, No ask 69\u00a2 \u2014 Buy No. Spot-fair edge +4\u00a2. Normal signal ($4 ticket): RSI 33 in the heart of the bearish band.",
+      "reason_entry": "EMA 9 < 21 ($59,923 < $59,938); price below the 50-period EMA; MACD histogram is negative; RSI 33; 5-minute trend agrees. BTC $-48.19 vs the $59,931.32 strike, No ask 69\u00a2 \u2014 Buy No. Spot-fair edge +5\u00a2. Normal signal ($4 ticket): RSI 33 in the heart of the bearish band.",
       "reason_exit": "Held to settlement: official result was NO (BTC 59730.66 vs strike 59931.32).",
       "kalshi_url": "https://kalshi.com/markets/kxbtc15m/kxbtc15m-26nov280015-15",
       "running_balance": 146.09,
@@ -2492,7 +2492,7 @@
       "expiration_value": 59903.97,
       "strike": 59949.53,
       "pnl": 3.13,
-      "reason_entry": "EMA 9 < 21 ($59,944 < $59,988); price below the 50-period EMA; MACD histogram is negative; RSI 26; 5-minute trend agrees. BTC $-56.41 vs the $59,949.53 strike, No ask 70\u00a2 \u2014 Buy No. Spot-fair edge +6\u00a2. Top signal ($8 ticket): EMA 9/21 spread $44; BTC $56 from the strike; 5-minute trend is clearly aligned ($22 EMA spread).",
+      "reason_entry": "EMA 9 < 21 ($59,944 < $59,988); price below the 50-period EMA; MACD histogram is negative; RSI 26; 5-minute trend agrees. BTC $-56.40 vs the $59,949.53 strike, No ask 70\u00a2 \u2014 Buy No. Spot-fair edge +6\u00a2. Top signal ($8 ticket): EMA 9/21 spread $44; BTC $56 from the strike; 5-minute trend is clearly aligned ($22 EMA spread).",
       "reason_exit": "Held to settlement: official result was NO (BTC 59903.97 vs strike 59949.53).",
       "kalshi_url": "https://kalshi.com/markets/kxbtc15m/kxbtc15m-26nov272200-00",
       "running_balance": 144.32,
@@ -2792,7 +2792,7 @@
       "expiration_value": 60134.42,
       "strike": 59829.48,
       "pnl": 2.65,
-      "reason_entry": "EMA 9 > 21 ($59,879 > $59,824); price above the 50-period EMA; MACD histogram is positive; RSI 62; 5-minute trend agrees. BTC +$123.75 vs the $59,829.48 strike, Yes ask 72\u00a2 \u2014 Buy Yes. Spot-fair edge +1\u00a2. Top signal ($8 ticket): EMA 9/21 spread $54; RSI 62 in the heart of the bullish band; BTC $124 from the strike; 5-minute trend is clearly aligned ($206 EMA spread).",
+      "reason_entry": "EMA 9 > 21 ($59,878 > $59,824); price above the 50-period EMA; MACD histogram is positive; RSI 62; 5-minute trend agrees. BTC +$121.32 vs the $59,829.48 strike, Yes ask 72\u00a2 \u2014 Buy Yes. Spot-fair edge +0\u00a2. Top signal ($8 ticket): EMA 9/21 spread $54; RSI 62 in the heart of the bullish band; BTC $121 from the strike; 5-minute trend is clearly aligned ($205 EMA spread).",
       "reason_exit": "Held to settlement: official result was YES (BTC 60134.42 vs strike 59829.48).",
       "kalshi_url": "https://kalshi.com/markets/kxbtc15m/kxbtc15m-26nov251430-30",
       "running_balance": 123.81,
@@ -3032,7 +3032,7 @@
       "expiration_value": 59443.46,
       "strike": 59678.02,
       "pnl": 5.36,
-      "reason_entry": "EMA 9 < 21 ($59,726 < $59,765); price below the 50-period EMA; MACD histogram is negative; RSI 40; 5-minute trend agrees. BTC $-69.79 vs the $59,678.02 strike, No ask 57\u00a2 \u2014 Buy No. Spot-fair edge +3\u00a2. Top signal ($8 ticket): EMA 9/21 spread $39; MACD hist 13.5; RSI 40 in the heart of the bearish band; BTC $70 from the strike; ask 57\u00a2 leaves upside; 5-minute trend is clearly aligned ($154 EMA spread).",
+      "reason_entry": "EMA 9 < 21 ($59,726 < $59,765); price below the 50-period EMA; MACD histogram is negative; RSI 39; 5-minute trend agrees. BTC $-69.79 vs the $59,678.02 strike, No ask 57\u00a2 \u2014 Buy No. Spot-fair edge +3\u00a2. Top signal ($8 ticket): EMA 9/21 spread $39; MACD hist 13.4; RSI 39 in the heart of the bearish band; BTC $70 from the strike; ask 57\u00a2 leaves upside; 5-minute trend is clearly aligned ($154 EMA spread).",
       "reason_exit": "Held to settlement: official result was NO (BTC 59443.46 vs strike 59678.02).",
       "kalshi_url": "https://kalshi.com/markets/kxbtc15m/kxbtc15m-26nov241115-15",
       "running_balance": 105.36,
@@ -3047,8 +3047,8 @@
   ],
   "assumption_note": "Each window is evaluated once, 1 minute after it opens, using the real Kalshi Yes/No quotes at that minute and Coinbase 1-minute / 5-minute / 15-minute / 1-hour BTC candles, plus a spot-derived fair probability from realized 1-minute volatility. Trades use a $4\u2013$8 flat stake by signal strength (no 2\u00d7 press) and the official quadratic taker fee. When a full 15-minute Kalshi bid path is available, early take-profit and cut-loss rules are applied on that path; otherwise the ticket is held to official Yes/No settlement. The live bot can also enter later in a window (on a 5-minute scan) and uses live order-book and taker-flow data as a market reader; those live-only prints are not in this backtest.",
   "fee_note": "Paper PnL includes Kalshi\u2019s taker fee: ceil(0.07 \u00d7 contracts \u00d7 price \u00d7 (1 \u2212 price)), rounded up to the next cent.",
-  "generated_at": "2026-11-29T10:59:38Z",
-  "generated_at_pt": "Nov 29, 2026, 2:59 AM PT",
+  "generated_at": "2026-11-29T11:04:37Z",
+  "generated_at_pt": "Nov 29, 2026, 3:04 AM PT",
   "candle_source_1m": "coinbase",
   "candle_source_5m": "coinbase",
   "candle_source_15m": "coinbase",
