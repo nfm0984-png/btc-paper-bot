@@ -1,15 +1,15 @@
 {
-  "start": "2026-11-24T11:45:00Z",
+  "start": "2026-11-24T12:00:00Z",
   "end": "2026-11-29T11:30:00Z",
-  "start_pt": "Nov 24, 2026, 3:45 AM PT",
+  "start_pt": "Nov 24, 2026, 4:00 AM PT",
   "end_pt": "Nov 29, 2026, 3:30 AM PT",
   "days": 5.0,
-  "windows_scanned": 471,
+  "windows_scanned": 470,
   "windows_traded": 23,
-  "windows_skipped": 448,
+  "windows_skipped": 447,
   "skip_reasons": {
-    "WAIT \u2014 Too close to strike": 306,
     "WAIT \u2014 No Trade": 124,
+    "WAIT \u2014 Too close to strike": 305,
     "WAIT \u2014 No Edge": 18
   },
   "starting_balance": 100.0,
@@ -27,11 +27,6 @@
   "gross_loss": 8.81,
   "net_pnl": 36.83,
   "equity_history": [
-    {
-      "t": 1795520760,
-      "t_pt": "Nov 24, 2026, 3:46 AM PT",
-      "equity": 100.0
-    },
     {
       "t": 1795521660,
       "t_pt": "Nov 24, 2026, 4:01 AM PT",
@@ -3077,8 +3072,8 @@
   ],
   "assumption_note": "Each window is evaluated once, 1 minute after it opens, using the real Kalshi Yes/No quotes at that minute and Coinbase 1-minute / 5-minute / 15-minute / 1-hour BTC candles, plus a spot-derived fair probability from realized 1-minute volatility. Trades use Version 2's $4 / $8 edge-weighted stake (no 2\u00d7 press) and the official quadratic taker fee. When a full 15-minute Kalshi bid path is available, early take-profit and cut-loss rules are applied on that path; otherwise the ticket is held to official Yes/No settlement. The live bot can also enter later in a window (on a 5-minute scan) and uses live order-book and taker-flow data as a market reader; those live-only prints are not in this backtest.",
   "fee_note": "Paper PnL includes Kalshi\u2019s taker fee: ceil(0.07 \u00d7 contracts \u00d7 price \u00d7 (1 \u2212 price)), rounded up to the next cent.",
-  "generated_at": "2026-11-29T11:40:27Z",
-  "generated_at_pt": "Nov 29, 2026, 3:40 AM PT",
+  "generated_at": "2026-11-29T11:45:26Z",
+  "generated_at_pt": "Nov 29, 2026, 3:45 AM PT",
   "candle_source_1m": "coinbase",
   "candle_source_5m": "coinbase",
   "candle_source_15m": "coinbase",
