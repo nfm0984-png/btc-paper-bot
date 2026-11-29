@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-11-29T07:50:14Z",
-  "generated_at_pt": "Nov 28, 2026, 11:50 PM PT",
+  "generated_at": "2026-11-29T07:55:14Z",
+  "generated_at_pt": "Nov 28, 2026, 11:55 PM PT",
   "series_ticker": "KXBTC15M",
   "price_source": "coinbase",
   "candle_source_1m": "coinbase",
@@ -13,47 +13,47 @@
         "tf": "1m",
         "bias": "down",
         "ready": true,
-        "ema9": 59428.18,
-        "ema21": 59449.48,
-        "ema50": 59453.54,
-        "rsi14": 31.88,
-        "macd_hist": -10.88,
-        "ema_slope": -27.78,
-        "vwap": 59477.75,
-        "vwap_dist": -86.8,
-        "atr": 21.33,
-        "momentum": -41.96,
-        "close": 59390.95
+        "ema9": 59376.29,
+        "ema21": 59412.38,
+        "ema50": 59435.12,
+        "rsi14": 30.84,
+        "macd_hist": -11.17,
+        "ema_slope": -27.04,
+        "vwap": 59459.39,
+        "vwap_dist": -104.4,
+        "atr": 21.7,
+        "momentum": 8.15,
+        "close": 59354.99
       },
       "5m": {
         "tf": "5m",
-        "bias": "up",
+        "bias": "down",
         "ready": true,
-        "ema9": 59446.67,
-        "ema21": 59438.13,
-        "ema50": 59392.28,
-        "rsi14": 44.83,
-        "macd_hist": -6.84,
-        "ema_slope": -12.7,
-        "vwap": 59466.5,
-        "vwap_dist": -75.55,
-        "atr": 58.1,
-        "momentum": -98.66,
-        "close": 59390.95
+        "ema9": 59428.34,
+        "ema21": 59430.57,
+        "ema50": 59390.82,
+        "rsi14": 40.85,
+        "macd_hist": -12.24,
+        "ema_slope": -34.04,
+        "vwap": 59451.24,
+        "vwap_dist": -96.25,
+        "atr": 58.5,
+        "momentum": -119.4,
+        "close": 59354.99
       },
       "15m": {
         "tf": "15m",
         "bias": "up",
         "ready": true,
-        "ema9": 59436.33,
-        "ema21": 59378.58,
-        "ema50": 59341.92,
+        "ema9": 59436.34,
+        "ema21": 59378.61,
+        "ema50": 59341.94,
         "rsi14": 57.66,
-        "macd_hist": 10.73,
+        "macd_hist": 10.72,
         "ema_slope": 30.29,
-        "vwap": 59359.82,
-        "vwap_dist": 93.7,
-        "atr": 104.22,
+        "vwap": 59359.71,
+        "vwap_dist": 93.81,
+        "atr": 105.75,
         "momentum": 50.68,
         "close": 59453.52
       },
@@ -61,21 +61,21 @@
         "tf": "1h",
         "bias": "down",
         "ready": true,
-        "ema9": 59336.69,
+        "ema9": 59336.81,
         "ema21": 59399.23,
-        "ema50": 59693.95,
-        "rsi14": 47.95,
-        "macd_hist": 54.09,
-        "ema_slope": 64.62,
-        "vwap": 59345.49,
-        "vwap_dist": 57.35,
-        "atr": 264.16,
-        "momentum": 165.39,
+        "ema50": 59693.79,
+        "rsi14": 47.94,
+        "macd_hist": 54.08,
+        "ema_slope": 64.51,
+        "vwap": 59344.16,
+        "vwap_dist": 58.68,
+        "atr": 267.66,
+        "momentum": 164.21,
         "close": 59402.84
       }
     },
     "consensus": {
-      "bias": "mixed",
+      "bias": "down",
       "ready": [
         "1m",
         "5m",
@@ -83,16 +83,16 @@
         "1h"
       ],
       "up": [
-        "5m",
         "15m"
       ],
       "down": [
         "1m",
+        "5m",
         "1h"
       ],
       "aligned": [
         "5m",
-        "15m"
+        "1h"
       ],
       "higher_ready": [
         "5m",
@@ -100,8 +100,8 @@
         "1h"
       ],
       "higher_agree": 2,
-      "score": 0,
-      "label": "Mixed / choppy"
+      "score": -2,
+      "label": "Bearish alignment"
     },
     "best_chart": "1m",
     "scorecard": {
@@ -726,25 +726,25 @@
       "best_reader": "spread \u22644\u00a2",
       "takeaway": "Best unseen chart is 1m (+$58.32, 88.5% WR on 26 trades). Best market-reader gate is spread \u22644\u00a2 (+$46.81). Best exit rule is hold to expiry (+$46.81, 88.9% WR on 18 trades) on 1328 windows with a full bid path."
     },
-    "fair_yes": 0.0275,
-    "fair_no": 0.9725,
-    "implied_yes": 0.11,
-    "yes_edge": -0.0825,
-    "no_edge": 0.0725,
-    "yes_bid": 0.1,
-    "yes_ask": 0.11,
-    "no_bid": 0.89,
-    "no_ask": 0.9,
-    "sigma_usd_per_sqrt_min": 17.18,
-    "minutes_left": 9.77,
+    "fair_yes": 0.01,
+    "fair_no": 0.99,
+    "implied_yes": 0.017,
+    "yes_edge": -0.007,
+    "no_edge": 0.006,
+    "yes_bid": 0.016,
+    "yes_ask": 0.017,
+    "no_bid": 0.983,
+    "no_ask": 0.984,
+    "sigma_usd_per_sqrt_min": 17.25,
+    "minutes_left": 4.77,
     "btc_book": {
-      "best_bid": 59400.0,
-      "best_ask": 59400.1,
+      "best_bid": 59365.8,
+      "best_ask": 59365.9,
       "spread": 0.09999999999854481,
-      "mid": 59400.05,
-      "bid_depth": 0.894,
-      "ask_depth": 5.443,
-      "imbalance": -0.7178,
+      "mid": 59365.850000000006,
+      "bid_depth": 1.737,
+      "ask_depth": 4.459,
+      "imbalance": -0.4393,
       "bias": "sell",
       "levels": 10,
       "source": "kraken"
@@ -752,23 +752,23 @@
     "btc_flow": {
       "source": "coinbase",
       "trades": 80,
-      "buy_volume": 0.065388,
-      "sell_volume": 0.16869,
-      "delta": -0.4413,
-      "bias": "sell"
+      "buy_volume": 0.25933,
+      "sell_volume": 0.238675,
+      "delta": 0.0415,
+      "bias": "neutral"
     },
     "btc_bias": "sell",
     "btc_spread_usd": 0.1,
     "kalshi_book": {
-      "yes_depth": 14152.63,
-      "no_depth": 15304.2,
-      "imbalance": -0.0391,
-      "bias": "neutral",
-      "yes_bid": 0.1,
-      "yes_ask": 0.11,
-      "spread": 0.01,
-      "spread_cents": 1.0,
-      "yes_levels": 20,
+      "yes_depth": 2594975.2,
+      "no_depth": 21893.48,
+      "imbalance": 0.9833,
+      "bias": "yes",
+      "yes_bid": 0.016,
+      "yes_ask": 0.017,
+      "spread": 0.001,
+      "spread_cents": 0.1,
+      "yes_levels": 8,
       "no_levels": 20,
       "ok": true
     },
@@ -781,12 +781,12 @@
     "note": "The dashboard polls Coinbase\u2019s public API every 20 seconds for a live BTC price and 1-minute indicators (CORS is open). Kalshi\u2019s public API blocks browser CORS, so contract quotes, the official Buy/Sell/Wait call, and paper-trade grading refresh with each GitHub Actions run (every 5 minutes)."
   },
   "live": {
-    "btc_price": 59374.51,
+    "btc_price": 59347.18,
     "strike": 59477.58,
-    "distance": -103.07,
+    "distance": -130.4,
     "call": "WAIT",
-    "call_label": "WAIT \u2014 No Trade",
-    "reason": "Choppy / no clean edge: price is below the strike, but the 1-minute trend/momentum is not cleanly bearish (5-minute trend is still up); Yes ask 11\u00a2.",
+    "call_label": "WAIT \u2014 No Edge",
+    "reason": "EMA 9 < 21 ($59,376 < $59,412); price below the 50-period EMA; MACD histogram is negative; RSI 31; 5-minute trend agrees. BTC $-130.40 vs the $59,477.58 strike, but No is already 98\u00a2 \u2014 too expensive (bot only buys 35\u00a2\u201375\u00a2).",
     "side": null,
     "ask": null,
     "bid": null,
@@ -801,76 +801,76 @@
       "open_time_pt": "Nov 28, 2026, 11:45 PM PT",
       "close_time": "2026-11-29T08:00:00Z",
       "close_time_pt": "Nov 29, 2026, 12:00 AM PT",
-      "remaining_sec": 586,
-      "yes_bid": 0.1,
-      "yes_ask": 0.11,
-      "no_bid": 0.89,
-      "no_ask": 0.9,
-      "last": 0.098,
-      "volume": 887514.88,
+      "remaining_sec": 286,
+      "yes_bid": 0.016,
+      "yes_ask": 0.017,
+      "no_bid": 0.983,
+      "no_ask": 0.984,
+      "last": 0.017,
+      "volume": 1947600.55,
       "result": null,
       "expiration_value": null,
       "kalshi_url": "https://kalshi.com/markets/kxbtc15m/kxbtc15m-26nov290300-00",
       "rules": "If the simple average of the sixty seconds of CF Benchmarks' BRTI before 3:00 AM EST on Nov 29, 2026 is at least the simple average of the sixty seconds of CF Benchmarks' BRTI before 2:45 AM EST on November 29, 2026, then the market resolves to Yes."
     },
     "indicators_1m": {
-      "ema9": 59428.18,
-      "ema21": 59449.48,
-      "ema50": 59453.54,
-      "rsi14": 31.88,
-      "macd_hist": -10.88,
-      "close": 59390.95,
+      "ema9": 59376.29,
+      "ema21": 59412.38,
+      "ema50": 59435.12,
+      "rsi14": 30.84,
+      "macd_hist": -11.17,
+      "close": 59354.99,
       "ready": true,
-      "ema_slope": -27.78,
-      "vwap": 59477.75,
-      "vwap_dist": -86.8,
-      "atr": 21.33,
-      "momentum": -41.96
+      "ema_slope": -27.04,
+      "vwap": 59459.39,
+      "vwap_dist": -104.4,
+      "atr": 21.7,
+      "momentum": 8.15
     },
     "indicators_5m": {
-      "ema9": 59446.67,
-      "ema21": 59438.13,
-      "ema50": 59392.28,
-      "rsi14": 44.83,
-      "macd_hist": -6.84,
-      "close": 59390.95,
+      "ema9": 59428.34,
+      "ema21": 59430.57,
+      "ema50": 59390.82,
+      "rsi14": 40.85,
+      "macd_hist": -12.24,
+      "close": 59354.99,
       "ready": true,
-      "ema_slope": -12.7,
-      "vwap": 59466.5,
-      "vwap_dist": -75.55,
-      "atr": 58.1,
-      "momentum": -98.66
+      "ema_slope": -34.04,
+      "vwap": 59451.24,
+      "vwap_dist": -96.25,
+      "atr": 58.5,
+      "momentum": -119.4
     },
     "indicators_15m": {
-      "ema9": 59436.33,
-      "ema21": 59378.58,
-      "ema50": 59341.92,
+      "ema9": 59436.34,
+      "ema21": 59378.61,
+      "ema50": 59341.94,
       "rsi14": 57.66,
-      "macd_hist": 10.73,
+      "macd_hist": 10.72,
       "close": 59453.52,
       "ready": true,
       "ema_slope": 30.29,
-      "vwap": 59359.82,
-      "vwap_dist": 93.7,
-      "atr": 104.22,
+      "vwap": 59359.71,
+      "vwap_dist": 93.81,
+      "atr": 105.75,
       "momentum": 50.68
     },
     "indicators_1h": {
-      "ema9": 59336.69,
+      "ema9": 59336.81,
       "ema21": 59399.23,
-      "ema50": 59693.95,
-      "rsi14": 47.95,
-      "macd_hist": 54.09,
+      "ema50": 59693.79,
+      "rsi14": 47.94,
+      "macd_hist": 54.08,
       "close": 59402.84,
       "ready": true,
-      "ema_slope": 64.62,
-      "vwap": 59345.49,
-      "vwap_dist": 57.35,
-      "atr": 264.16,
-      "momentum": 165.39
+      "ema_slope": 64.51,
+      "vwap": 59344.16,
+      "vwap_dist": 58.68,
+      "atr": 267.66,
+      "momentum": 164.21
     },
-    "last_1m_close": 59390.95,
-    "last_1m_time_pt": "Nov 28, 2026, 11:49 PM PT",
+    "last_1m_close": 59354.99,
+    "last_1m_time_pt": "Nov 28, 2026, 11:54 PM PT",
     "cash": 92.29,
     "equity": 92.29,
     "pnl": -7.71,
@@ -3703,6 +3703,11 @@
         "t": 1795938614,
         "t_pt": "Nov 28, 2026, 11:50 PM PT",
         "equity": 92.29
+      },
+      {
+        "t": 1795938914,
+        "t_pt": "Nov 28, 2026, 11:55 PM PT",
+        "equity": 92.29
       }
     ],
     "trades": [
@@ -4627,30 +4632,6 @@
         }
       ],
       "checks": [
-        {
-          "t": "2026-11-29T01:23:44Z",
-          "t_pt": "Nov 28, 2026, 5:23 PM PT",
-          "ticker": "KXBTC15M-26NOV282030-30",
-          "close_time": "2026-11-29T01:30:00Z",
-          "close_time_pt": "Nov 28, 2026, 5:30 PM PT",
-          "window_label": "5:15 PM \u2013 5:30 PM PT",
-          "action": "WAIT",
-          "label": "WAIT \u2014 No tradable ask",
-          "reason": "Neither Yes nor No is in Version 1\u2019s 35\u00a2\u201375\u00a2 buy band, so it stands aside.",
-          "reason_full": "Neither Yes nor No is in Version 1\u2019s 35\u00a2\u201375\u00a2 buy band, so it stands aside.",
-          "btc_price": 59085.66,
-          "strike": 59168.55,
-          "yes_ask": 0.078,
-          "no_ask": 0.923,
-          "side": null,
-          "ask": null,
-          "contracts": null,
-          "entry_price": null,
-          "cash": 87.76,
-          "book_id": "v1",
-          "book_label": "Version 1.2",
-          "open_count": 0
-        },
         {
           "t": "2026-11-29T01:24:29Z",
           "t_pt": "Nov 28, 2026, 5:24 PM PT",
@@ -6546,6 +6527,30 @@
           "book_id": "v1",
           "book_label": "Version 1.2",
           "open_count": 0
+        },
+        {
+          "t": "2026-11-29T07:55:14Z",
+          "t_pt": "Nov 28, 2026, 11:55 PM PT",
+          "ticker": "KXBTC15M-26NOV290300-00",
+          "close_time": "2026-11-29T08:00:00Z",
+          "close_time_pt": "Nov 29, 2026, 12:00 AM PT",
+          "window_label": "11:45 PM \u2013 12:00 AM PT",
+          "action": "WAIT",
+          "label": "WAIT \u2014 No tradable ask",
+          "reason": "Neither Yes nor No is in Version 1\u2019s 35\u00a2\u201362\u00a2 buy band, so it stands aside.",
+          "reason_full": "Neither Yes nor No is in Version 1\u2019s 35\u00a2\u201362\u00a2 buy band, so it stands aside.",
+          "btc_price": 59347.18,
+          "strike": 59477.58,
+          "yes_ask": 0.017,
+          "no_ask": 0.984,
+          "side": null,
+          "ask": null,
+          "contracts": null,
+          "entry_price": null,
+          "cash": 82.77,
+          "book_id": "v1",
+          "book_label": "Version 1.2",
+          "open_count": 0
         }
       ],
       "equity": 82.77,
@@ -6580,8 +6585,8 @@
         "Settled YES on KXBTC15M-26NOV290145-45: Settled NO at BTC 59461.35 vs strike 59471.43. PnL -7.87"
       ],
       "net_pnl": -17.23,
-      "updated_at": "2026-11-29T07:50:14Z",
-      "updated_at_pt": "Nov 28, 2026, 11:50 PM PT"
+      "updated_at": "2026-11-29T07:55:14Z",
+      "updated_at_pt": "Nov 28, 2026, 11:55 PM PT"
     },
     "v2": {
       "id": "v2",
@@ -6854,30 +6859,6 @@
         }
       ],
       "checks": [
-        {
-          "t": "2026-11-29T01:23:44Z",
-          "t_pt": "Nov 28, 2026, 5:23 PM PT",
-          "ticker": "KXBTC15M-26NOV282030-30",
-          "close_time": "2026-11-29T01:30:00Z",
-          "close_time_pt": "Nov 28, 2026, 5:30 PM PT",
-          "window_label": "5:15 PM \u2013 5:30 PM PT",
-          "action": "WAIT",
-          "label": "WAIT \u2014 No Edge",
-          "reason": "55 strike, but No is already 92\u00a2 \u2014 too expensive (bot only buys 35\u00a2\u201375\u00a2).",
-          "reason_full": "55 strike, but No is already 92\u00a2 \u2014 too expensive (bot only buys 35\u00a2\u201375\u00a2).",
-          "btc_price": 59085.66,
-          "strike": 59168.55,
-          "yes_ask": 0.078,
-          "no_ask": 0.923,
-          "side": null,
-          "ask": null,
-          "contracts": null,
-          "entry_price": null,
-          "cash": 112.16,
-          "book_id": "v2",
-          "book_label": "Version 2.2",
-          "open_count": 0
-        },
         {
           "t": "2026-11-29T01:24:29Z",
           "t_pt": "Nov 28, 2026, 5:24 PM PT",
@@ -8773,6 +8754,30 @@
           "book_id": "v2",
           "book_label": "Version 2.2",
           "open_count": 0
+        },
+        {
+          "t": "2026-11-29T07:55:14Z",
+          "t_pt": "Nov 28, 2026, 11:55 PM PT",
+          "ticker": "KXBTC15M-26NOV290300-00",
+          "close_time": "2026-11-29T08:00:00Z",
+          "close_time_pt": "Nov 29, 2026, 12:00 AM PT",
+          "window_label": "11:45 PM \u2013 12:00 AM PT",
+          "action": "WAIT",
+          "label": "WAIT \u2014 No Edge",
+          "reason": "58 strike, but No is already 98\u00a2 \u2014 too expensive (bot only buys 35\u00a2\u201375\u00a2).",
+          "reason_full": "58 strike, but No is already 98\u00a2 \u2014 too expensive (bot only buys 35\u00a2\u201375\u00a2).",
+          "btc_price": 59347.18,
+          "strike": 59477.58,
+          "yes_ask": 0.017,
+          "no_ask": 0.984,
+          "side": null,
+          "ask": null,
+          "contracts": null,
+          "entry_price": null,
+          "cash": 112.16,
+          "book_id": "v2",
+          "book_label": "Version 2.2",
+          "open_count": 0
         }
       ],
       "equity": 112.16,
@@ -8788,8 +8793,8 @@
       "created_at": "2026-11-28T00:04:13Z",
       "events": [],
       "net_pnl": 12.16,
-      "updated_at": "2026-11-29T07:50:14Z",
-      "updated_at_pt": "Nov 28, 2026, 11:50 PM PT"
+      "updated_at": "2026-11-29T07:55:14Z",
+      "updated_at_pt": "Nov 28, 2026, 11:55 PM PT"
     },
     "leader": "v2",
     "leader_label": "Version 2 ahead",
@@ -8807,16 +8812,16 @@
       },
       "v2": {
         "action": "WAIT",
-        "label": "WAIT \u2014 No Trade",
-        "reason": "Choppy / no clean edge: price is below the strike, but the 1-minute trend/momentum is not cleanly bearish (5-minute trend is still up); Yes ask 11\u00a2.",
+        "label": "WAIT \u2014 No Edge",
+        "reason": "58 strike, but No is already 98\u00a2 \u2014 too expensive (bot only buys 35\u00a2\u201375\u00a2).",
         "side": null,
         "ask": null,
         "strength": null,
         "base_stake": null
       }
     },
-    "updated_at": "2026-11-29T07:50:14Z",
-    "updated_at_pt": "Nov 28, 2026, 11:50 PM PT"
+    "updated_at": "2026-11-29T07:55:14Z",
+    "updated_at_pt": "Nov 28, 2026, 11:55 PM PT"
   },
   "backtest": {
     "start": "2026-11-24T08:00:00Z",
@@ -8825,27 +8830,27 @@
     "end_pt": "Nov 28, 2026, 11:45 PM PT",
     "days": 5.0,
     "windows_scanned": 471,
-    "windows_traded": 23,
-    "windows_skipped": 448,
+    "windows_traded": 24,
+    "windows_skipped": 447,
     "skip_reasons": {
       "WAIT \u2014 No Trade": 128,
-      "WAIT \u2014 Too close to strike": 301,
+      "WAIT \u2014 Too close to strike": 300,
       "WAIT \u2014 No Edge": 19
     },
     "starting_balance": 100.0,
     "stake": 4.0,
-    "ending_equity": 154.04,
-    "return_pct": 54.04,
-    "max_drawdown_pct": 6.72,
-    "trade_count": 23,
-    "wins": 20,
+    "ending_equity": 160.51,
+    "return_pct": 60.51,
+    "max_drawdown_pct": 6.35,
+    "trade_count": 24,
+    "wins": 21,
     "losses": 3,
-    "win_rate": 87.0,
-    "profit_factor": 5.01,
+    "win_rate": 87.5,
+    "profit_factor": 5.49,
     "profit_factor_note": null,
-    "gross_profit": 67.51,
+    "gross_profit": 73.98,
     "gross_loss": 13.47,
-    "net_pnl": 54.04,
+    "net_pnl": 60.51,
     "equity_history": [
       {
         "t": 1795507260,
@@ -8993,2214 +8998,2214 @@
         "equity": 104.92
       },
       {
-        "t": 1795533360,
-        "t_pt": "Nov 24, 2026, 7:16 AM PT",
-        "equity": 104.92
+        "t": 1795534204,
+        "t_pt": "Nov 24, 2026, 7:30 AM PT",
+        "equity": 111.39
       },
       {
         "t": 1795534260,
         "t_pt": "Nov 24, 2026, 7:31 AM PT",
-        "equity": 104.92
+        "equity": 111.39
       },
       {
         "t": 1795535160,
         "t_pt": "Nov 24, 2026, 7:46 AM PT",
-        "equity": 104.92
+        "equity": 111.39
       },
       {
         "t": 1795536905,
         "t_pt": "Nov 24, 2026, 8:15 AM PT",
-        "equity": 110.28
+        "equity": 116.75
       },
       {
         "t": 1795536960,
         "t_pt": "Nov 24, 2026, 8:16 AM PT",
-        "equity": 110.28
+        "equity": 116.75
       },
       {
         "t": 1795537860,
         "t_pt": "Nov 24, 2026, 8:31 AM PT",
-        "equity": 110.28
+        "equity": 116.75
       },
       {
         "t": 1795538760,
         "t_pt": "Nov 24, 2026, 8:46 AM PT",
-        "equity": 110.28
+        "equity": 116.75
       },
       {
         "t": 1795539660,
         "t_pt": "Nov 24, 2026, 9:01 AM PT",
-        "equity": 110.28
+        "equity": 116.75
       },
       {
         "t": 1795540560,
         "t_pt": "Nov 24, 2026, 9:16 AM PT",
-        "equity": 110.28
+        "equity": 116.75
       },
       {
         "t": 1795541460,
         "t_pt": "Nov 24, 2026, 9:31 AM PT",
-        "equity": 110.28
+        "equity": 116.75
       },
       {
         "t": 1795542360,
         "t_pt": "Nov 24, 2026, 9:46 AM PT",
-        "equity": 110.28
+        "equity": 116.75
       },
       {
         "t": 1795543260,
         "t_pt": "Nov 24, 2026, 10:01 AM PT",
-        "equity": 110.28
+        "equity": 116.75
       },
       {
         "t": 1795544160,
         "t_pt": "Nov 24, 2026, 10:16 AM PT",
-        "equity": 110.28
+        "equity": 116.75
       },
       {
         "t": 1795545060,
         "t_pt": "Nov 24, 2026, 10:31 AM PT",
-        "equity": 110.28
+        "equity": 116.75
       },
       {
         "t": 1795545960,
         "t_pt": "Nov 24, 2026, 10:46 AM PT",
-        "equity": 110.28
+        "equity": 116.75
       },
       {
         "t": 1795546860,
         "t_pt": "Nov 24, 2026, 11:01 AM PT",
-        "equity": 110.28
+        "equity": 116.75
       },
       {
         "t": 1795547760,
         "t_pt": "Nov 24, 2026, 11:16 AM PT",
-        "equity": 110.28
+        "equity": 116.75
       },
       {
         "t": 1795548660,
         "t_pt": "Nov 24, 2026, 11:31 AM PT",
-        "equity": 110.28
+        "equity": 116.75
       },
       {
         "t": 1795549560,
         "t_pt": "Nov 24, 2026, 11:46 AM PT",
-        "equity": 110.28
+        "equity": 116.75
       },
       {
         "t": 1795551304,
         "t_pt": "Nov 24, 2026, 12:15 PM PT",
-        "equity": 102.87
+        "equity": 109.34
       },
       {
         "t": 1795551360,
         "t_pt": "Nov 24, 2026, 12:16 PM PT",
-        "equity": 102.87
+        "equity": 109.34
       },
       {
         "t": 1795552260,
         "t_pt": "Nov 24, 2026, 12:31 PM PT",
-        "equity": 102.87
+        "equity": 109.34
       },
       {
         "t": 1795553160,
         "t_pt": "Nov 24, 2026, 12:46 PM PT",
-        "equity": 102.87
+        "equity": 109.34
       },
       {
         "t": 1795554060,
         "t_pt": "Nov 24, 2026, 1:01 PM PT",
-        "equity": 102.87
+        "equity": 109.34
       },
       {
         "t": 1795554960,
         "t_pt": "Nov 24, 2026, 1:16 PM PT",
-        "equity": 102.87
+        "equity": 109.34
       },
       {
         "t": 1795555860,
         "t_pt": "Nov 24, 2026, 1:31 PM PT",
-        "equity": 102.87
+        "equity": 109.34
       },
       {
         "t": 1795556760,
         "t_pt": "Nov 24, 2026, 1:46 PM PT",
-        "equity": 102.87
+        "equity": 109.34
       },
       {
         "t": 1795557660,
         "t_pt": "Nov 24, 2026, 2:01 PM PT",
-        "equity": 102.87
+        "equity": 109.34
       },
       {
         "t": 1795558560,
         "t_pt": "Nov 24, 2026, 2:16 PM PT",
-        "equity": 102.87
+        "equity": 109.34
       },
       {
         "t": 1795559460,
         "t_pt": "Nov 24, 2026, 2:31 PM PT",
-        "equity": 102.87
+        "equity": 109.34
       },
       {
         "t": 1795560360,
         "t_pt": "Nov 24, 2026, 2:46 PM PT",
-        "equity": 102.87
+        "equity": 109.34
       },
       {
         "t": 1795561260,
         "t_pt": "Nov 24, 2026, 3:01 PM PT",
-        "equity": 102.87
+        "equity": 109.34
       },
       {
         "t": 1795562160,
         "t_pt": "Nov 24, 2026, 3:16 PM PT",
-        "equity": 102.87
+        "equity": 109.34
       },
       {
         "t": 1795563060,
         "t_pt": "Nov 24, 2026, 3:31 PM PT",
-        "equity": 102.87
+        "equity": 109.34
       },
       {
         "t": 1795563960,
         "t_pt": "Nov 24, 2026, 3:46 PM PT",
-        "equity": 102.87
+        "equity": 109.34
       },
       {
         "t": 1795564860,
         "t_pt": "Nov 24, 2026, 4:01 PM PT",
-        "equity": 102.87
+        "equity": 109.34
       },
       {
         "t": 1795566604,
         "t_pt": "Nov 24, 2026, 4:30 PM PT",
-        "equity": 107.23
+        "equity": 113.7
       },
       {
         "t": 1795566660,
         "t_pt": "Nov 24, 2026, 4:31 PM PT",
-        "equity": 107.23
+        "equity": 113.7
       },
       {
         "t": 1795567560,
         "t_pt": "Nov 24, 2026, 4:46 PM PT",
-        "equity": 107.23
+        "equity": 113.7
       },
       {
         "t": 1795568460,
         "t_pt": "Nov 24, 2026, 5:01 PM PT",
-        "equity": 107.23
+        "equity": 113.7
       },
       {
         "t": 1795569360,
         "t_pt": "Nov 24, 2026, 5:16 PM PT",
-        "equity": 107.23
+        "equity": 113.7
       },
       {
         "t": 1795570260,
         "t_pt": "Nov 24, 2026, 5:31 PM PT",
-        "equity": 107.23
+        "equity": 113.7
       },
       {
         "t": 1795572004,
         "t_pt": "Nov 24, 2026, 6:00 PM PT",
-        "equity": 111.47
+        "equity": 117.94
       },
       {
         "t": 1795572060,
         "t_pt": "Nov 24, 2026, 6:01 PM PT",
-        "equity": 111.47
+        "equity": 117.94
       },
       {
         "t": 1795572960,
         "t_pt": "Nov 24, 2026, 6:16 PM PT",
-        "equity": 111.47
+        "equity": 117.94
       },
       {
         "t": 1795573860,
         "t_pt": "Nov 24, 2026, 6:31 PM PT",
-        "equity": 111.47
+        "equity": 117.94
       },
       {
         "t": 1795574760,
         "t_pt": "Nov 24, 2026, 6:46 PM PT",
-        "equity": 111.47
+        "equity": 117.94
       },
       {
         "t": 1795575660,
         "t_pt": "Nov 24, 2026, 7:01 PM PT",
-        "equity": 111.47
+        "equity": 117.94
       },
       {
         "t": 1795576560,
         "t_pt": "Nov 24, 2026, 7:16 PM PT",
-        "equity": 111.47
+        "equity": 117.94
       },
       {
         "t": 1795577460,
         "t_pt": "Nov 24, 2026, 7:31 PM PT",
-        "equity": 111.47
+        "equity": 117.94
       },
       {
         "t": 1795578360,
         "t_pt": "Nov 24, 2026, 7:46 PM PT",
-        "equity": 111.47
+        "equity": 117.94
       },
       {
         "t": 1795579260,
         "t_pt": "Nov 24, 2026, 8:01 PM PT",
-        "equity": 111.47
+        "equity": 117.94
       },
       {
         "t": 1795580160,
         "t_pt": "Nov 24, 2026, 8:16 PM PT",
-        "equity": 111.47
+        "equity": 117.94
       },
       {
         "t": 1795581904,
         "t_pt": "Nov 24, 2026, 8:45 PM PT",
-        "equity": 114.6
+        "equity": 121.07
       },
       {
         "t": 1795581960,
         "t_pt": "Nov 24, 2026, 8:46 PM PT",
-        "equity": 114.6
+        "equity": 121.07
       },
       {
         "t": 1795582860,
         "t_pt": "Nov 24, 2026, 9:01 PM PT",
-        "equity": 114.6
+        "equity": 121.07
       },
       {
         "t": 1795583760,
         "t_pt": "Nov 24, 2026, 9:16 PM PT",
-        "equity": 114.6
+        "equity": 121.07
       },
       {
         "t": 1795585504,
         "t_pt": "Nov 24, 2026, 9:45 PM PT",
-        "equity": 117.84
+        "equity": 124.31
       },
       {
         "t": 1795585560,
         "t_pt": "Nov 24, 2026, 9:46 PM PT",
-        "equity": 117.84
+        "equity": 124.31
       },
       {
         "t": 1795586460,
         "t_pt": "Nov 24, 2026, 10:01 PM PT",
-        "equity": 117.84
+        "equity": 124.31
       },
       {
         "t": 1795587360,
         "t_pt": "Nov 24, 2026, 10:16 PM PT",
-        "equity": 117.84
+        "equity": 124.31
       },
       {
         "t": 1795588260,
         "t_pt": "Nov 24, 2026, 10:31 PM PT",
-        "equity": 117.84
+        "equity": 124.31
       },
       {
         "t": 1795589160,
         "t_pt": "Nov 24, 2026, 10:46 PM PT",
-        "equity": 117.84
+        "equity": 124.31
       },
       {
         "t": 1795590060,
         "t_pt": "Nov 24, 2026, 11:01 PM PT",
-        "equity": 117.84
+        "equity": 124.31
       },
       {
         "t": 1795590960,
         "t_pt": "Nov 24, 2026, 11:16 PM PT",
-        "equity": 117.84
+        "equity": 124.31
       },
       {
         "t": 1795591860,
         "t_pt": "Nov 24, 2026, 11:31 PM PT",
-        "equity": 117.84
+        "equity": 124.31
       },
       {
         "t": 1795592760,
         "t_pt": "Nov 24, 2026, 11:46 PM PT",
-        "equity": 117.84
+        "equity": 124.31
       },
       {
         "t": 1795593660,
         "t_pt": "Nov 25, 2026, 12:01 AM PT",
-        "equity": 117.84
+        "equity": 124.31
       },
       {
         "t": 1795594560,
         "t_pt": "Nov 25, 2026, 12:16 AM PT",
-        "equity": 117.84
+        "equity": 124.31
       },
       {
         "t": 1795595460,
         "t_pt": "Nov 25, 2026, 12:31 AM PT",
-        "equity": 117.84
+        "equity": 124.31
       },
       {
         "t": 1795596360,
         "t_pt": "Nov 25, 2026, 12:46 AM PT",
-        "equity": 117.84
+        "equity": 124.31
       },
       {
         "t": 1795597260,
         "t_pt": "Nov 25, 2026, 1:01 AM PT",
-        "equity": 117.84
+        "equity": 124.31
       },
       {
         "t": 1795598160,
         "t_pt": "Nov 25, 2026, 1:16 AM PT",
-        "equity": 117.84
+        "equity": 124.31
       },
       {
         "t": 1795599060,
         "t_pt": "Nov 25, 2026, 1:31 AM PT",
-        "equity": 117.84
+        "equity": 124.31
       },
       {
         "t": 1795599960,
         "t_pt": "Nov 25, 2026, 1:46 AM PT",
-        "equity": 117.84
+        "equity": 124.31
       },
       {
         "t": 1795600860,
         "t_pt": "Nov 25, 2026, 2:01 AM PT",
-        "equity": 117.84
+        "equity": 124.31
       },
       {
         "t": 1795601760,
         "t_pt": "Nov 25, 2026, 2:16 AM PT",
-        "equity": 117.84
+        "equity": 124.31
       },
       {
         "t": 1795602660,
         "t_pt": "Nov 25, 2026, 2:31 AM PT",
-        "equity": 117.84
+        "equity": 124.31
       },
       {
         "t": 1795603560,
         "t_pt": "Nov 25, 2026, 2:46 AM PT",
-        "equity": 117.84
+        "equity": 124.31
       },
       {
         "t": 1795604460,
         "t_pt": "Nov 25, 2026, 3:01 AM PT",
-        "equity": 117.84
+        "equity": 124.31
       },
       {
         "t": 1795605360,
         "t_pt": "Nov 25, 2026, 3:16 AM PT",
-        "equity": 117.84
+        "equity": 124.31
       },
       {
         "t": 1795607104,
         "t_pt": "Nov 25, 2026, 3:45 AM PT",
-        "equity": 121.84
+        "equity": 128.31
       },
       {
         "t": 1795607160,
         "t_pt": "Nov 25, 2026, 3:46 AM PT",
-        "equity": 121.84
+        "equity": 128.31
       },
       {
         "t": 1795608060,
         "t_pt": "Nov 25, 2026, 4:01 AM PT",
-        "equity": 121.84
+        "equity": 128.31
       },
       {
         "t": 1795608960,
         "t_pt": "Nov 25, 2026, 4:16 AM PT",
-        "equity": 121.84
+        "equity": 128.31
       },
       {
         "t": 1795609860,
         "t_pt": "Nov 25, 2026, 4:31 AM PT",
-        "equity": 121.84
+        "equity": 128.31
       },
       {
         "t": 1795610760,
         "t_pt": "Nov 25, 2026, 4:46 AM PT",
-        "equity": 121.84
+        "equity": 128.31
       },
       {
         "t": 1795611660,
         "t_pt": "Nov 25, 2026, 5:01 AM PT",
-        "equity": 121.84
+        "equity": 128.31
       },
       {
         "t": 1795612560,
         "t_pt": "Nov 25, 2026, 5:16 AM PT",
-        "equity": 121.84
+        "equity": 128.31
       },
       {
         "t": 1795613460,
         "t_pt": "Nov 25, 2026, 5:31 AM PT",
-        "equity": 121.84
+        "equity": 128.31
       },
       {
         "t": 1795615204,
         "t_pt": "Nov 25, 2026, 6:00 AM PT",
-        "equity": 126.08
+        "equity": 132.55
       },
       {
         "t": 1795615260,
         "t_pt": "Nov 25, 2026, 6:01 AM PT",
-        "equity": 126.08
+        "equity": 132.55
       },
       {
         "t": 1795616160,
         "t_pt": "Nov 25, 2026, 6:16 AM PT",
-        "equity": 126.08
+        "equity": 132.55
       },
       {
         "t": 1795617060,
         "t_pt": "Nov 25, 2026, 6:31 AM PT",
-        "equity": 126.08
+        "equity": 132.55
       },
       {
         "t": 1795617960,
         "t_pt": "Nov 25, 2026, 6:46 AM PT",
-        "equity": 126.08
+        "equity": 132.55
       },
       {
         "t": 1795618860,
         "t_pt": "Nov 25, 2026, 7:01 AM PT",
-        "equity": 126.08
+        "equity": 132.55
       },
       {
         "t": 1795619760,
         "t_pt": "Nov 25, 2026, 7:16 AM PT",
-        "equity": 126.08
+        "equity": 132.55
       },
       {
         "t": 1795620660,
         "t_pt": "Nov 25, 2026, 7:31 AM PT",
-        "equity": 126.08
+        "equity": 132.55
       },
       {
         "t": 1795621560,
         "t_pt": "Nov 25, 2026, 7:46 AM PT",
-        "equity": 126.08
+        "equity": 132.55
       },
       {
         "t": 1795622460,
         "t_pt": "Nov 25, 2026, 8:01 AM PT",
-        "equity": 126.08
+        "equity": 132.55
       },
       {
         "t": 1795623360,
         "t_pt": "Nov 25, 2026, 8:16 AM PT",
-        "equity": 126.08
+        "equity": 132.55
       },
       {
         "t": 1795624260,
         "t_pt": "Nov 25, 2026, 8:31 AM PT",
-        "equity": 126.08
+        "equity": 132.55
       },
       {
         "t": 1795625160,
         "t_pt": "Nov 25, 2026, 8:46 AM PT",
-        "equity": 126.08
+        "equity": 132.55
       },
       {
         "t": 1795626060,
         "t_pt": "Nov 25, 2026, 9:01 AM PT",
-        "equity": 126.08
+        "equity": 132.55
       },
       {
         "t": 1795626960,
         "t_pt": "Nov 25, 2026, 9:16 AM PT",
-        "equity": 126.08
+        "equity": 132.55
       },
       {
         "t": 1795627860,
         "t_pt": "Nov 25, 2026, 9:31 AM PT",
-        "equity": 126.08
+        "equity": 132.55
       },
       {
         "t": 1795628760,
         "t_pt": "Nov 25, 2026, 9:46 AM PT",
-        "equity": 126.08
+        "equity": 132.55
       },
       {
         "t": 1795629660,
         "t_pt": "Nov 25, 2026, 10:01 AM PT",
-        "equity": 126.08
+        "equity": 132.55
       },
       {
         "t": 1795630560,
         "t_pt": "Nov 25, 2026, 10:16 AM PT",
-        "equity": 126.08
+        "equity": 132.55
       },
       {
         "t": 1795631460,
         "t_pt": "Nov 25, 2026, 10:31 AM PT",
-        "equity": 126.08
+        "equity": 132.55
       },
       {
         "t": 1795632360,
         "t_pt": "Nov 25, 2026, 10:46 AM PT",
-        "equity": 126.08
+        "equity": 132.55
       },
       {
         "t": 1795633260,
         "t_pt": "Nov 25, 2026, 11:01 AM PT",
-        "equity": 126.08
+        "equity": 132.55
       },
       {
         "t": 1795635004,
         "t_pt": "Nov 25, 2026, 11:30 AM PT",
-        "equity": 128.73
+        "equity": 135.2
       },
       {
         "t": 1795635060,
         "t_pt": "Nov 25, 2026, 11:31 AM PT",
-        "equity": 128.73
+        "equity": 135.2
       },
       {
         "t": 1795635960,
         "t_pt": "Nov 25, 2026, 11:46 AM PT",
-        "equity": 128.73
+        "equity": 135.2
       },
       {
         "t": 1795636860,
         "t_pt": "Nov 25, 2026, 12:01 PM PT",
-        "equity": 128.73
+        "equity": 135.2
       },
       {
         "t": 1795637760,
         "t_pt": "Nov 25, 2026, 12:16 PM PT",
-        "equity": 128.73
+        "equity": 135.2
       },
       {
         "t": 1795638660,
         "t_pt": "Nov 25, 2026, 12:31 PM PT",
-        "equity": 128.73
+        "equity": 135.2
       },
       {
         "t": 1795639560,
         "t_pt": "Nov 25, 2026, 12:46 PM PT",
-        "equity": 128.73
+        "equity": 135.2
       },
       {
         "t": 1795640460,
         "t_pt": "Nov 25, 2026, 1:01 PM PT",
-        "equity": 128.73
+        "equity": 135.2
       },
       {
         "t": 1795641360,
         "t_pt": "Nov 25, 2026, 1:16 PM PT",
-        "equity": 128.73
+        "equity": 135.2
       },
       {
         "t": 1795642260,
         "t_pt": "Nov 25, 2026, 1:31 PM PT",
-        "equity": 128.73
+        "equity": 135.2
       },
       {
         "t": 1795643160,
         "t_pt": "Nov 25, 2026, 1:46 PM PT",
-        "equity": 128.73
+        "equity": 135.2
       },
       {
         "t": 1795644060,
         "t_pt": "Nov 25, 2026, 2:01 PM PT",
-        "equity": 128.73
+        "equity": 135.2
       },
       {
         "t": 1795644960,
         "t_pt": "Nov 25, 2026, 2:16 PM PT",
-        "equity": 128.73
+        "equity": 135.2
       },
       {
         "t": 1795645860,
         "t_pt": "Nov 25, 2026, 2:31 PM PT",
-        "equity": 128.73
+        "equity": 135.2
       },
       {
         "t": 1795647604,
         "t_pt": "Nov 25, 2026, 3:00 PM PT",
-        "equity": 126.12
+        "equity": 132.59
       },
       {
         "t": 1795647660,
         "t_pt": "Nov 25, 2026, 3:01 PM PT",
-        "equity": 126.12
+        "equity": 132.59
       },
       {
         "t": 1795648560,
         "t_pt": "Nov 25, 2026, 3:16 PM PT",
-        "equity": 126.12
+        "equity": 132.59
       },
       {
         "t": 1795649460,
         "t_pt": "Nov 25, 2026, 3:31 PM PT",
-        "equity": 126.12
+        "equity": 132.59
       },
       {
         "t": 1795650360,
         "t_pt": "Nov 25, 2026, 3:46 PM PT",
-        "equity": 126.12
+        "equity": 132.59
       },
       {
         "t": 1795652104,
         "t_pt": "Nov 25, 2026, 4:15 PM PT",
-        "equity": 130.36
+        "equity": 136.83
       },
       {
         "t": 1795652160,
         "t_pt": "Nov 25, 2026, 4:16 PM PT",
-        "equity": 130.36
+        "equity": 136.83
       },
       {
         "t": 1795653060,
         "t_pt": "Nov 25, 2026, 4:31 PM PT",
-        "equity": 130.36
+        "equity": 136.83
       },
       {
         "t": 1795653960,
         "t_pt": "Nov 25, 2026, 4:46 PM PT",
-        "equity": 130.36
+        "equity": 136.83
       },
       {
         "t": 1795654860,
         "t_pt": "Nov 25, 2026, 5:01 PM PT",
-        "equity": 130.36
+        "equity": 136.83
       },
       {
         "t": 1795655760,
         "t_pt": "Nov 25, 2026, 5:16 PM PT",
-        "equity": 130.36
+        "equity": 136.83
       },
       {
         "t": 1795656660,
         "t_pt": "Nov 25, 2026, 5:31 PM PT",
-        "equity": 130.36
+        "equity": 136.83
       },
       {
         "t": 1795657560,
         "t_pt": "Nov 25, 2026, 5:46 PM PT",
-        "equity": 130.36
+        "equity": 136.83
       },
       {
         "t": 1795658460,
         "t_pt": "Nov 25, 2026, 6:01 PM PT",
-        "equity": 130.36
+        "equity": 136.83
       },
       {
         "t": 1795659360,
         "t_pt": "Nov 25, 2026, 6:16 PM PT",
-        "equity": 130.36
+        "equity": 136.83
       },
       {
         "t": 1795660260,
         "t_pt": "Nov 25, 2026, 6:31 PM PT",
-        "equity": 130.36
+        "equity": 136.83
       },
       {
         "t": 1795661160,
         "t_pt": "Nov 25, 2026, 6:46 PM PT",
-        "equity": 130.36
+        "equity": 136.83
       },
       {
         "t": 1795662060,
         "t_pt": "Nov 25, 2026, 7:01 PM PT",
-        "equity": 130.36
+        "equity": 136.83
       },
       {
         "t": 1795662960,
         "t_pt": "Nov 25, 2026, 7:16 PM PT",
-        "equity": 130.36
+        "equity": 136.83
       },
       {
         "t": 1795664704,
         "t_pt": "Nov 25, 2026, 7:45 PM PT",
-        "equity": 133.81
+        "equity": 140.28
       },
       {
         "t": 1795664760,
         "t_pt": "Nov 25, 2026, 7:46 PM PT",
-        "equity": 133.81
+        "equity": 140.28
       },
       {
         "t": 1795665660,
         "t_pt": "Nov 25, 2026, 8:01 PM PT",
-        "equity": 133.81
+        "equity": 140.28
       },
       {
         "t": 1795666560,
         "t_pt": "Nov 25, 2026, 8:16 PM PT",
-        "equity": 133.81
+        "equity": 140.28
       },
       {
         "t": 1795667460,
         "t_pt": "Nov 25, 2026, 8:31 PM PT",
-        "equity": 133.81
+        "equity": 140.28
       },
       {
         "t": 1795668360,
         "t_pt": "Nov 25, 2026, 8:46 PM PT",
-        "equity": 133.81
+        "equity": 140.28
       },
       {
         "t": 1795669260,
         "t_pt": "Nov 25, 2026, 9:01 PM PT",
-        "equity": 133.81
+        "equity": 140.28
       },
       {
         "t": 1795670160,
         "t_pt": "Nov 25, 2026, 9:16 PM PT",
-        "equity": 133.81
+        "equity": 140.28
       },
       {
         "t": 1795671060,
         "t_pt": "Nov 25, 2026, 9:31 PM PT",
-        "equity": 133.81
+        "equity": 140.28
       },
       {
         "t": 1795671960,
         "t_pt": "Nov 25, 2026, 9:46 PM PT",
-        "equity": 133.81
+        "equity": 140.28
       },
       {
         "t": 1795672860,
         "t_pt": "Nov 25, 2026, 10:01 PM PT",
-        "equity": 133.81
+        "equity": 140.28
       },
       {
         "t": 1795673760,
         "t_pt": "Nov 25, 2026, 10:16 PM PT",
-        "equity": 133.81
+        "equity": 140.28
       },
       {
         "t": 1795674660,
         "t_pt": "Nov 25, 2026, 10:31 PM PT",
-        "equity": 133.81
+        "equity": 140.28
       },
       {
         "t": 1795675560,
         "t_pt": "Nov 25, 2026, 10:46 PM PT",
-        "equity": 133.81
+        "equity": 140.28
       },
       {
         "t": 1795676460,
         "t_pt": "Nov 25, 2026, 11:01 PM PT",
-        "equity": 133.81
+        "equity": 140.28
       },
       {
         "t": 1795677360,
         "t_pt": "Nov 25, 2026, 11:16 PM PT",
-        "equity": 133.81
+        "equity": 140.28
       },
       {
         "t": 1795678260,
         "t_pt": "Nov 25, 2026, 11:31 PM PT",
-        "equity": 133.81
+        "equity": 140.28
       },
       {
         "t": 1795679160,
         "t_pt": "Nov 25, 2026, 11:46 PM PT",
-        "equity": 133.81
+        "equity": 140.28
       },
       {
         "t": 1795687260,
         "t_pt": "Nov 26, 2026, 2:01 AM PT",
-        "equity": 133.81
+        "equity": 140.28
       },
       {
         "t": 1795688160,
         "t_pt": "Nov 26, 2026, 2:16 AM PT",
-        "equity": 133.81
+        "equity": 140.28
       },
       {
         "t": 1795689060,
         "t_pt": "Nov 26, 2026, 2:31 AM PT",
-        "equity": 133.81
+        "equity": 140.28
       },
       {
         "t": 1795689960,
         "t_pt": "Nov 26, 2026, 2:46 AM PT",
-        "equity": 133.81
+        "equity": 140.28
       },
       {
         "t": 1795690860,
         "t_pt": "Nov 26, 2026, 3:01 AM PT",
-        "equity": 133.81
+        "equity": 140.28
       },
       {
         "t": 1795691760,
         "t_pt": "Nov 26, 2026, 3:16 AM PT",
-        "equity": 133.81
+        "equity": 140.28
       },
       {
         "t": 1795692660,
         "t_pt": "Nov 26, 2026, 3:31 AM PT",
-        "equity": 133.81
+        "equity": 140.28
       },
       {
         "t": 1795693560,
         "t_pt": "Nov 26, 2026, 3:46 AM PT",
-        "equity": 133.81
+        "equity": 140.28
       },
       {
         "t": 1795694460,
         "t_pt": "Nov 26, 2026, 4:01 AM PT",
-        "equity": 133.81
+        "equity": 140.28
       },
       {
         "t": 1795695360,
         "t_pt": "Nov 26, 2026, 4:16 AM PT",
-        "equity": 133.81
+        "equity": 140.28
       },
       {
         "t": 1795696260,
         "t_pt": "Nov 26, 2026, 4:31 AM PT",
-        "equity": 133.81
+        "equity": 140.28
       },
       {
         "t": 1795697160,
         "t_pt": "Nov 26, 2026, 4:46 AM PT",
-        "equity": 133.81
+        "equity": 140.28
       },
       {
         "t": 1795698060,
         "t_pt": "Nov 26, 2026, 5:01 AM PT",
-        "equity": 133.81
+        "equity": 140.28
       },
       {
         "t": 1795698960,
         "t_pt": "Nov 26, 2026, 5:16 AM PT",
-        "equity": 133.81
+        "equity": 140.28
       },
       {
         "t": 1795699860,
         "t_pt": "Nov 26, 2026, 5:31 AM PT",
-        "equity": 133.81
+        "equity": 140.28
       },
       {
         "t": 1795700760,
         "t_pt": "Nov 26, 2026, 5:46 AM PT",
-        "equity": 133.81
+        "equity": 140.28
       },
       {
         "t": 1795701660,
         "t_pt": "Nov 26, 2026, 6:01 AM PT",
-        "equity": 133.81
+        "equity": 140.28
       },
       {
         "t": 1795702560,
         "t_pt": "Nov 26, 2026, 6:16 AM PT",
-        "equity": 133.81
+        "equity": 140.28
       },
       {
         "t": 1795703460,
         "t_pt": "Nov 26, 2026, 6:31 AM PT",
-        "equity": 133.81
+        "equity": 140.28
       },
       {
         "t": 1795704360,
         "t_pt": "Nov 26, 2026, 6:46 AM PT",
-        "equity": 133.81
+        "equity": 140.28
       },
       {
         "t": 1795706105,
         "t_pt": "Nov 26, 2026, 7:15 AM PT",
-        "equity": 136.37
+        "equity": 142.84
       },
       {
         "t": 1795706160,
         "t_pt": "Nov 26, 2026, 7:16 AM PT",
-        "equity": 136.37
+        "equity": 142.84
       },
       {
         "t": 1795707060,
         "t_pt": "Nov 26, 2026, 7:31 AM PT",
-        "equity": 136.37
+        "equity": 142.84
       },
       {
         "t": 1795707960,
         "t_pt": "Nov 26, 2026, 7:46 AM PT",
-        "equity": 136.37
+        "equity": 142.84
       },
       {
         "t": 1795708860,
         "t_pt": "Nov 26, 2026, 8:01 AM PT",
-        "equity": 136.37
+        "equity": 142.84
       },
       {
         "t": 1795709760,
         "t_pt": "Nov 26, 2026, 8:16 AM PT",
-        "equity": 136.37
+        "equity": 142.84
       },
       {
         "t": 1795710660,
         "t_pt": "Nov 26, 2026, 8:31 AM PT",
-        "equity": 136.37
+        "equity": 142.84
       },
       {
         "t": 1795711560,
         "t_pt": "Nov 26, 2026, 8:46 AM PT",
-        "equity": 136.37
+        "equity": 142.84
       },
       {
         "t": 1795712460,
         "t_pt": "Nov 26, 2026, 9:01 AM PT",
-        "equity": 136.37
+        "equity": 142.84
       },
       {
         "t": 1795713360,
         "t_pt": "Nov 26, 2026, 9:16 AM PT",
-        "equity": 136.37
+        "equity": 142.84
       },
       {
         "t": 1795715105,
         "t_pt": "Nov 26, 2026, 9:45 AM PT",
-        "equity": 138.93
+        "equity": 145.4
       },
       {
         "t": 1795715160,
         "t_pt": "Nov 26, 2026, 9:46 AM PT",
-        "equity": 138.93
+        "equity": 145.4
       },
       {
         "t": 1795716060,
         "t_pt": "Nov 26, 2026, 10:01 AM PT",
-        "equity": 138.93
+        "equity": 145.4
       },
       {
         "t": 1795716960,
         "t_pt": "Nov 26, 2026, 10:16 AM PT",
-        "equity": 138.93
+        "equity": 145.4
       },
       {
         "t": 1795717860,
         "t_pt": "Nov 26, 2026, 10:31 AM PT",
-        "equity": 138.93
+        "equity": 145.4
       },
       {
         "t": 1795718760,
         "t_pt": "Nov 26, 2026, 10:46 AM PT",
-        "equity": 138.93
+        "equity": 145.4
       },
       {
         "t": 1795719660,
         "t_pt": "Nov 26, 2026, 11:01 AM PT",
-        "equity": 138.93
+        "equity": 145.4
       },
       {
         "t": 1795720560,
         "t_pt": "Nov 26, 2026, 11:16 AM PT",
-        "equity": 138.93
+        "equity": 145.4
       },
       {
         "t": 1795721460,
         "t_pt": "Nov 26, 2026, 11:31 AM PT",
-        "equity": 138.93
+        "equity": 145.4
       },
       {
         "t": 1795722360,
         "t_pt": "Nov 26, 2026, 11:46 AM PT",
-        "equity": 138.93
+        "equity": 145.4
       },
       {
         "t": 1795723260,
         "t_pt": "Nov 26, 2026, 12:01 PM PT",
-        "equity": 138.93
+        "equity": 145.4
       },
       {
         "t": 1795724160,
         "t_pt": "Nov 26, 2026, 12:16 PM PT",
-        "equity": 138.93
+        "equity": 145.4
       },
       {
         "t": 1795725060,
         "t_pt": "Nov 26, 2026, 12:31 PM PT",
-        "equity": 138.93
+        "equity": 145.4
       },
       {
         "t": 1795725960,
         "t_pt": "Nov 26, 2026, 12:46 PM PT",
-        "equity": 138.93
+        "equity": 145.4
       },
       {
         "t": 1795726860,
         "t_pt": "Nov 26, 2026, 1:01 PM PT",
-        "equity": 138.93
+        "equity": 145.4
       },
       {
         "t": 1795727760,
         "t_pt": "Nov 26, 2026, 1:16 PM PT",
-        "equity": 138.93
+        "equity": 145.4
       },
       {
         "t": 1795728660,
         "t_pt": "Nov 26, 2026, 1:31 PM PT",
-        "equity": 138.93
+        "equity": 145.4
       },
       {
         "t": 1795729560,
         "t_pt": "Nov 26, 2026, 1:46 PM PT",
-        "equity": 138.93
+        "equity": 145.4
       },
       {
         "t": 1795730460,
         "t_pt": "Nov 26, 2026, 2:01 PM PT",
-        "equity": 138.93
+        "equity": 145.4
       },
       {
         "t": 1795731360,
         "t_pt": "Nov 26, 2026, 2:16 PM PT",
-        "equity": 138.93
+        "equity": 145.4
       },
       {
         "t": 1795732260,
         "t_pt": "Nov 26, 2026, 2:31 PM PT",
-        "equity": 138.93
+        "equity": 145.4
       },
       {
         "t": 1795733160,
         "t_pt": "Nov 26, 2026, 2:46 PM PT",
-        "equity": 138.93
+        "equity": 145.4
       },
       {
         "t": 1795734905,
         "t_pt": "Nov 26, 2026, 3:15 PM PT",
-        "equity": 142.93
+        "equity": 149.4
       },
       {
         "t": 1795734960,
         "t_pt": "Nov 26, 2026, 3:16 PM PT",
-        "equity": 142.93
+        "equity": 149.4
       },
       {
         "t": 1795735860,
         "t_pt": "Nov 26, 2026, 3:31 PM PT",
-        "equity": 142.93
+        "equity": 149.4
       },
       {
         "t": 1795736760,
         "t_pt": "Nov 26, 2026, 3:46 PM PT",
-        "equity": 142.93
+        "equity": 149.4
       },
       {
         "t": 1795737660,
         "t_pt": "Nov 26, 2026, 4:01 PM PT",
-        "equity": 142.93
+        "equity": 149.4
       },
       {
         "t": 1795738560,
         "t_pt": "Nov 26, 2026, 4:16 PM PT",
-        "equity": 142.93
+        "equity": 149.4
       },
       {
         "t": 1795739460,
         "t_pt": "Nov 26, 2026, 4:31 PM PT",
-        "equity": 142.93
+        "equity": 149.4
       },
       {
         "t": 1795740360,
         "t_pt": "Nov 26, 2026, 4:46 PM PT",
-        "equity": 142.93
+        "equity": 149.4
       },
       {
         "t": 1795741260,
         "t_pt": "Nov 26, 2026, 5:01 PM PT",
-        "equity": 142.93
+        "equity": 149.4
       },
       {
         "t": 1795742160,
         "t_pt": "Nov 26, 2026, 5:16 PM PT",
-        "equity": 142.93
+        "equity": 149.4
       },
       {
         "t": 1795743060,
         "t_pt": "Nov 26, 2026, 5:31 PM PT",
-        "equity": 142.93
+        "equity": 149.4
       },
       {
         "t": 1795743960,
         "t_pt": "Nov 26, 2026, 5:46 PM PT",
-        "equity": 142.93
+        "equity": 149.4
       },
       {
         "t": 1795744860,
         "t_pt": "Nov 26, 2026, 6:01 PM PT",
-        "equity": 142.93
+        "equity": 149.4
       },
       {
         "t": 1795745760,
         "t_pt": "Nov 26, 2026, 6:16 PM PT",
-        "equity": 142.93
+        "equity": 149.4
       },
       {
         "t": 1795746660,
         "t_pt": "Nov 26, 2026, 6:31 PM PT",
-        "equity": 142.93
+        "equity": 149.4
       },
       {
         "t": 1795747560,
         "t_pt": "Nov 26, 2026, 6:46 PM PT",
-        "equity": 142.93
+        "equity": 149.4
       },
       {
         "t": 1795748460,
         "t_pt": "Nov 26, 2026, 7:01 PM PT",
-        "equity": 142.93
+        "equity": 149.4
       },
       {
         "t": 1795749360,
         "t_pt": "Nov 26, 2026, 7:16 PM PT",
-        "equity": 142.93
+        "equity": 149.4
       },
       {
         "t": 1795751105,
         "t_pt": "Nov 26, 2026, 7:45 PM PT",
-        "equity": 139.48
+        "equity": 145.95
       },
       {
         "t": 1795751160,
         "t_pt": "Nov 26, 2026, 7:46 PM PT",
-        "equity": 139.48
+        "equity": 145.95
       },
       {
         "t": 1795752060,
         "t_pt": "Nov 26, 2026, 8:01 PM PT",
-        "equity": 139.48
+        "equity": 145.95
       },
       {
         "t": 1795752960,
         "t_pt": "Nov 26, 2026, 8:16 PM PT",
-        "equity": 139.48
+        "equity": 145.95
       },
       {
         "t": 1795753860,
         "t_pt": "Nov 26, 2026, 8:31 PM PT",
-        "equity": 139.48
+        "equity": 145.95
       },
       {
         "t": 1795754760,
         "t_pt": "Nov 26, 2026, 8:46 PM PT",
-        "equity": 139.48
+        "equity": 145.95
       },
       {
         "t": 1795755660,
         "t_pt": "Nov 26, 2026, 9:01 PM PT",
-        "equity": 139.48
+        "equity": 145.95
       },
       {
         "t": 1795756560,
         "t_pt": "Nov 26, 2026, 9:16 PM PT",
-        "equity": 139.48
+        "equity": 145.95
       },
       {
         "t": 1795757460,
         "t_pt": "Nov 26, 2026, 9:31 PM PT",
-        "equity": 139.48
+        "equity": 145.95
       },
       {
         "t": 1795758360,
         "t_pt": "Nov 26, 2026, 9:46 PM PT",
-        "equity": 139.48
+        "equity": 145.95
       },
       {
         "t": 1795759260,
         "t_pt": "Nov 26, 2026, 10:01 PM PT",
-        "equity": 139.48
+        "equity": 145.95
       },
       {
         "t": 1795760160,
         "t_pt": "Nov 26, 2026, 10:16 PM PT",
-        "equity": 139.48
+        "equity": 145.95
       },
       {
         "t": 1795761060,
         "t_pt": "Nov 26, 2026, 10:31 PM PT",
-        "equity": 139.48
+        "equity": 145.95
       },
       {
         "t": 1795761960,
         "t_pt": "Nov 26, 2026, 10:46 PM PT",
-        "equity": 139.48
+        "equity": 145.95
       },
       {
         "t": 1795762860,
         "t_pt": "Nov 26, 2026, 11:01 PM PT",
-        "equity": 139.48
+        "equity": 145.95
       },
       {
         "t": 1795763760,
         "t_pt": "Nov 26, 2026, 11:16 PM PT",
-        "equity": 139.48
+        "equity": 145.95
       },
       {
         "t": 1795764660,
         "t_pt": "Nov 26, 2026, 11:31 PM PT",
-        "equity": 139.48
+        "equity": 145.95
       },
       {
         "t": 1795765560,
         "t_pt": "Nov 26, 2026, 11:46 PM PT",
-        "equity": 139.48
+        "equity": 145.95
       },
       {
         "t": 1795766460,
         "t_pt": "Nov 27, 2026, 12:01 AM PT",
-        "equity": 139.48
+        "equity": 145.95
       },
       {
         "t": 1795767360,
         "t_pt": "Nov 27, 2026, 12:16 AM PT",
-        "equity": 139.48
+        "equity": 145.95
       },
       {
         "t": 1795768260,
         "t_pt": "Nov 27, 2026, 12:31 AM PT",
-        "equity": 139.48
+        "equity": 145.95
       },
       {
         "t": 1795769160,
         "t_pt": "Nov 27, 2026, 12:46 AM PT",
-        "equity": 139.48
+        "equity": 145.95
       },
       {
         "t": 1795770060,
         "t_pt": "Nov 27, 2026, 1:01 AM PT",
-        "equity": 139.48
+        "equity": 145.95
       },
       {
         "t": 1795770960,
         "t_pt": "Nov 27, 2026, 1:16 AM PT",
-        "equity": 139.48
+        "equity": 145.95
       },
       {
         "t": 1795771860,
         "t_pt": "Nov 27, 2026, 1:31 AM PT",
-        "equity": 139.48
+        "equity": 145.95
       },
       {
         "t": 1795772760,
         "t_pt": "Nov 27, 2026, 1:46 AM PT",
-        "equity": 139.48
+        "equity": 145.95
       },
       {
         "t": 1795773660,
         "t_pt": "Nov 27, 2026, 2:01 AM PT",
-        "equity": 139.48
+        "equity": 145.95
       },
       {
         "t": 1795774560,
         "t_pt": "Nov 27, 2026, 2:16 AM PT",
-        "equity": 139.48
+        "equity": 145.95
       },
       {
         "t": 1795775460,
         "t_pt": "Nov 27, 2026, 2:31 AM PT",
-        "equity": 139.48
+        "equity": 145.95
       },
       {
         "t": 1795776360,
         "t_pt": "Nov 27, 2026, 2:46 AM PT",
-        "equity": 139.48
+        "equity": 145.95
       },
       {
         "t": 1795777260,
         "t_pt": "Nov 27, 2026, 3:01 AM PT",
-        "equity": 139.48
+        "equity": 145.95
       },
       {
         "t": 1795778160,
         "t_pt": "Nov 27, 2026, 3:16 AM PT",
-        "equity": 139.48
+        "equity": 145.95
       },
       {
         "t": 1795779060,
         "t_pt": "Nov 27, 2026, 3:31 AM PT",
-        "equity": 139.48
+        "equity": 145.95
       },
       {
         "t": 1795779960,
         "t_pt": "Nov 27, 2026, 3:46 AM PT",
-        "equity": 139.48
+        "equity": 145.95
       },
       {
         "t": 1795780860,
         "t_pt": "Nov 27, 2026, 4:01 AM PT",
-        "equity": 139.48
+        "equity": 145.95
       },
       {
         "t": 1795781760,
         "t_pt": "Nov 27, 2026, 4:16 AM PT",
-        "equity": 139.48
+        "equity": 145.95
       },
       {
         "t": 1795782660,
         "t_pt": "Nov 27, 2026, 4:31 AM PT",
-        "equity": 139.48
+        "equity": 145.95
       },
       {
         "t": 1795783560,
         "t_pt": "Nov 27, 2026, 4:46 AM PT",
-        "equity": 139.48
+        "equity": 145.95
       },
       {
         "t": 1795784460,
         "t_pt": "Nov 27, 2026, 5:01 AM PT",
-        "equity": 139.48
+        "equity": 145.95
       },
       {
         "t": 1795785360,
         "t_pt": "Nov 27, 2026, 5:16 AM PT",
-        "equity": 139.48
+        "equity": 145.95
       },
       {
         "t": 1795786260,
         "t_pt": "Nov 27, 2026, 5:31 AM PT",
-        "equity": 139.48
+        "equity": 145.95
       },
       {
         "t": 1795787160,
         "t_pt": "Nov 27, 2026, 5:46 AM PT",
-        "equity": 139.48
+        "equity": 145.95
       },
       {
         "t": 1795788060,
         "t_pt": "Nov 27, 2026, 6:01 AM PT",
-        "equity": 139.48
+        "equity": 145.95
       },
       {
         "t": 1795788960,
         "t_pt": "Nov 27, 2026, 6:16 AM PT",
-        "equity": 139.48
+        "equity": 145.95
       },
       {
         "t": 1795789860,
         "t_pt": "Nov 27, 2026, 6:31 AM PT",
-        "equity": 139.48
+        "equity": 145.95
       },
       {
         "t": 1795790760,
         "t_pt": "Nov 27, 2026, 6:46 AM PT",
-        "equity": 139.48
+        "equity": 145.95
       },
       {
         "t": 1795791660,
         "t_pt": "Nov 27, 2026, 7:01 AM PT",
-        "equity": 139.48
+        "equity": 145.95
       },
       {
         "t": 1795792560,
         "t_pt": "Nov 27, 2026, 7:16 AM PT",
-        "equity": 139.48
+        "equity": 145.95
       },
       {
         "t": 1795793460,
         "t_pt": "Nov 27, 2026, 7:31 AM PT",
-        "equity": 139.48
+        "equity": 145.95
       },
       {
         "t": 1795794360,
         "t_pt": "Nov 27, 2026, 7:46 AM PT",
-        "equity": 139.48
+        "equity": 145.95
       },
       {
         "t": 1795795260,
         "t_pt": "Nov 27, 2026, 8:01 AM PT",
-        "equity": 139.48
+        "equity": 145.95
       },
       {
         "t": 1795796160,
         "t_pt": "Nov 27, 2026, 8:16 AM PT",
-        "equity": 139.48
+        "equity": 145.95
       },
       {
         "t": 1795797060,
         "t_pt": "Nov 27, 2026, 8:31 AM PT",
-        "equity": 139.48
+        "equity": 145.95
       },
       {
         "t": 1795797960,
         "t_pt": "Nov 27, 2026, 8:46 AM PT",
-        "equity": 139.48
+        "equity": 145.95
       },
       {
         "t": 1795798860,
         "t_pt": "Nov 27, 2026, 9:01 AM PT",
-        "equity": 139.48
+        "equity": 145.95
       },
       {
         "t": 1795799760,
         "t_pt": "Nov 27, 2026, 9:16 AM PT",
-        "equity": 139.48
+        "equity": 145.95
       },
       {
         "t": 1795801505,
         "t_pt": "Nov 27, 2026, 9:45 AM PT",
-        "equity": 143.6
+        "equity": 150.07
       },
       {
         "t": 1795801560,
         "t_pt": "Nov 27, 2026, 9:46 AM PT",
-        "equity": 143.6
+        "equity": 150.07
       },
       {
         "t": 1795802460,
         "t_pt": "Nov 27, 2026, 10:01 AM PT",
-        "equity": 143.6
+        "equity": 150.07
       },
       {
         "t": 1795803360,
         "t_pt": "Nov 27, 2026, 10:16 AM PT",
-        "equity": 143.6
+        "equity": 150.07
       },
       {
         "t": 1795804260,
         "t_pt": "Nov 27, 2026, 10:31 AM PT",
-        "equity": 143.6
+        "equity": 150.07
       },
       {
         "t": 1795805160,
         "t_pt": "Nov 27, 2026, 10:46 AM PT",
-        "equity": 143.6
+        "equity": 150.07
       },
       {
         "t": 1795806060,
         "t_pt": "Nov 27, 2026, 11:01 AM PT",
-        "equity": 143.6
+        "equity": 150.07
       },
       {
         "t": 1795806960,
         "t_pt": "Nov 27, 2026, 11:16 AM PT",
-        "equity": 143.6
+        "equity": 150.07
       },
       {
         "t": 1795807860,
         "t_pt": "Nov 27, 2026, 11:31 AM PT",
-        "equity": 143.6
+        "equity": 150.07
       },
       {
         "t": 1795808760,
         "t_pt": "Nov 27, 2026, 11:46 AM PT",
-        "equity": 143.6
+        "equity": 150.07
       },
       {
         "t": 1795809660,
         "t_pt": "Nov 27, 2026, 12:01 PM PT",
-        "equity": 143.6
+        "equity": 150.07
       },
       {
         "t": 1795810560,
         "t_pt": "Nov 27, 2026, 12:16 PM PT",
-        "equity": 143.6
+        "equity": 150.07
       },
       {
         "t": 1795811460,
         "t_pt": "Nov 27, 2026, 12:31 PM PT",
-        "equity": 143.6
+        "equity": 150.07
       },
       {
         "t": 1795812360,
         "t_pt": "Nov 27, 2026, 12:46 PM PT",
-        "equity": 143.6
+        "equity": 150.07
       },
       {
         "t": 1795813260,
         "t_pt": "Nov 27, 2026, 1:01 PM PT",
-        "equity": 143.6
+        "equity": 150.07
       },
       {
         "t": 1795814160,
         "t_pt": "Nov 27, 2026, 1:16 PM PT",
-        "equity": 143.6
+        "equity": 150.07
       },
       {
         "t": 1795815060,
         "t_pt": "Nov 27, 2026, 1:31 PM PT",
-        "equity": 143.6
+        "equity": 150.07
       },
       {
         "t": 1795815960,
         "t_pt": "Nov 27, 2026, 1:46 PM PT",
-        "equity": 143.6
+        "equity": 150.07
       },
       {
         "t": 1795817705,
         "t_pt": "Nov 27, 2026, 2:15 PM PT",
-        "equity": 146.11
+        "equity": 152.58
       },
       {
         "t": 1795817760,
         "t_pt": "Nov 27, 2026, 2:16 PM PT",
-        "equity": 146.11
+        "equity": 152.58
       },
       {
         "t": 1795818660,
         "t_pt": "Nov 27, 2026, 2:31 PM PT",
-        "equity": 146.11
+        "equity": 152.58
       },
       {
         "t": 1795819560,
         "t_pt": "Nov 27, 2026, 2:46 PM PT",
-        "equity": 146.11
+        "equity": 152.58
       },
       {
         "t": 1795820460,
         "t_pt": "Nov 27, 2026, 3:01 PM PT",
-        "equity": 146.11
+        "equity": 152.58
       },
       {
         "t": 1795821360,
         "t_pt": "Nov 27, 2026, 3:16 PM PT",
-        "equity": 146.11
+        "equity": 152.58
       },
       {
         "t": 1795822260,
         "t_pt": "Nov 27, 2026, 3:31 PM PT",
-        "equity": 146.11
+        "equity": 152.58
       },
       {
         "t": 1795823160,
         "t_pt": "Nov 27, 2026, 3:46 PM PT",
-        "equity": 146.11
+        "equity": 152.58
       },
       {
         "t": 1795824060,
         "t_pt": "Nov 27, 2026, 4:01 PM PT",
-        "equity": 146.11
+        "equity": 152.58
       },
       {
         "t": 1795824960,
         "t_pt": "Nov 27, 2026, 4:16 PM PT",
-        "equity": 146.11
+        "equity": 152.58
       },
       {
         "t": 1795825860,
         "t_pt": "Nov 27, 2026, 4:31 PM PT",
-        "equity": 146.11
+        "equity": 152.58
       },
       {
         "t": 1795826760,
         "t_pt": "Nov 27, 2026, 4:46 PM PT",
-        "equity": 146.11
+        "equity": 152.58
       },
       {
         "t": 1795827660,
         "t_pt": "Nov 27, 2026, 5:01 PM PT",
-        "equity": 146.11
+        "equity": 152.58
       },
       {
         "t": 1795828560,
         "t_pt": "Nov 27, 2026, 5:16 PM PT",
-        "equity": 146.11
+        "equity": 152.58
       },
       {
         "t": 1795829460,
         "t_pt": "Nov 27, 2026, 5:31 PM PT",
-        "equity": 146.11
+        "equity": 152.58
       },
       {
         "t": 1795830360,
         "t_pt": "Nov 27, 2026, 5:46 PM PT",
-        "equity": 146.11
+        "equity": 152.58
       },
       {
         "t": 1795831260,
         "t_pt": "Nov 27, 2026, 6:01 PM PT",
-        "equity": 146.11
+        "equity": 152.58
       },
       {
         "t": 1795832160,
         "t_pt": "Nov 27, 2026, 6:16 PM PT",
-        "equity": 146.11
+        "equity": 152.58
       },
       {
         "t": 1795833060,
         "t_pt": "Nov 27, 2026, 6:31 PM PT",
-        "equity": 146.11
+        "equity": 152.58
       },
       {
         "t": 1795834805,
         "t_pt": "Nov 27, 2026, 7:00 PM PT",
-        "equity": 149.24
+        "equity": 155.71
       },
       {
         "t": 1795834860,
         "t_pt": "Nov 27, 2026, 7:01 PM PT",
-        "equity": 149.24
+        "equity": 155.71
       },
       {
         "t": 1795835760,
         "t_pt": "Nov 27, 2026, 7:16 PM PT",
-        "equity": 149.24
+        "equity": 155.71
       },
       {
         "t": 1795836660,
         "t_pt": "Nov 27, 2026, 7:31 PM PT",
-        "equity": 149.24
+        "equity": 155.71
       },
       {
         "t": 1795837560,
         "t_pt": "Nov 27, 2026, 7:46 PM PT",
-        "equity": 149.24
+        "equity": 155.71
       },
       {
         "t": 1795838460,
         "t_pt": "Nov 27, 2026, 8:01 PM PT",
-        "equity": 149.24
+        "equity": 155.71
       },
       {
         "t": 1795839360,
         "t_pt": "Nov 27, 2026, 8:16 PM PT",
-        "equity": 149.24
+        "equity": 155.71
       },
       {
         "t": 1795840260,
         "t_pt": "Nov 27, 2026, 8:31 PM PT",
-        "equity": 149.24
+        "equity": 155.71
       },
       {
         "t": 1795841160,
         "t_pt": "Nov 27, 2026, 8:46 PM PT",
-        "equity": 149.24
+        "equity": 155.71
       },
       {
         "t": 1795842905,
         "t_pt": "Nov 27, 2026, 9:15 PM PT",
-        "equity": 151.01
+        "equity": 157.48
       },
       {
         "t": 1795842960,
         "t_pt": "Nov 27, 2026, 9:16 PM PT",
-        "equity": 151.01
+        "equity": 157.48
       },
       {
         "t": 1795843860,
         "t_pt": "Nov 27, 2026, 9:31 PM PT",
-        "equity": 151.01
+        "equity": 157.48
       },
       {
         "t": 1795844760,
         "t_pt": "Nov 27, 2026, 9:46 PM PT",
-        "equity": 151.01
+        "equity": 157.48
       },
       {
         "t": 1795845660,
         "t_pt": "Nov 27, 2026, 10:01 PM PT",
-        "equity": 151.01
+        "equity": 157.48
       },
       {
         "t": 1795846560,
         "t_pt": "Nov 27, 2026, 10:16 PM PT",
-        "equity": 151.01
+        "equity": 157.48
       },
       {
         "t": 1795847460,
         "t_pt": "Nov 27, 2026, 10:31 PM PT",
-        "equity": 151.01
+        "equity": 157.48
       },
       {
         "t": 1795848360,
         "t_pt": "Nov 27, 2026, 10:46 PM PT",
-        "equity": 151.01
+        "equity": 157.48
       },
       {
         "t": 1795849260,
         "t_pt": "Nov 27, 2026, 11:01 PM PT",
-        "equity": 151.01
+        "equity": 157.48
       },
       {
         "t": 1795850160,
         "t_pt": "Nov 27, 2026, 11:16 PM PT",
-        "equity": 151.01
+        "equity": 157.48
       },
       {
         "t": 1795851060,
         "t_pt": "Nov 27, 2026, 11:31 PM PT",
-        "equity": 151.01
+        "equity": 157.48
       },
       {
         "t": 1795851960,
         "t_pt": "Nov 27, 2026, 11:46 PM PT",
-        "equity": 151.01
+        "equity": 157.48
       },
       {
         "t": 1795852860,
         "t_pt": "Nov 28, 2026, 12:01 AM PT",
-        "equity": 151.01
+        "equity": 157.48
       },
       {
         "t": 1795853760,
         "t_pt": "Nov 28, 2026, 12:16 AM PT",
-        "equity": 151.01
+        "equity": 157.48
       },
       {
         "t": 1795854660,
         "t_pt": "Nov 28, 2026, 12:31 AM PT",
-        "equity": 151.01
+        "equity": 157.48
       },
       {
         "t": 1795855560,
         "t_pt": "Nov 28, 2026, 12:46 AM PT",
-        "equity": 151.01
+        "equity": 157.48
       },
       {
         "t": 1795856460,
         "t_pt": "Nov 28, 2026, 1:01 AM PT",
-        "equity": 151.01
+        "equity": 157.48
       },
       {
         "t": 1795857360,
         "t_pt": "Nov 28, 2026, 1:16 AM PT",
-        "equity": 151.01
+        "equity": 157.48
       },
       {
         "t": 1795858260,
         "t_pt": "Nov 28, 2026, 1:31 AM PT",
-        "equity": 151.01
+        "equity": 157.48
       },
       {
         "t": 1795859160,
         "t_pt": "Nov 28, 2026, 1:46 AM PT",
-        "equity": 151.01
+        "equity": 157.48
       },
       {
         "t": 1795860060,
         "t_pt": "Nov 28, 2026, 2:01 AM PT",
-        "equity": 151.01
+        "equity": 157.48
       },
       {
         "t": 1795860960,
         "t_pt": "Nov 28, 2026, 2:16 AM PT",
-        "equity": 151.01
+        "equity": 157.48
       },
       {
         "t": 1795861860,
         "t_pt": "Nov 28, 2026, 2:31 AM PT",
-        "equity": 151.01
+        "equity": 157.48
       },
       {
         "t": 1795862760,
         "t_pt": "Nov 28, 2026, 2:46 AM PT",
-        "equity": 151.01
+        "equity": 157.48
       },
       {
         "t": 1795863660,
         "t_pt": "Nov 28, 2026, 3:01 AM PT",
-        "equity": 151.01
+        "equity": 157.48
       },
       {
         "t": 1795864560,
         "t_pt": "Nov 28, 2026, 3:16 AM PT",
-        "equity": 151.01
+        "equity": 157.48
       },
       {
         "t": 1795865460,
         "t_pt": "Nov 28, 2026, 3:31 AM PT",
-        "equity": 151.01
+        "equity": 157.48
       },
       {
         "t": 1795866360,
         "t_pt": "Nov 28, 2026, 3:46 AM PT",
-        "equity": 151.01
+        "equity": 157.48
       },
       {
         "t": 1795867260,
         "t_pt": "Nov 28, 2026, 4:01 AM PT",
-        "equity": 151.01
+        "equity": 157.48
       },
       {
         "t": 1795868160,
         "t_pt": "Nov 28, 2026, 4:16 AM PT",
-        "equity": 151.01
+        "equity": 157.48
       },
       {
         "t": 1795869060,
         "t_pt": "Nov 28, 2026, 4:31 AM PT",
-        "equity": 151.01
+        "equity": 157.48
       },
       {
         "t": 1795869960,
         "t_pt": "Nov 28, 2026, 4:46 AM PT",
-        "equity": 151.01
+        "equity": 157.48
       },
       {
         "t": 1795870860,
         "t_pt": "Nov 28, 2026, 5:01 AM PT",
-        "equity": 151.01
+        "equity": 157.48
       },
       {
         "t": 1795871760,
         "t_pt": "Nov 28, 2026, 5:16 AM PT",
-        "equity": 151.01
+        "equity": 157.48
       },
       {
         "t": 1795872660,
         "t_pt": "Nov 28, 2026, 5:31 AM PT",
-        "equity": 151.01
+        "equity": 157.48
       },
       {
         "t": 1795873560,
         "t_pt": "Nov 28, 2026, 5:46 AM PT",
-        "equity": 151.01
+        "equity": 157.48
       },
       {
         "t": 1795874460,
         "t_pt": "Nov 28, 2026, 6:01 AM PT",
-        "equity": 151.01
+        "equity": 157.48
       },
       {
         "t": 1795875360,
         "t_pt": "Nov 28, 2026, 6:16 AM PT",
-        "equity": 151.01
+        "equity": 157.48
       },
       {
         "t": 1795876260,
         "t_pt": "Nov 28, 2026, 6:31 AM PT",
-        "equity": 151.01
+        "equity": 157.48
       },
       {
         "t": 1795877160,
         "t_pt": "Nov 28, 2026, 6:46 AM PT",
-        "equity": 151.01
+        "equity": 157.48
       },
       {
         "t": 1795878060,
         "t_pt": "Nov 28, 2026, 7:01 AM PT",
-        "equity": 151.01
+        "equity": 157.48
       },
       {
         "t": 1795878960,
         "t_pt": "Nov 28, 2026, 7:16 AM PT",
-        "equity": 151.01
+        "equity": 157.48
       },
       {
         "t": 1795879860,
         "t_pt": "Nov 28, 2026, 7:31 AM PT",
-        "equity": 151.01
+        "equity": 157.48
       },
       {
         "t": 1795880760,
         "t_pt": "Nov 28, 2026, 7:46 AM PT",
-        "equity": 151.01
+        "equity": 157.48
       },
       {
         "t": 1795881660,
         "t_pt": "Nov 28, 2026, 8:01 AM PT",
-        "equity": 151.01
+        "equity": 157.48
       },
       {
         "t": 1795882560,
         "t_pt": "Nov 28, 2026, 8:16 AM PT",
-        "equity": 151.01
+        "equity": 157.48
       },
       {
         "t": 1795883460,
         "t_pt": "Nov 28, 2026, 8:31 AM PT",
-        "equity": 151.01
+        "equity": 157.48
       },
       {
         "t": 1795885205,
         "t_pt": "Nov 28, 2026, 9:00 AM PT",
-        "equity": 154.04
+        "equity": 160.51
       },
       {
         "t": 1795885260,
         "t_pt": "Nov 28, 2026, 9:01 AM PT",
-        "equity": 154.04
+        "equity": 160.51
       },
       {
         "t": 1795886160,
         "t_pt": "Nov 28, 2026, 9:16 AM PT",
-        "equity": 154.04
+        "equity": 160.51
       },
       {
         "t": 1795887060,
         "t_pt": "Nov 28, 2026, 9:31 AM PT",
-        "equity": 154.04
+        "equity": 160.51
       },
       {
         "t": 1795887960,
         "t_pt": "Nov 28, 2026, 9:46 AM PT",
-        "equity": 154.04
+        "equity": 160.51
       },
       {
         "t": 1795888860,
         "t_pt": "Nov 28, 2026, 10:01 AM PT",
-        "equity": 154.04
+        "equity": 160.51
       },
       {
         "t": 1795889760,
         "t_pt": "Nov 28, 2026, 10:16 AM PT",
-        "equity": 154.04
+        "equity": 160.51
       },
       {
         "t": 1795890660,
         "t_pt": "Nov 28, 2026, 10:31 AM PT",
-        "equity": 154.04
+        "equity": 160.51
       },
       {
         "t": 1795891560,
         "t_pt": "Nov 28, 2026, 10:46 AM PT",
-        "equity": 154.04
+        "equity": 160.51
       },
       {
         "t": 1795892460,
         "t_pt": "Nov 28, 2026, 11:01 AM PT",
-        "equity": 154.04
+        "equity": 160.51
       },
       {
         "t": 1795893360,
         "t_pt": "Nov 28, 2026, 11:16 AM PT",
-        "equity": 154.04
+        "equity": 160.51
       },
       {
         "t": 1795894260,
         "t_pt": "Nov 28, 2026, 11:31 AM PT",
-        "equity": 154.04
+        "equity": 160.51
       },
       {
         "t": 1795895160,
         "t_pt": "Nov 28, 2026, 11:46 AM PT",
-        "equity": 154.04
+        "equity": 160.51
       },
       {
         "t": 1795896060,
         "t_pt": "Nov 28, 2026, 12:01 PM PT",
-        "equity": 154.04
+        "equity": 160.51
       },
       {
         "t": 1795896960,
         "t_pt": "Nov 28, 2026, 12:16 PM PT",
-        "equity": 154.04
+        "equity": 160.51
       },
       {
         "t": 1795897860,
         "t_pt": "Nov 28, 2026, 12:31 PM PT",
-        "equity": 154.04
+        "equity": 160.51
       },
       {
         "t": 1795898760,
         "t_pt": "Nov 28, 2026, 12:46 PM PT",
-        "equity": 154.04
+        "equity": 160.51
       },
       {
         "t": 1795899660,
         "t_pt": "Nov 28, 2026, 1:01 PM PT",
-        "equity": 154.04
+        "equity": 160.51
       },
       {
         "t": 1795900560,
         "t_pt": "Nov 28, 2026, 1:16 PM PT",
-        "equity": 154.04
+        "equity": 160.51
       },
       {
         "t": 1795901460,
         "t_pt": "Nov 28, 2026, 1:31 PM PT",
-        "equity": 154.04
+        "equity": 160.51
       },
       {
         "t": 1795902360,
         "t_pt": "Nov 28, 2026, 1:46 PM PT",
-        "equity": 154.04
+        "equity": 160.51
       },
       {
         "t": 1795903260,
         "t_pt": "Nov 28, 2026, 2:01 PM PT",
-        "equity": 154.04
+        "equity": 160.51
       },
       {
         "t": 1795904160,
         "t_pt": "Nov 28, 2026, 2:16 PM PT",
-        "equity": 154.04
+        "equity": 160.51
       },
       {
         "t": 1795905060,
         "t_pt": "Nov 28, 2026, 2:31 PM PT",
-        "equity": 154.04
+        "equity": 160.51
       },
       {
         "t": 1795905960,
         "t_pt": "Nov 28, 2026, 2:46 PM PT",
-        "equity": 154.04
+        "equity": 160.51
       },
       {
         "t": 1795906860,
         "t_pt": "Nov 28, 2026, 3:01 PM PT",
-        "equity": 154.04
+        "equity": 160.51
       },
       {
         "t": 1795907760,
         "t_pt": "Nov 28, 2026, 3:16 PM PT",
-        "equity": 154.04
+        "equity": 160.51
       },
       {
         "t": 1795908660,
         "t_pt": "Nov 28, 2026, 3:31 PM PT",
-        "equity": 154.04
+        "equity": 160.51
       },
       {
         "t": 1795909560,
         "t_pt": "Nov 28, 2026, 3:46 PM PT",
-        "equity": 154.04
+        "equity": 160.51
       },
       {
         "t": 1795910460,
         "t_pt": "Nov 28, 2026, 4:01 PM PT",
-        "equity": 154.04
+        "equity": 160.51
       },
       {
         "t": 1795911360,
         "t_pt": "Nov 28, 2026, 4:16 PM PT",
-        "equity": 154.04
+        "equity": 160.51
       },
       {
         "t": 1795912260,
         "t_pt": "Nov 28, 2026, 4:31 PM PT",
-        "equity": 154.04
+        "equity": 160.51
       },
       {
         "t": 1795913160,
         "t_pt": "Nov 28, 2026, 4:46 PM PT",
-        "equity": 154.04
+        "equity": 160.51
       },
       {
         "t": 1795914060,
         "t_pt": "Nov 28, 2026, 5:01 PM PT",
-        "equity": 154.04
+        "equity": 160.51
       },
       {
         "t": 1795914960,
         "t_pt": "Nov 28, 2026, 5:16 PM PT",
-        "equity": 154.04
+        "equity": 160.51
       },
       {
         "t": 1795915860,
         "t_pt": "Nov 28, 2026, 5:31 PM PT",
-        "equity": 154.04
+        "equity": 160.51
       },
       {
         "t": 1795916760,
         "t_pt": "Nov 28, 2026, 5:46 PM PT",
-        "equity": 154.04
+        "equity": 160.51
       },
       {
         "t": 1795917660,
         "t_pt": "Nov 28, 2026, 6:01 PM PT",
-        "equity": 154.04
+        "equity": 160.51
       },
       {
         "t": 1795918560,
         "t_pt": "Nov 28, 2026, 6:16 PM PT",
-        "equity": 154.04
+        "equity": 160.51
       },
       {
         "t": 1795919460,
         "t_pt": "Nov 28, 2026, 6:31 PM PT",
-        "equity": 154.04
+        "equity": 160.51
       },
       {
         "t": 1795920360,
         "t_pt": "Nov 28, 2026, 6:46 PM PT",
-        "equity": 154.04
+        "equity": 160.51
       },
       {
         "t": 1795921260,
         "t_pt": "Nov 28, 2026, 7:01 PM PT",
-        "equity": 154.04
+        "equity": 160.51
       },
       {
         "t": 1795922160,
         "t_pt": "Nov 28, 2026, 7:16 PM PT",
-        "equity": 154.04
+        "equity": 160.51
       },
       {
         "t": 1795923060,
         "t_pt": "Nov 28, 2026, 7:31 PM PT",
-        "equity": 154.04
+        "equity": 160.51
       },
       {
         "t": 1795923960,
         "t_pt": "Nov 28, 2026, 7:46 PM PT",
-        "equity": 154.04
+        "equity": 160.51
       },
       {
         "t": 1795924860,
         "t_pt": "Nov 28, 2026, 8:01 PM PT",
-        "equity": 154.04
+        "equity": 160.51
       },
       {
         "t": 1795925760,
         "t_pt": "Nov 28, 2026, 8:16 PM PT",
-        "equity": 154.04
+        "equity": 160.51
       },
       {
         "t": 1795926660,
         "t_pt": "Nov 28, 2026, 8:31 PM PT",
-        "equity": 154.04
+        "equity": 160.51
       },
       {
         "t": 1795927560,
         "t_pt": "Nov 28, 2026, 8:46 PM PT",
-        "equity": 154.04
+        "equity": 160.51
       },
       {
         "t": 1795928460,
         "t_pt": "Nov 28, 2026, 9:01 PM PT",
-        "equity": 154.04
+        "equity": 160.51
       },
       {
         "t": 1795929360,
         "t_pt": "Nov 28, 2026, 9:16 PM PT",
-        "equity": 154.04
+        "equity": 160.51
       },
       {
         "t": 1795930260,
         "t_pt": "Nov 28, 2026, 9:31 PM PT",
-        "equity": 154.04
+        "equity": 160.51
       },
       {
         "t": 1795931160,
         "t_pt": "Nov 28, 2026, 9:46 PM PT",
-        "equity": 154.04
+        "equity": 160.51
       },
       {
         "t": 1795932060,
         "t_pt": "Nov 28, 2026, 10:01 PM PT",
-        "equity": 154.04
+        "equity": 160.51
       },
       {
         "t": 1795932960,
         "t_pt": "Nov 28, 2026, 10:16 PM PT",
-        "equity": 154.04
+        "equity": 160.51
       },
       {
         "t": 1795933860,
         "t_pt": "Nov 28, 2026, 10:31 PM PT",
-        "equity": 154.04
+        "equity": 160.51
       },
       {
         "t": 1795934760,
         "t_pt": "Nov 28, 2026, 10:46 PM PT",
-        "equity": 154.04
+        "equity": 160.51
       },
       {
         "t": 1795935660,
         "t_pt": "Nov 28, 2026, 11:01 PM PT",
-        "equity": 154.04
+        "equity": 160.51
       },
       {
         "t": 1795936560,
         "t_pt": "Nov 28, 2026, 11:16 PM PT",
-        "equity": 154.04
+        "equity": 160.51
       },
       {
         "t": 1795937460,
         "t_pt": "Nov 28, 2026, 11:31 PM PT",
-        "equity": 154.04
+        "equity": 160.51
       }
     ],
     "trades": [
@@ -11225,7 +11230,7 @@
         "reason_entry": "EMA 9 > 21 ($59,404 > $59,394); price above the 50-period EMA; MACD histogram is positive; RSI 65; 5-minute trend agrees. BTC +$55.37 vs the $59,403.91 strike, Yes ask 71\u00a2 \u2014 Buy Yes. Spot-fair edge +6\u00a2. Top signal ($8 ticket): MACD hist 8.1; RSI 65 in the heart of the bullish band; BTC $55 from the strike; 5-minute trend is clearly aligned ($56 EMA spread).",
         "reason_exit": "Held to settlement: official result was YES (BTC 59545.72 vs strike 59403.91).",
         "kalshi_url": "https://kalshi.com/markets/kxbtc15m/kxbtc15m-26nov281200-00",
-        "running_balance": 154.04,
+        "running_balance": 160.51,
         "total_in": 7.97,
         "amount_bought": 7.97,
         "stake": 8.0,
@@ -11255,7 +11260,7 @@
         "reason_entry": "EMA 9 < 21 ($59,923 < $59,938); price below the 50-period EMA; MACD histogram is negative; RSI 33; 5-minute trend agrees. BTC $-48.19 vs the $59,931.32 strike, No ask 69\u00a2 \u2014 Buy No. Spot-fair edge +5\u00a2. Normal signal ($4 ticket): RSI 33 in the heart of the bearish band.",
         "reason_exit": "Held to settlement: official result was NO (BTC 59730.66 vs strike 59931.32).",
         "kalshi_url": "https://kalshi.com/markets/kxbtc15m/kxbtc15m-26nov280015-15",
-        "running_balance": 151.01,
+        "running_balance": 157.48,
         "total_in": 4.23,
         "amount_bought": 4.23,
         "stake": 4.0,
@@ -11285,7 +11290,7 @@
         "reason_entry": "EMA 9 < 21 ($59,944 < $59,988); price below the 50-period EMA; MACD histogram is negative; RSI 26; 5-minute trend agrees. BTC $-56.40 vs the $59,949.53 strike, No ask 70\u00a2 \u2014 Buy No. Spot-fair edge +6\u00a2. Top signal ($8 ticket): EMA 9/21 spread $44; BTC $56 from the strike; 5-minute trend is clearly aligned ($22 EMA spread).",
         "reason_exit": "Held to settlement: official result was NO (BTC 59903.97 vs strike 59949.53).",
         "kalshi_url": "https://kalshi.com/markets/kxbtc15m/kxbtc15m-26nov272200-00",
-        "running_balance": 149.24,
+        "running_balance": 155.71,
         "total_in": 7.87,
         "amount_bought": 7.87,
         "stake": 8.0,
@@ -11315,7 +11320,7 @@
         "reason_entry": "EMA 9 < 21 ($59,731 < $59,740); price below the 50-period EMA; MACD histogram is negative; RSI 35; 5-minute trend agrees. BTC $-69.85 vs the $59,749.62 strike, No ask 67\u00a2 \u2014 Buy No. Spot-fair edge +16\u00a2. Strong signal ($6 ticket): RSI 35 in the heart of the bearish band; BTC $70 from the strike.",
         "reason_exit": "Held to settlement: official result was NO (BTC 59623.69 vs strike 59749.62).",
         "kalshi_url": "https://kalshi.com/markets/kxbtc15m/kxbtc15m-26nov271715-15",
-        "running_balance": 146.11,
+        "running_balance": 152.58,
         "total_in": 5.49,
         "amount_bought": 5.49,
         "stake": 6.0,
@@ -11342,10 +11347,10 @@
         "expiration_value": 59524.71,
         "strike": 59655.7,
         "pnl": 4.12,
-        "reason_entry": "EMA 9 < 21 ($59,674 < $59,763); price below the 50-period EMA; MACD histogram is negative; RSI 32; 5-minute trend agrees. BTC $-100.05 vs the $59,655.70 strike, No ask 64\u00a2 \u2014 Buy No. Spot-fair edge +3\u00a2. Top signal ($8 ticket): EMA 9/21 spread $89; MACD hist 19.5; RSI 32 in the heart of the bearish band; BTC $100 from the strike; 5-minute trend is clearly aligned ($115 EMA spread).",
+        "reason_entry": "EMA 9 < 21 ($59,674 < $59,763); price below the 50-period EMA; MACD histogram is negative; RSI 32; 5-minute trend agrees. BTC $-100.64 vs the $59,655.70 strike, No ask 64\u00a2 \u2014 Buy No. Spot-fair edge +3\u00a2. Top signal ($8 ticket): EMA 9/21 spread $89; MACD hist 19.5; RSI 32 in the heart of the bearish band; BTC $101 from the strike; 5-minute trend is clearly aligned ($115 EMA spread).",
         "reason_exit": "Held to settlement: official result was NO (BTC 59524.71 vs strike 59655.7).",
         "kalshi_url": "https://kalshi.com/markets/kxbtc15m/kxbtc15m-26nov271245-45",
-        "running_balance": 143.6,
+        "running_balance": 150.07,
         "total_in": 7.88,
         "amount_bought": 7.88,
         "stake": 8.0,
@@ -11375,7 +11380,7 @@
         "reason_entry": "EMA 9 > 21 ($61,533 > $61,500); price above the 50-period EMA; MACD histogram is positive; RSI 60; 5-minute trend agrees. BTC +$77.12 vs the $61,510.41 strike, Yes ask 67\u00a2 \u2014 Buy Yes. Spot-fair edge +1\u00a2. Top signal ($8 ticket): EMA 9/21 spread $32; RSI 60 in the heart of the bullish band; BTC $77 from the strike; 5-minute trend is clearly aligned ($166 EMA spread).",
         "reason_exit": "Reversal exit: BTC broke back through the strike and the 1m EMA/MACD flipped against YES. Selling at 39\u00a2 (entry 67\u00a2).",
         "kalshi_url": "https://kalshi.com/markets/kxbtc15m/kxbtc15m-26nov262245-45",
-        "running_balance": 139.48,
+        "running_balance": 145.95,
         "total_in": 7.55,
         "amount_bought": 7.55,
         "stake": 8.0,
@@ -11405,7 +11410,7 @@
         "reason_entry": "EMA 9 < 21 ($60,457 < $60,490); price below the 50-period EMA; MACD histogram is negative; RSI 36; 5-minute trend agrees. BTC $-62.67 vs the $60,461.27 strike, No ask 65\u00a2 \u2014 Buy No. Spot-fair edge +5\u00a2. Top signal ($8 ticket): EMA 9/21 spread $34; MACD hist 13.7; RSI 36 in the heart of the bearish band; BTC $63 from the strike; 5-minute trend is clearly aligned ($63 EMA spread).",
         "reason_exit": "Held to settlement: official result was NO (BTC 60389.43 vs strike 60461.27).",
         "kalshi_url": "https://kalshi.com/markets/kxbtc15m/kxbtc15m-26nov261815-15",
-        "running_balance": 142.93,
+        "running_balance": 149.4,
         "total_in": 8.0,
         "amount_bought": 8.0,
         "stake": 8.0,
@@ -11435,7 +11440,7 @@
         "reason_entry": "EMA 9 < 21 ($60,440 < $60,463); price below the 50-period EMA; MACD histogram is negative; RSI 36; 5-minute trend agrees. BTC $-88.12 vs the $60,444.58 strike, No ask 73\u00a2 \u2014 Buy No. Spot-fair edge +4\u00a2. Top signal ($8 ticket): MACD hist 10.5; RSI 36 in the heart of the bearish band; BTC $88 from the strike.",
         "reason_exit": "Held to settlement: official result was NO (BTC 60361.47 vs strike 60444.58).",
         "kalshi_url": "https://kalshi.com/markets/kxbtc15m/kxbtc15m-26nov261245-45",
-        "running_balance": 138.93,
+        "running_balance": 145.4,
         "total_in": 7.44,
         "amount_bought": 7.44,
         "stake": 8.0,
@@ -11465,7 +11470,7 @@
         "reason_entry": "EMA 9 < 21 ($60,674 < $60,696); price below the 50-period EMA; MACD histogram is negative; RSI 35; 5-minute trend agrees. BTC $-99.41 vs the $60,681.08 strike, No ask 73\u00a2 \u2014 Buy No. Spot-fair edge +2\u00a2. Top signal ($8 ticket): MACD hist 8.8; RSI 35 in the heart of the bearish band; BTC $99 from the strike; 5-minute trend is clearly aligned ($62 EMA spread).",
         "reason_exit": "Held to settlement: official result was NO (BTC 60163.95 vs strike 60681.08).",
         "kalshi_url": "https://kalshi.com/markets/kxbtc15m/kxbtc15m-26nov261015-15",
-        "running_balance": 136.37,
+        "running_balance": 142.84,
         "total_in": 7.44,
         "amount_bought": 7.44,
         "stake": 8.0,
@@ -11495,7 +11500,7 @@
         "reason_entry": "EMA 9 < 21 ($60,661 < $60,673); price below the 50-period EMA; MACD histogram is negative; RSI 37; 5-minute trend agrees. BTC $-63.41 vs the $60,662.47 strike, No ask 67\u00a2 \u2014 Buy No. Spot-fair edge +5\u00a2. Top signal ($8 ticket): RSI 37 in the heart of the bearish band; BTC $63 from the strike; 5-minute trend is clearly aligned ($27 EMA spread).",
         "reason_exit": "Held to settlement: official result was NO (BTC 60629.97 vs strike 60662.47).",
         "kalshi_url": "https://kalshi.com/markets/kxbtc15m/kxbtc15m-26nov252245-45",
-        "running_balance": 133.81,
+        "running_balance": 140.28,
         "total_in": 7.55,
         "amount_bought": 7.55,
         "stake": 8.0,
@@ -11525,7 +11530,7 @@
         "reason_entry": "EMA 9 > 21 ($60,395 > $60,344); price above the 50-period EMA; MACD histogram is positive; RSI 68; 5-minute trend agrees. BTC +$45.53 vs the $60,384.87 strike, Yes ask 63\u00a2 \u2014 Buy Yes. Spot-fair edge +5\u00a2. Top signal ($8 ticket): EMA 9/21 spread $51; RSI 68 in the heart of the bullish band; 5-minute trend is clearly aligned ($77 EMA spread).",
         "reason_exit": "Held to settlement: official result was YES (BTC 60841.05 vs strike 60384.87).",
         "kalshi_url": "https://kalshi.com/markets/kxbtc15m/kxbtc15m-26nov251915-15",
-        "running_balance": 130.36,
+        "running_balance": 136.83,
         "total_in": 7.76,
         "amount_bought": 7.76,
         "stake": 8.0,
@@ -11555,7 +11560,7 @@
         "reason_entry": "EMA 9 > 21 ($60,113 > $60,098); price above the 50-period EMA; MACD histogram is positive; RSI 56; 5-minute trend agrees. BTC +$40.37 vs the $60,089.31 strike, Yes ask 64\u00a2 \u2014 Buy Yes. Spot-fair edge +1\u00a2. Normal signal ($4 ticket).",
         "reason_exit": "Reversal exit: BTC broke back through the strike and the 1m EMA/MACD flipped against YES. Selling at 30\u00a2 (entry 64\u00a2).",
         "kalshi_url": "https://kalshi.com/markets/kxbtc15m/kxbtc15m-26nov251800-00",
-        "running_balance": 126.12,
+        "running_balance": 132.59,
         "total_in": 4.6,
         "amount_bought": 4.6,
         "stake": 4.0,
@@ -11582,10 +11587,10 @@
         "expiration_value": 60134.42,
         "strike": 59829.48,
         "pnl": 2.65,
-        "reason_entry": "EMA 9 > 21 ($59,878 > $59,824); price above the 50-period EMA; MACD histogram is positive; RSI 62; 5-minute trend agrees. BTC +$121.32 vs the $59,829.48 strike, Yes ask 72\u00a2 \u2014 Buy Yes. Spot-fair edge +0\u00a2. Top signal ($8 ticket): EMA 9/21 spread $54; RSI 62 in the heart of the bullish band; BTC $121 from the strike; 5-minute trend is clearly aligned ($205 EMA spread).",
+        "reason_entry": "EMA 9 > 21 ($59,878 > $59,824); price above the 50-period EMA; MACD histogram is positive; RSI 62; 5-minute trend agrees. BTC +$121.32 vs the $59,829.48 strike, Yes ask 72\u00a2 \u2014 Buy Yes. Spot-fair edge +0\u00a2. Top signal ($8 ticket): EMA 9/21 spread $54; RSI 62 in the heart of the bullish band; BTC $121 from the strike; 5-minute trend is clearly aligned ($206 EMA spread).",
         "reason_exit": "Held to settlement: official result was YES (BTC 60134.42 vs strike 59829.48).",
         "kalshi_url": "https://kalshi.com/markets/kxbtc15m/kxbtc15m-26nov251430-30",
-        "running_balance": 128.73,
+        "running_balance": 135.2,
         "total_in": 7.35,
         "amount_bought": 7.35,
         "stake": 8.0,
@@ -11615,7 +11620,7 @@
         "reason_entry": "EMA 9 < 21 ($58,270 < $58,380); price below the 50-period EMA; MACD histogram is negative; RSI 30; 5-minute trend agrees. BTC $-109.02 vs the $58,248.46 strike, No ask 63\u00a2 \u2014 Buy No. Spot-fair edge +1\u00a2. Top signal ($8 ticket): EMA 9/21 spread $110; MACD hist 18.5; RSI 30 in the heart of the bearish band; BTC $109 from the strike; 5-minute trend is clearly aligned ($93 EMA spread).",
         "reason_exit": "Held to settlement: official result was NO (BTC 57999.29 vs strike 58248.46).",
         "kalshi_url": "https://kalshi.com/markets/kxbtc15m/kxbtc15m-26nov250900-00",
-        "running_balance": 126.08,
+        "running_balance": 132.55,
         "total_in": 7.76,
         "amount_bought": 7.76,
         "stake": 8.0,
@@ -11645,7 +11650,7 @@
         "reason_entry": "EMA 9 < 21 ($58,590 < $58,654); price below the 50-period EMA; MACD histogram is negative; RSI 28; 5-minute trend agrees. BTC $-86.87 vs the $58,559.58 strike, No ask 65\u00a2 \u2014 Buy No. Spot-fair edge +7\u00a2. Top signal ($8 ticket): EMA 9/21 spread $63; MACD hist 18.0; BTC $87 from the strike; 5-minute trend is clearly aligned ($101 EMA spread).",
         "reason_exit": "Held to settlement: official result was NO (BTC 58474.39 vs strike 58559.58).",
         "kalshi_url": "https://kalshi.com/markets/kxbtc15m/kxbtc15m-26nov250645-45",
-        "running_balance": 121.84,
+        "running_balance": 128.31,
         "total_in": 8.0,
         "amount_bought": 8.0,
         "stake": 8.0,
@@ -11675,7 +11680,7 @@
         "reason_entry": "EMA 9 < 21 ($59,063 < $59,079); price below the 50-period EMA; MACD histogram is negative; RSI 38; 5-minute trend agrees. BTC $-63.58 vs the $59,053.70 strike, No ask 69\u00a2 \u2014 Buy No. Spot-fair edge +2\u00a2. Top signal ($8 ticket): MACD hist 10.2; RSI 38 in the heart of the bearish band; BTC $64 from the strike; 5-minute trend is clearly aligned ($42 EMA spread).",
         "reason_exit": "Held to settlement: official result was NO (BTC 58935.23 vs strike 59053.7).",
         "kalshi_url": "https://kalshi.com/markets/kxbtc15m/kxbtc15m-26nov250045-45",
-        "running_balance": 117.84,
+        "running_balance": 124.31,
         "total_in": 7.76,
         "amount_bought": 7.76,
         "stake": 8.0,
@@ -11705,7 +11710,7 @@
         "reason_entry": "EMA 9 < 21 ($59,198 < $59,213); price below the 50-period EMA; MACD histogram is negative; RSI 38; 5-minute trend agrees. BTC $-83.42 vs the $59,209.10 strike, No ask 70\u00a2 \u2014 Buy No. Spot-fair edge +4\u00a2. Top signal ($8 ticket): RSI 38 in the heart of the bearish band; BTC $83 from the strike; 5-minute trend is clearly aligned ($32 EMA spread).",
         "reason_exit": "Held to settlement: official result was NO (BTC 58965.47 vs strike 59209.1).",
         "kalshi_url": "https://kalshi.com/markets/kxbtc15m/kxbtc15m-26nov242345-45",
-        "running_balance": 114.6,
+        "running_balance": 121.07,
         "total_in": 7.87,
         "amount_bought": 7.87,
         "stake": 8.0,
@@ -11735,7 +11740,7 @@
         "reason_entry": "EMA 9 < 21 ($59,259 < $59,302); price below the 50-period EMA; MACD histogram is negative; RSI 38; 5-minute trend agrees. BTC $-62.83 vs the $59,251.27 strike, No ask 63\u00a2 \u2014 Buy No. Spot-fair edge +1\u00a2. Top signal ($8 ticket): EMA 9/21 spread $42; RSI 38 in the heart of the bearish band; BTC $63 from the strike; 5-minute trend is clearly aligned ($121 EMA spread).",
         "reason_exit": "Held to settlement: official result was NO (BTC 59236.31 vs strike 59251.27).",
         "kalshi_url": "https://kalshi.com/markets/kxbtc15m/kxbtc15m-26nov242100-00",
-        "running_balance": 111.47,
+        "running_balance": 117.94,
         "total_in": 7.76,
         "amount_bought": 7.76,
         "stake": 8.0,
@@ -11765,7 +11770,7 @@
         "reason_entry": "EMA 9 < 21 ($59,519 < $59,600); price below the 50-period EMA; MACD histogram is negative; RSI 25; 5-minute trend agrees. BTC $-52.70 vs the $59,465.85 strike, No ask 62\u00a2 \u2014 Buy No. Spot-fair edge +3\u00a2. Top signal ($8 ticket): EMA 9/21 spread $81; MACD hist 20.6; BTC $53 from the strike; 5-minute trend is clearly aligned ($111 EMA spread).",
         "reason_exit": "Held to settlement: official result was NO (BTC 59425.96 vs strike 59465.85).",
         "kalshi_url": "https://kalshi.com/markets/kxbtc15m/kxbtc15m-26nov241930-30",
-        "running_balance": 107.23,
+        "running_balance": 113.7,
         "total_in": 7.64,
         "amount_bought": 7.64,
         "stake": 8.0,
@@ -11795,7 +11800,7 @@
         "reason_entry": "EMA 9 < 21 ($59,619 < $59,659); price below the 50-period EMA; MACD histogram is negative; RSI 32; 5-minute trend agrees. BTC $-44.44 vs the $59,613.10 strike, No ask 60\u00a2 \u2014 Buy No. Spot-fair edge +7\u00a2. Top signal ($8 ticket): EMA 9/21 spread $40; RSI 32 in the heart of the bearish band; 5-minute trend is clearly aligned ($83 EMA spread).",
         "reason_exit": "Held to settlement: official result was YES (BTC 59663.91 vs strike 59613.1).",
         "kalshi_url": "https://kalshi.com/markets/kxbtc15m/kxbtc15m-26nov241515-15",
-        "running_balance": 102.87,
+        "running_balance": 109.34,
         "total_in": 7.41,
         "amount_bought": 7.41,
         "stake": 8.0,
@@ -11822,12 +11827,42 @@
         "expiration_value": 59443.46,
         "strike": 59678.02,
         "pnl": 5.36,
-        "reason_entry": "EMA 9 < 21 ($59,726 < $59,765); price below the 50-period EMA; MACD histogram is negative; RSI 39; 5-minute trend agrees. BTC $-69.79 vs the $59,678.02 strike, No ask 57\u00a2 \u2014 Buy No. Spot-fair edge +3\u00a2. Top signal ($8 ticket): EMA 9/21 spread $39; MACD hist 13.4; RSI 39 in the heart of the bearish band; BTC $70 from the strike; ask 57\u00a2 leaves upside; 5-minute trend is clearly aligned ($154 EMA spread).",
+        "reason_entry": "EMA 9 < 21 ($59,726 < $59,765); price below the 50-period EMA; MACD histogram is negative; RSI 40; 5-minute trend agrees. BTC $-69.79 vs the $59,678.02 strike, No ask 57\u00a2 \u2014 Buy No. Spot-fair edge +3\u00a2. Top signal ($8 ticket): EMA 9/21 spread $39; MACD hist 13.5; RSI 40 in the heart of the bearish band; BTC $70 from the strike; ask 57\u00a2 leaves upside; 5-minute trend is clearly aligned ($154 EMA spread).",
         "reason_exit": "Held to settlement: official result was NO (BTC 59443.46 vs strike 59678.02).",
         "kalshi_url": "https://kalshi.com/markets/kxbtc15m/kxbtc15m-26nov241115-15",
-        "running_balance": 110.28,
+        "running_balance": 116.75,
         "total_in": 7.64,
         "amount_bought": 7.64,
+        "stake": 8.0,
+        "pressed": false,
+        "strength": "top",
+        "pnl_kind": "settled",
+        "exit_kind": null
+      },
+      {
+        "status": "closed",
+        "ticker": "KXBTC15M-26NOV241030-30",
+        "side": "no",
+        "contracts": 14,
+        "entry_price": 0.52,
+        "entry_fee": 0.25,
+        "entry_time": "2026-11-24T15:16:00Z",
+        "entry_time_pt": "Nov 24, 2026, 7:16 AM PT",
+        "exit_price": 1.0,
+        "exit_fee": 0.0,
+        "exit_time": "2026-11-24T15:30:04Z",
+        "exit_time_pt": "Nov 24, 2026, 7:30 AM PT",
+        "outcome": "settlement",
+        "result": "no",
+        "expiration_value": 59746.31,
+        "strike": 59916.04,
+        "pnl": 6.47,
+        "reason_entry": "EMA 9 < 21 ($59,954 < $60,063); price below the 50-period EMA; MACD histogram is negative; RSI 37; 5-minute trend agrees. BTC $-40.39 vs the $59,916.04 strike, No ask 52\u00a2 \u2014 Buy No. Spot-fair edge +3\u00a2. Top signal ($8 ticket): EMA 9/21 spread $110; MACD hist 19.3; RSI 37 in the heart of the bearish band; ask 52\u00a2 leaves upside; 5-minute trend is clearly aligned ($78 EMA spread).",
+        "reason_exit": "Held to settlement: official result was NO (BTC 59746.31 vs strike 59916.04).",
+        "kalshi_url": "https://kalshi.com/markets/kxbtc15m/kxbtc15m-26nov241030-30",
+        "running_balance": 111.39,
+        "total_in": 7.53,
+        "amount_bought": 7.53,
         "stake": 8.0,
         "pressed": false,
         "strength": "top",
@@ -11897,8 +11932,8 @@
     ],
     "assumption_note": "Each window is evaluated once, 1 minute after it opens, using the real Kalshi Yes/No quotes at that minute and Coinbase 1-minute / 5-minute / 15-minute / 1-hour BTC candles, plus a spot-derived fair probability from realized 1-minute volatility. Trades use a $4\u2013$8 flat stake by signal strength (no 2\u00d7 press) and the official quadratic taker fee. When a full 15-minute Kalshi bid path is available, early take-profit and cut-loss rules are applied on that path; otherwise the ticket is held to official Yes/No settlement. The live bot can also enter later in a window (on a 5-minute scan) and uses live order-book and taker-flow data as a market reader; those live-only prints are not in this backtest.",
     "fee_note": "Paper PnL includes Kalshi\u2019s taker fee: ceil(0.07 \u00d7 contracts \u00d7 price \u00d7 (1 \u2212 price)), rounded up to the next cent.",
-    "generated_at": "2026-11-29T07:50:14Z",
-    "generated_at_pt": "Nov 28, 2026, 11:50 PM PT",
+    "generated_at": "2026-11-29T07:55:14Z",
+    "generated_at_pt": "Nov 28, 2026, 11:55 PM PT",
     "candle_source_1m": "coinbase",
     "candle_source_5m": "coinbase",
     "candle_source_15m": "coinbase",
@@ -12602,8 +12637,6 @@
       "best_reader": "spread \u22644\u00a2",
       "takeaway": "Best unseen chart is 1m (+$58.32, 88.5% WR on 26 trades). Best market-reader gate is spread \u22644\u00a2 (+$46.81). Best exit rule is hold to expiry (+$46.81, 88.9% WR on 18 trades) on 1328 windows with a full bid path."
     },
-    "last_promoted_at": "2026-11-29T02:13:51Z",
-    "last_promoted_at_pt": "Nov 28, 2026, 6:13 PM PT",
     "v1": {
       "label": "Version 1.2 \u00b7 Chart-Confirmed Active",
       "version_n": 7,
