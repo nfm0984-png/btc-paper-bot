@@ -3648,11 +3648,14 @@ def new_race(now: datetime, strategy_version: Optional[int] = None) -> dict:
 
 
 # Bump to start a fresh $100 / 0–0 race. The finished race is archived in state["race_archive"].
-RACE_RESET_ID = "race2-v1.2-v2.2-2026-11-27"
+RACE_RESET_ID = "race3-v1.2-v2.2-2026-11-29"
 RACE_RESET_LABELS = {
-    "race2-v1.2-v2.2-2026-11-27": {
-        "number": 2,
-        "prev_names": {"v1": "Version 1 · Active Multi-Trade", "v2": "Version 2 · Strict Rules"},
+    "race3-v1.2-v2.2-2026-11-29": {
+        "number": 3,
+        "prev_names": {
+            "v1": "Version 1.2 · Chart-Confirmed Active",
+            "v2": "Version 2.2 · Strict + Fair-Value Edge",
+        },
     }
 }
 
@@ -4258,8 +4261,8 @@ def rules_summary_from_params(p: StrategyParams) -> dict:
             "is acceptable — never just because profit factor rose. That run is free — it does not use Grok Bot."
         ),
         "race": (
-            "A live Head-to-Head $100 Race compares two books that start together at $100 (Race 2 restarted both at "
-            "$100 / 0–0 on Nov 27; Race 1 is archived on the Trades tab). "
+            "A live Head-to-Head $100 Race compares two books that start together at $100 (Race 3 restarted both at "
+            "$100 / 0–0 on Nov 29 with Version 2.2's edge-weighted sizing; Race 2 and Race 1 are archived on the Trades tab). "
             "Version 1.2 (Chart-Confirmed Active) buys the side BTC is on when the 1m/5m chart score, a $30+ strike gap, "
             "a 35¢–65¢ ask, a 15-minute trend that is not against it, and spot fair value ≥ ask all line up — at most one "
             "ticket per window and never the opposite side of a held ticket. "
@@ -4504,7 +4507,7 @@ def main() -> int:
         },
         "race_archive": state.get("race_archive") or [],
         "learning": load_existing_dashboard().get("learning"),
-        "fee_note": "Every paper trade uses Kalshi’s taker fee, ceil(0.07 × contracts × price × (1 − price)), rounded up to the next cent. The Head-to-Head $100 Race starts two books at $100 together (Race 2: Version 1.2 Chart-Confirmed Active vs Version 2.2 Strict + Fair-Value Edge; Race 1 is archived). Existing $40 race books are lifted to $100 by adding the cash delta, so prior trades and P&L stay accurate. The completed 1-hour $40 run and the ongoing $100 book stay in the Trades tab. Version 2.2 (and the ongoing $100 book) uses $4 or $8 by fair-value edge; Version 1.2 uses $4 / $6 / $8 by chart conviction. No 2× press. Every ticket costs $4–$8 including fees.",
+        "fee_note": "Every paper trade uses Kalshi’s taker fee, ceil(0.07 × contracts × price × (1 − price)), rounded up to the next cent. The Head-to-Head $100 Race starts two books at $100 together (Race 3: Version 1.2 Chart-Confirmed Active vs Version 2.2 Strict + Fair-Value Edge with $4 / $8 edge-weighted sizing; Race 2 and Race 1 are archived). Existing $40 race books are lifted to $100 by adding the cash delta, so prior trades and P&L stay accurate. The completed 1-hour $40 run and the ongoing $100 book stay in the Trades tab. Version 2.2 (and the ongoing $100 book) uses $4 or $8 by fair-value edge; Version 1.2 uses $4 / $6 / $8 by chart conviction. No 2× press. Every ticket costs $4–$8 including fees.",
         "rules_summary": rules_summary_from_params(params),
     }
     save_json(DASHBOARD_PATH, dashboard)

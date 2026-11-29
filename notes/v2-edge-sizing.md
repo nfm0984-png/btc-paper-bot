@@ -1,12 +1,14 @@
 # Version 2.2 edge-weighted sizing — running review
 
-Change landed **Nov 29, 2026, about 3:25 AM PT**. Version 2.2 (and the ongoing $100 book, which uses the same V2 signal path) now sizes **$4 when fair-value edge is under 8¢** and **$8 when it is 8¢ or more**. Version 1.2 is unchanged ($4 / $6 / $8 by chart conviction). No other V2 filter was touched. No 2× press or martingale. Race 2 balances were left as they were.
+Change landed **Nov 29, 2026, about 3:25 AM PT**. Version 2.2 (and the ongoing $100 book, which uses the same V2 signal path) now sizes **$4 when fair-value edge is under 8¢** and **$8 when it is 8¢ or more**. Version 1.2 is unchanged ($4 / $6 / $8 by chart conviction). No other V2 filter was touched. No 2× press or martingale.
+
+Right after that, Noel asked to restart the bankroll. Race 2 is archived on the Trades tab with its full trade log (do not delete it). Race 3 starts both books at $100 / 0–0 under the new Version 2 sizing. That makes the comparison cleaner: Race 2 is the pre-change baseline, Race 3 is the first race that uses edge-weighted $4 / $8 tickets.
 
 Use this note to judge whether the change helped. Do not treat the short pre-change sample as proof.
 
-## Baseline (just before the change)
+## Baseline (Race 2, just before the restart)
 
-Snapshot from the dashboard at **Nov 29, 2026, 3:20 AM PT**. Race 2 started Friday, Nov 27, 2026, 4:04 PM PT.
+Snapshot from the dashboard at **Nov 29, 2026, 3:20 AM PT**. Race 2 started Friday, Nov 27, 2026, 4:04 PM PT, and was archived when Race 3 started.
 
 | Book | Equity | Record | P&L | Closed trades |
 | --- | ---: | --- | ---: | ---: |
@@ -33,7 +35,7 @@ On this 11-trade sample, linearly rescaling those two thin-edge losses to $4 and
 
 ## How to review later
 
-Look only at Version 2 trades with an entry time **after Nov 29, 2026, 3:25 AM PT**.
+Look only at Version 2 **Race 3** trades (entries after the Race 3 start time, which is also after Nov 29, 2026, 3:25 AM PT).
 
 Check:
 

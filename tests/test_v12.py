@@ -71,6 +71,8 @@ def test_smart_reversal_exit_uses_bid():
 def test_race_reset_archives_previous_race():
     now = bot.utc_now()
     old = bot.new_race(now - timedelta(hours=5), 8)
+    old["reset_id"] = "race2-v1.2-v2.2-2026-11-27"
+    old["race_number"] = 2
     old["v1"]["cash"] = 48.49
     old["v1"]["equity"] = 48.49
     old["v1"]["trades"] = [{"ticker": "A", "status": "closed", "pnl": -5.0}]
@@ -80,11 +82,13 @@ def test_race_reset_archives_previous_race():
     race = bot.ensure_race(state, now, 9)
     assert race["v1"]["cash"] == 100.0 and race["v2"]["cash"] == 100.0
     assert race["v1"]["trades"] == [] and race["v2"]["open_positions"] == []
-    assert race["reset_id"] == bot.RACE_RESET_ID and race["race_number"] == 2
+    assert race["reset_id"] == bot.RACE_RESET_ID and race["race_number"] == 3
     arc = state["race_archive"][-1]
-    assert arc["race_number"] == 1
+    assert arc["race_number"] == 2
     assert arc["books"]["v1"]["equity"] == 48.49 and arc["books"]["v2"]["equity"] == 84.83
-    assert "Race 1, ended" in arc["label"] and "V1 $48.49" in arc["label"]
+    assert "Race 2, ended" in arc["label"] and "V1 $48.49" in arc["label"]
+    assert arc["books"]["v1"]["name"].startswith("Version 1.2")
+    assert arc["books"]["v2"]["name"].startswith("Version 2.2")
     # Idempotent: a second tick does not reset again.
     state["race"]["v1"]["cash"] = 97.0
     again = bot.ensure_race(state, now + timedelta(minutes=5), 9)
