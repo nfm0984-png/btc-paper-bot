@@ -70,8 +70,8 @@
     "val_windows": 399,
     "promoted_from": 12,
     "candidate": "rsi_bull_55_70",
-    "metrics_updated_at": "2026-11-30T11:59:59Z",
-    "metrics_updated_at_pt": "Nov 30, 2026, 3:59 AM PT"
+    "metrics_updated_at": "2026-11-30T13:14:47Z",
+    "metrics_updated_at_pt": "Nov 30, 2026, 5:14 AM PT"
   },
   "plain_english": "Buys Yes/No when the 1-minute trend is clean, BTC is at least $40 from the strike, the ask is 35\u201375\u00a2, and 2\u201315 minutes remain in the window. Requires the 50-period EMA to agree. Requires a multi-timeframe consensus (at least two of the 5-minute, 15-minute, and 1-hour charts agreeing). Only buys when the spot-derived fair probability is at least the ask (no overpaying vs fair value). No extra chop filter. Sells early at the live Kalshi bid only when BTC breaks back through the strike and the 1m EMA 9/21 plus MACD both flip against the ticket. Otherwise holds to official settlement.",
   "last_promoted_at": "2026-11-30T02:58:55Z",
@@ -721,14 +721,14 @@
     },
     "metrics": {
       "overall": {
-        "trade_count": 110,
-        "wins": 79,
-        "losses": 31,
-        "win_rate": 71.8,
-        "net_pnl": 103.31,
-        "profit_factor": 1.468,
+        "trade_count": 112,
+        "wins": 80,
+        "losses": 32,
+        "win_rate": 71.4,
+        "net_pnl": 102.92,
+        "profit_factor": 1.454,
         "max_drawdown_pct": 21.06,
-        "ending_equity": 203.31
+        "ending_equity": 202.92
       },
       "train": {
         "trade_count": 83,
@@ -741,14 +741,14 @@
         "ending_equity": 173.72
       },
       "val": {
-        "trade_count": 27,
-        "wins": 20,
-        "losses": 7,
-        "win_rate": 74.1,
-        "net_pnl": 29.59,
-        "profit_factor": 1.58,
+        "trade_count": 29,
+        "wins": 21,
+        "losses": 8,
+        "win_rate": 72.4,
+        "net_pnl": 29.2,
+        "profit_factor": 1.513,
         "max_drawdown_pct": 15.81,
-        "ending_equity": 129.59
+        "ending_equity": 129.2
       },
       "train_windows": 929,
       "val_windows": 399
@@ -757,7 +757,7 @@
     "rules": "Buys the side BTC is on (Yes above the strike, No below) when BTC is at least $30 from the strike, the ask is 35\u201365\u00a2, and 2+ minutes remain. Scores the 1m EMA 9/21/50, MACD, RSI and the 5-minute trend to pick its conviction. The 15-minute trend must not point against the side. Spot-derived fair value must be at least the ask (no overpaying). At most 1 ticket per 15-minute window and never the opposite side of a held ticket. Takes profit at the live Kalshi bid once it reaches 90\u00a2+ and 1m momentum stalls. Otherwise holds to official settlement.",
     "last_promoted_at": "2026-11-30T10:21:56Z",
     "last_promoted_at_pt": "Nov 30, 2026, 2:21 AM PT",
-    "metrics_updated_at": "2026-11-30T11:59:59Z",
-    "metrics_updated_at_pt": "Nov 30, 2026, 3:59 AM PT"
+    "metrics_updated_at": "2026-11-30T13:14:47Z",
+    "metrics_updated_at_pt": "Nov 30, 2026, 5:14 AM PT"
   }
 }
