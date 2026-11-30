@@ -4809,11 +4809,16 @@
       "t": 1796015092,
       "t_pt": "Nov 29, 2026, 9:04 PM PT",
       "equity": 91.02
+    },
+    {
+      "t": 1796015393,
+      "t_pt": "Nov 29, 2026, 9:09 PM PT",
+      "equity": 91.02
     }
   ],
   "created_at": "2026-11-26T18:33:31Z",
-  "updated_at": "2026-11-30T05:04:52Z",
-  "updated_at_pt": "Nov 29, 2026, 9:04 PM PT",
+  "updated_at": "2026-11-30T05:09:53Z",
+  "updated_at_pt": "Nov 29, 2026, 9:09 PM PT",
   "session": {
     "starting_balance": 40.0,
     "stake": 5.0,
@@ -5559,30 +5564,6 @@
         }
       ],
       "checks": [
-        {
-          "t": "2026-11-29T23:03:32Z",
-          "t_pt": "Nov 29, 2026, 3:03 PM PT",
-          "ticker": "KXBTC15M-26NOV291815-15",
-          "close_time": "2026-11-29T23:15:00Z",
-          "close_time_pt": "Nov 29, 2026, 3:15 PM PT",
-          "window_label": "3:00 PM \u2013 3:15 PM PT",
-          "action": "HOLD",
-          "label": "BOUGHT NO @ 56\u00a2",
-          "reason": "Picked NO @ 56\u00a2 \u2014 BTC is \u2212$102 below strike with 5m trending down.",
-          "reason_full": "Picked NO @ 56\u00a2 \u2014 BTC is \u2212$102 below strike with 5m trending down.",
-          "btc_price": 59204.87,
-          "strike": 59307.02,
-          "yes_ask": 0.45,
-          "no_ask": 0.56,
-          "side": "no",
-          "ask": 0.56,
-          "contracts": 10,
-          "entry_price": 0.56,
-          "cash": 80.32,
-          "book_id": "v1",
-          "book_label": "Version 1.2",
-          "open_count": 1
-        },
         {
           "t": "2026-11-29T23:08:31Z",
           "t_pt": "Nov 29, 2026, 3:08 PM PT",
@@ -7478,6 +7459,30 @@
           "book_id": "v1",
           "book_label": "Version 1.2",
           "open_count": 0
+        },
+        {
+          "t": "2026-11-30T05:09:53Z",
+          "t_pt": "Nov 29, 2026, 9:09 PM PT",
+          "ticker": "KXBTC15M-26NOV300015-15",
+          "close_time": "2026-11-30T05:15:00Z",
+          "close_time_pt": "Nov 29, 2026, 9:15 PM PT",
+          "window_label": "9:00 PM \u2013 9:15 PM PT",
+          "action": "WAIT",
+          "label": "WAIT \u2014 No tradable ask",
+          "reason": "Neither Yes nor No is in Version 1\u2019s 35\u00a2\u201365\u00a2 buy band, so it stands aside.",
+          "reason_full": "Neither Yes nor No is in Version 1\u2019s 35\u00a2\u201365\u00a2 buy band, so it stands aside.",
+          "btc_price": 60404.24,
+          "strike": 60273.89,
+          "yes_ask": 0.982,
+          "no_ask": 0.019,
+          "side": null,
+          "ask": null,
+          "contracts": null,
+          "entry_price": null,
+          "cash": 82.6,
+          "book_id": "v1",
+          "book_label": "Version 1.2",
+          "open_count": 0
         }
       ],
       "equity": 82.6,
@@ -7514,8 +7519,8 @@
         "Settled YES on KXBTC15M-26NOV292230-30: Settled NO at BTC 60260.26 vs strike 60435.61. PnL -7.95"
       ],
       "net_pnl": -17.4,
-      "updated_at": "2026-11-30T05:04:52Z",
-      "updated_at_pt": "Nov 29, 2026, 9:04 PM PT"
+      "updated_at": "2026-11-30T05:09:53Z",
+      "updated_at_pt": "Nov 29, 2026, 9:09 PM PT"
     },
     "v2": {
       "id": "v2",
@@ -7660,30 +7665,6 @@
         }
       ],
       "checks": [
-        {
-          "t": "2026-11-29T23:03:32Z",
-          "t_pt": "Nov 29, 2026, 3:03 PM PT",
-          "ticker": "KXBTC15M-26NOV291815-15",
-          "close_time": "2026-11-29T23:15:00Z",
-          "close_time_pt": "Nov 29, 2026, 3:15 PM PT",
-          "window_label": "3:00 PM \u2013 3:15 PM PT",
-          "action": "WAIT",
-          "label": "WAIT \u2014 No Trade",
-          "reason": "Choppy / no clean edge: price is below the strike, but the 1-minute trend/momentum is not cleanly bearish (EMA 9 is still above EMA 21; EMAs are flat \u2014 looks choppy; MACD histog\u2026",
-          "reason_full": "Choppy / no clean edge: price is below the strike, but the 1-minute trend/momentum is not cleanly bearish (EMA 9 is still above EMA 21; EMAs are flat \u2014 looks choppy; MACD histog\u2026",
-          "btc_price": 59204.87,
-          "strike": 59307.02,
-          "yes_ask": 0.45,
-          "no_ask": 0.56,
-          "side": null,
-          "ask": null,
-          "contracts": null,
-          "entry_price": null,
-          "cash": 93.57,
-          "book_id": "v2",
-          "book_label": "Version 2.2",
-          "open_count": 0
-        },
         {
           "t": "2026-11-29T23:08:31Z",
           "t_pt": "Nov 29, 2026, 3:08 PM PT",
@@ -9579,6 +9560,30 @@
           "book_id": "v2",
           "book_label": "Version 2.2",
           "open_count": 0
+        },
+        {
+          "t": "2026-11-30T05:09:53Z",
+          "t_pt": "Nov 29, 2026, 9:09 PM PT",
+          "ticker": "KXBTC15M-26NOV300015-15",
+          "close_time": "2026-11-30T05:15:00Z",
+          "close_time_pt": "Nov 29, 2026, 9:15 PM PT",
+          "window_label": "9:00 PM \u2013 9:15 PM PT",
+          "action": "WAIT",
+          "label": "WAIT \u2014 No Trade",
+          "reason": "Choppy / no clean edge: price is above the strike, but the 1-minute trend/momentum is not cleanly bullish (RSI 77 looks overheated); Yes ask 98\u00a2.",
+          "reason_full": "Choppy / no clean edge: price is above the strike, but the 1-minute trend/momentum is not cleanly bullish (RSI 77 looks overheated); Yes ask 98\u00a2.",
+          "btc_price": 60404.24,
+          "strike": 60273.89,
+          "yes_ask": 0.982,
+          "no_ask": 0.019,
+          "side": null,
+          "ask": null,
+          "contracts": null,
+          "entry_price": null,
+          "cash": 96.92,
+          "book_id": "v2",
+          "book_label": "Version 2.2",
+          "open_count": 0
         }
       ],
       "equity": 96.92,
@@ -9594,8 +9599,8 @@
       "created_at": "2026-11-29T11:35:26Z",
       "events": [],
       "net_pnl": -3.08,
-      "updated_at": "2026-11-30T05:04:52Z",
-      "updated_at_pt": "Nov 29, 2026, 9:04 PM PT"
+      "updated_at": "2026-11-30T05:09:53Z",
+      "updated_at_pt": "Nov 29, 2026, 9:09 PM PT"
     },
     "leader": "v2",
     "leader_label": "Version 2 ahead",
@@ -9614,15 +9619,15 @@
       "v2": {
         "action": "WAIT",
         "label": "WAIT \u2014 No Trade",
-        "reason": "Choppy / no clean edge: price is above the strike, but the 1-minute trend/momentum is not cleanly bullish (RSI 74 looks overheated); Yes ask 86\u00a2.",
+        "reason": "Choppy / no clean edge: price is above the strike, but the 1-minute trend/momentum is not cleanly bullish (RSI 77 looks overheated); Yes ask 98\u00a2.",
         "side": null,
         "ask": null,
         "strength": null,
         "base_stake": null
       }
     },
-    "updated_at": "2026-11-30T05:04:52Z",
-    "updated_at_pt": "Nov 29, 2026, 9:04 PM PT"
+    "updated_at": "2026-11-30T05:09:53Z",
+    "updated_at_pt": "Nov 29, 2026, 9:09 PM PT"
   },
   "race_archive": [
     {
