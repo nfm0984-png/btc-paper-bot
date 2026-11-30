@@ -5484,11 +5484,16 @@
       "t": 1796048424,
       "t_pt": "Nov 30, 2026, 6:20 AM PT",
       "equity": 120.84
+    },
+    {
+      "t": 1796048724,
+      "t_pt": "Nov 30, 2026, 6:25 AM PT",
+      "equity": 120.84
     }
   ],
   "created_at": "2026-11-26T18:33:31Z",
-  "updated_at": "2026-11-30T14:20:24Z",
-  "updated_at_pt": "Nov 30, 2026, 6:20 AM PT",
+  "updated_at": "2026-11-30T14:25:24Z",
+  "updated_at_pt": "Nov 30, 2026, 6:25 AM PT",
   "session": {
     "starting_balance": 40.0,
     "stake": 5.0,
@@ -5739,8 +5744,8 @@
         "reason": "Picked NO @ 56\u00a2 \u2014 BTC is \u2212$114 below strike with 1m trending down & RSI cooled to 42.",
         "kalshi_url": "https://kalshi.com/markets/kxbtc15m/kxbtc15m-26nov300930-30",
         "window_entry": 1,
-        "mark": 5.07,
-        "pnl": -2.44,
+        "mark": 4.68,
+        "pnl": -2.83,
         "pnl_kind": "unrealized",
         "book_id": "v1",
         "book_label": "Version 1.2"
@@ -5768,8 +5773,8 @@
           "reason": "Picked NO @ 56\u00a2 \u2014 BTC is \u2212$114 below strike with 1m trending down & RSI cooled to 42.",
           "kalshi_url": "https://kalshi.com/markets/kxbtc15m/kxbtc15m-26nov300930-30",
           "window_entry": 1,
-          "mark": 5.07,
-          "pnl": -2.44,
+          "mark": 4.68,
+          "pnl": -2.83,
           "pnl_kind": "unrealized",
           "book_id": "v1",
           "book_label": "Version 1.2"
@@ -6505,30 +6510,6 @@
         }
       ],
       "checks": [
-        {
-          "t": "2026-11-30T06:59:25Z",
-          "t_pt": "Nov 29, 2026, 10:59 PM PT",
-          "ticker": "KXBTC15M-26NOV300200-00",
-          "close_time": "2026-11-30T07:00:00Z",
-          "close_time_pt": "Nov 29, 2026, 11:00 PM PT",
-          "window_label": "10:45 PM \u2013 11:00 PM PT",
-          "action": "WAIT",
-          "label": "Too close to expiry",
-          "reason": "Only 0:35 left in this window, so Version 1 won\u2019t open another ticket.",
-          "reason_full": "Only 0:35 left in this window, so Version 1 won\u2019t open another ticket.",
-          "btc_price": 59982.33,
-          "strike": 60037.2,
-          "yes_ask": 0.001,
-          "no_ask": 1.0,
-          "side": null,
-          "ask": null,
-          "contracts": null,
-          "entry_price": null,
-          "cash": 76.78,
-          "book_id": "v1",
-          "book_label": "Version 1.2",
-          "open_count": 0
-        },
         {
           "t": "2026-11-30T07:04:26Z",
           "t_pt": "Nov 29, 2026, 11:04 PM PT",
@@ -8424,11 +8405,35 @@
           "book_id": "v1",
           "book_label": "Version 1.2",
           "open_count": 1
+        },
+        {
+          "t": "2026-11-30T14:25:24Z",
+          "t_pt": "Nov 30, 2026, 6:25 AM PT",
+          "ticker": "KXBTC15M-26NOV300930-30",
+          "close_time": "2026-11-30T14:30:00Z",
+          "close_time_pt": "Nov 30, 2026, 6:30 AM PT",
+          "window_label": "6:15 AM \u2013 6:30 AM PT",
+          "action": "HOLD",
+          "label": "HOLD 1 open \u00b7 cap reached",
+          "reason": "Already have 1 trades in this window \u2014 holding to settlement. BTC is +$48 above strike.",
+          "reason_full": "Already have 1 trades in this window \u2014 holding to settlement. BTC is +$48 above strike.",
+          "btc_price": 58976.55,
+          "strike": 58928.2,
+          "yes_ask": 0.64,
+          "no_ask": 0.37,
+          "side": "no",
+          "ask": null,
+          "contracts": 13,
+          "entry_price": 0.56,
+          "cash": 80.82,
+          "book_id": "v1",
+          "book_label": "Version 1.2",
+          "open_count": 1
         }
       ],
-      "equity": 85.89,
-      "pnl": -14.11,
-      "pnl_pct": -14.11,
+      "equity": 85.5,
+      "pnl": -14.5,
+      "pnl_pct": -14.5,
       "amount_bought": 149.08,
       "contracts_total": 271,
       "wins": 11,
@@ -8459,9 +8464,9 @@
         "Settled NO on KXBTC15M-26NOV300915-15: Settled NO at BTC 58928.2 vs strike 59110.76. PnL +5.23",
         "Opened NO 13x KXBTC15M-26NOV300930-30 @ 56\u00a2 (bought $7.51, $8 ticket, entry #1 in window)"
       ],
-      "net_pnl": -14.11,
-      "updated_at": "2026-11-30T14:20:24Z",
-      "updated_at_pt": "Nov 30, 2026, 6:20 AM PT"
+      "net_pnl": -14.5,
+      "updated_at": "2026-11-30T14:25:24Z",
+      "updated_at_pt": "Nov 30, 2026, 6:25 AM PT"
     },
     "v2": {
       "id": "v2",
@@ -8798,30 +8803,6 @@
         }
       ],
       "checks": [
-        {
-          "t": "2026-11-30T06:59:25Z",
-          "t_pt": "Nov 29, 2026, 10:59 PM PT",
-          "ticker": "KXBTC15M-26NOV300200-00",
-          "close_time": "2026-11-30T07:00:00Z",
-          "close_time_pt": "Nov 29, 2026, 11:00 PM PT",
-          "window_label": "10:45 PM \u2013 11:00 PM PT",
-          "action": "WAIT",
-          "label": "WAIT \u2014 Too close to expiry",
-          "reason": "Only 0:35 left in this window. The bot stands aside under 2 minutes.",
-          "reason_full": "Only 0:35 left in this window. The bot stands aside under 2 minutes.",
-          "btc_price": 59982.33,
-          "strike": 60037.2,
-          "yes_ask": 0.001,
-          "no_ask": 1.0,
-          "side": null,
-          "ask": null,
-          "contracts": null,
-          "entry_price": null,
-          "cash": 100.16,
-          "book_id": "v2",
-          "book_label": "Version 2.2",
-          "open_count": 0
-        },
         {
           "t": "2026-11-30T07:04:26Z",
           "t_pt": "Nov 29, 2026, 11:04 PM PT",
@@ -10717,6 +10698,30 @@
           "book_id": "v2",
           "book_label": "Version 2.2",
           "open_count": 0
+        },
+        {
+          "t": "2026-11-30T14:25:24Z",
+          "t_pt": "Nov 30, 2026, 6:25 AM PT",
+          "ticker": "KXBTC15M-26NOV300930-30",
+          "close_time": "2026-11-30T14:30:00Z",
+          "close_time_pt": "Nov 30, 2026, 6:30 AM PT",
+          "window_label": "6:15 AM \u2013 6:30 AM PT",
+          "action": "WAIT",
+          "label": "WAIT \u2014 No Trade",
+          "reason": "Choppy / no clean edge: price is above the strike, but the 1-minute trend/momentum is not cleanly bullish (EMA 9 is below EMA 21; price is below the 50-period EMA; RSI 47 is sho\u2026",
+          "reason_full": "Choppy / no clean edge: price is above the strike, but the 1-minute trend/momentum is not cleanly bullish (EMA 9 is below EMA 21; price is below the 50-period EMA; RSI 47 is sho\u2026",
+          "btc_price": 58976.55,
+          "strike": 58928.2,
+          "yes_ask": 0.64,
+          "no_ask": 0.37,
+          "side": null,
+          "ask": null,
+          "contracts": null,
+          "entry_price": null,
+          "cash": 126.74,
+          "book_id": "v2",
+          "book_label": "Version 2.2",
+          "open_count": 0
         }
       ],
       "equity": 126.74,
@@ -10732,18 +10737,18 @@
       "created_at": "2026-11-29T11:35:26Z",
       "events": [],
       "net_pnl": 26.74,
-      "updated_at": "2026-11-30T14:20:24Z",
-      "updated_at_pt": "Nov 30, 2026, 6:20 AM PT"
+      "updated_at": "2026-11-30T14:25:24Z",
+      "updated_at_pt": "Nov 30, 2026, 6:25 AM PT"
     },
     "leader": "v2",
     "leader_label": "Version 2 ahead",
-    "leader_margin": 40.85,
-    "leader_text": "Version 2 ahead by +$40.85",
+    "leader_margin": 41.24,
+    "leader_text": "Version 2 ahead by +$41.24",
     "choice": {
       "v1": {
         "action": "HOLD",
         "label": "HOLD 1 open \u00b7 cap reached",
-        "reason": "Already have 1 trades in this window \u2014 holding to settlement. BTC is +$32 above strike.",
+        "reason": "Already have 1 trades in this window \u2014 holding to settlement. BTC is +$48 above strike.",
         "side": "no",
         "ask": null,
         "strength": null,
@@ -10751,16 +10756,16 @@
       },
       "v2": {
         "action": "WAIT",
-        "label": "WAIT \u2014 Too close to strike",
-        "reason": "BTC +$31.96 vs the $58,928.20 strike. That\u2019s inside a $40 band, so settlement could still flip either way.",
+        "label": "WAIT \u2014 No Trade",
+        "reason": "Choppy / no clean edge: price is above the strike, but the 1-minute trend/momentum is not cleanly bullish (EMA 9 is below EMA 21; price is below the 50-period EMA; RSI 47 is sho\u2026",
         "side": null,
         "ask": null,
         "strength": null,
         "base_stake": null
       }
     },
-    "updated_at": "2026-11-30T14:20:24Z",
-    "updated_at_pt": "Nov 30, 2026, 6:20 AM PT"
+    "updated_at": "2026-11-30T14:25:24Z",
+    "updated_at_pt": "Nov 30, 2026, 6:25 AM PT"
   },
   "race_archive": [
     {
