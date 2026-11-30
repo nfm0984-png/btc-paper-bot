@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-11-30T08:44:27Z",
-  "generated_at_pt": "Nov 30, 2026, 12:44 AM PT",
+  "generated_at": "2026-11-30T10:21:56Z",
+  "generated_at_pt": "Nov 30, 2026, 2:21 AM PT",
   "strategy": {
     "version": 13,
     "updated_at": "2026-11-30T02:58:55Z",
@@ -40,14 +40,14 @@
     "plain_english": "Buys Yes/No when the 1-minute trend is clean, BTC is at least $40 from the strike, the ask is 35\u201375\u00a2, and 2\u201315 minutes remain in the window. Requires the 50-period EMA to agree. Requires a multi-timeframe consensus (at least two of the 5-minute, 15-minute, and 1-hour charts agreeing). Only buys when the spot-derived fair probability is at least the ask (no overpaying vs fair value). No extra chop filter. Sells early at the live Kalshi bid only when BTC breaks back through the strike and the 1m EMA 9/21 plus MACD both flip against the ticket. Otherwise holds to official settlement.",
     "metrics": {
       "overall": {
-        "trade_count": 55,
-        "wins": 42,
+        "trade_count": 56,
+        "wins": 43,
         "losses": 13,
-        "win_rate": 76.4,
-        "net_pnl": 51.66,
-        "profit_factor": 2.154,
+        "win_rate": 76.8,
+        "net_pnl": 54.13,
+        "profit_factor": 2.209,
         "max_drawdown_pct": 10.47,
-        "ending_equity": 151.66
+        "ending_equity": 154.13
       },
       "train": {
         "trade_count": 42,
@@ -60,22 +60,22 @@
         "ending_equity": 128.82
       },
       "val": {
-        "trade_count": 13,
-        "wins": 11,
+        "trade_count": 14,
+        "wins": 12,
         "losses": 2,
-        "win_rate": 84.6,
-        "net_pnl": 22.84,
-        "profit_factor": 6.71,
+        "win_rate": 85.7,
+        "net_pnl": 25.31,
+        "profit_factor": 7.327,
         "max_drawdown_pct": 1.82,
-        "ending_equity": 122.84
+        "ending_equity": 125.31
       },
       "windows": 1328,
       "train_windows": 929,
       "val_windows": 399,
       "promoted_from": 12,
       "candidate": "rsi_bull_55_70",
-      "metrics_updated_at": "2026-11-30T08:44:27Z",
-      "metrics_updated_at_pt": "Nov 30, 2026, 12:44 AM PT"
+      "metrics_updated_at": "2026-11-30T10:21:56Z",
+      "metrics_updated_at_pt": "Nov 30, 2026, 2:21 AM PT"
     },
     "chart_scorecard": {
       "windows": 1328,
@@ -85,68 +85,68 @@
           "name": "1m",
           "kind": "chart",
           "train": {
-            "trade_count": 70,
-            "wins": 47,
+            "trade_count": 71,
+            "wins": 48,
             "losses": 23,
-            "win_rate": 67.1,
-            "net_pnl": 21.15,
-            "profit_factor": 1.259,
+            "win_rate": 67.6,
+            "net_pnl": 23.03,
+            "profit_factor": 1.282,
             "max_drawdown_pct": 19.42,
-            "ending_equity": 121.15
+            "ending_equity": 123.03
           },
           "val": {
             "trade_count": 21,
             "wins": 17,
             "losses": 4,
             "win_rate": 81.0,
-            "net_pnl": 21.29,
-            "profit_factor": 2.194,
-            "max_drawdown_pct": 5.84,
-            "ending_equity": 121.29
+            "net_pnl": 21.88,
+            "profit_factor": 2.227,
+            "max_drawdown_pct": 5.92,
+            "ending_equity": 121.88
           },
           "overall": {
-            "trade_count": 91,
-            "wins": 64,
+            "trade_count": 92,
+            "wins": 65,
             "losses": 27,
-            "win_rate": 70.3,
-            "net_pnl": 42.44,
-            "profit_factor": 1.427,
+            "win_rate": 70.7,
+            "net_pnl": 44.91,
+            "profit_factor": 1.451,
             "max_drawdown_pct": 19.42,
-            "ending_equity": 142.44
+            "ending_equity": 144.91
           }
         },
         {
           "name": "5m",
           "kind": "chart",
           "train": {
-            "trade_count": 49,
-            "wins": 36,
+            "trade_count": 50,
+            "wins": 37,
             "losses": 13,
-            "win_rate": 73.5,
-            "net_pnl": 31.62,
-            "profit_factor": 1.64,
+            "win_rate": 74.0,
+            "net_pnl": 33.5,
+            "profit_factor": 1.678,
             "max_drawdown_pct": 11.67,
-            "ending_equity": 131.62
+            "ending_equity": 133.5
           },
           "val": {
             "trade_count": 14,
             "wins": 11,
             "losses": 3,
             "win_rate": 78.6,
-            "net_pnl": 12.92,
-            "profit_factor": 2.122,
-            "max_drawdown_pct": 6.24,
-            "ending_equity": 112.92
+            "net_pnl": 13.51,
+            "profit_factor": 2.173,
+            "max_drawdown_pct": 6.34,
+            "ending_equity": 113.51
           },
           "overall": {
-            "trade_count": 63,
-            "wins": 47,
+            "trade_count": 64,
+            "wins": 48,
             "losses": 16,
-            "win_rate": 74.6,
-            "net_pnl": 44.54,
-            "profit_factor": 1.731,
+            "win_rate": 75.0,
+            "net_pnl": 47.01,
+            "profit_factor": 1.771,
             "max_drawdown_pct": 11.67,
-            "ending_equity": 144.54
+            "ending_equity": 147.01
           }
         },
         {
@@ -163,24 +163,24 @@
             "ending_equity": 133.18
           },
           "val": {
-            "trade_count": 11,
-            "wins": 9,
+            "trade_count": 12,
+            "wins": 10,
             "losses": 2,
-            "win_rate": 81.8,
-            "net_pnl": 16.08,
-            "profit_factor": 5.02,
+            "win_rate": 83.3,
+            "net_pnl": 18.55,
+            "profit_factor": 5.638,
             "max_drawdown_pct": 1.83,
-            "ending_equity": 116.08
+            "ending_equity": 118.55
           },
           "overall": {
-            "trade_count": 52,
-            "wins": 40,
+            "trade_count": 53,
+            "wins": 41,
             "losses": 12,
-            "win_rate": 76.9,
-            "net_pnl": 49.26,
-            "profit_factor": 2.218,
+            "win_rate": 77.4,
+            "net_pnl": 51.73,
+            "profit_factor": 2.279,
             "max_drawdown_pct": 11.31,
-            "ending_equity": 149.26
+            "ending_equity": 151.73
           }
         },
         {
@@ -197,24 +197,24 @@
             "ending_equity": 105.29
           },
           "val": {
-            "trade_count": 12,
-            "wins": 9,
+            "trade_count": 13,
+            "wins": 10,
             "losses": 3,
-            "win_rate": 75.0,
-            "net_pnl": 13.75,
-            "profit_factor": 2.334,
+            "win_rate": 76.9,
+            "net_pnl": 16.22,
+            "profit_factor": 2.573,
             "max_drawdown_pct": 5.46,
-            "ending_equity": 113.75
+            "ending_equity": 116.22
           },
           "overall": {
-            "trade_count": 53,
-            "wins": 35,
+            "trade_count": 54,
+            "wins": 36,
             "losses": 18,
-            "win_rate": 66.0,
-            "net_pnl": 19.04,
-            "profit_factor": 1.3,
+            "win_rate": 66.7,
+            "net_pnl": 21.51,
+            "profit_factor": 1.339,
             "max_drawdown_pct": 13.03,
-            "ending_equity": 119.04
+            "ending_equity": 121.51
           }
         },
         {
@@ -231,24 +231,24 @@
             "ending_equity": 128.82
           },
           "val": {
-            "trade_count": 13,
-            "wins": 11,
+            "trade_count": 14,
+            "wins": 12,
             "losses": 2,
-            "win_rate": 84.6,
-            "net_pnl": 22.84,
-            "profit_factor": 6.71,
+            "win_rate": 85.7,
+            "net_pnl": 25.31,
+            "profit_factor": 7.327,
             "max_drawdown_pct": 1.82,
-            "ending_equity": 122.84
+            "ending_equity": 125.31
           },
           "overall": {
-            "trade_count": 55,
-            "wins": 42,
+            "trade_count": 56,
+            "wins": 43,
             "losses": 13,
-            "win_rate": 76.4,
-            "net_pnl": 51.66,
-            "profit_factor": 2.154,
+            "win_rate": 76.8,
+            "net_pnl": 54.13,
+            "profit_factor": 2.209,
             "max_drawdown_pct": 10.47,
-            "ending_equity": 151.66
+            "ending_equity": 154.13
           }
         },
         {
@@ -265,24 +265,24 @@
             "ending_equity": 107.63
           },
           "val": {
-            "trade_count": 20,
-            "wins": 15,
+            "trade_count": 21,
+            "wins": 16,
             "losses": 5,
-            "win_rate": 75.0,
-            "net_pnl": 19.32,
-            "profit_factor": 2.289,
+            "win_rate": 76.2,
+            "net_pnl": 21.79,
+            "profit_factor": 2.454,
             "max_drawdown_pct": 4.95,
-            "ending_equity": 119.32
+            "ending_equity": 121.79
           },
           "overall": {
-            "trade_count": 85,
-            "wins": 57,
+            "trade_count": 86,
+            "wins": 58,
             "losses": 28,
-            "win_rate": 67.1,
-            "net_pnl": 26.95,
-            "profit_factor": 1.268,
+            "win_rate": 67.4,
+            "net_pnl": 29.42,
+            "profit_factor": 1.293,
             "max_drawdown_pct": 18.79,
-            "ending_equity": 126.95
+            "ending_equity": 129.42
           }
         },
         {
@@ -299,24 +299,24 @@
             "ending_equity": 117.89
           },
           "val": {
-            "trade_count": 8,
-            "wins": 8,
+            "trade_count": 9,
+            "wins": 9,
             "losses": 0,
             "win_rate": 100.0,
-            "net_pnl": 20.51,
+            "net_pnl": 22.98,
             "profit_factor": 999.0,
             "max_drawdown_pct": 0.0,
-            "ending_equity": 120.51
+            "ending_equity": 122.98
           },
           "overall": {
-            "trade_count": 32,
-            "wins": 26,
+            "trade_count": 33,
+            "wins": 27,
             "losses": 6,
-            "win_rate": 81.2,
-            "net_pnl": 38.4,
-            "profit_factor": 2.718,
+            "win_rate": 81.8,
+            "net_pnl": 40.87,
+            "profit_factor": 2.829,
             "max_drawdown_pct": 11.5,
-            "ending_equity": 138.4
+            "ending_equity": 140.87
           }
         },
         {
@@ -401,24 +401,24 @@
             "ending_equity": 128.82
           },
           "val": {
-            "trade_count": 13,
-            "wins": 11,
+            "trade_count": 14,
+            "wins": 12,
             "losses": 2,
-            "win_rate": 84.6,
-            "net_pnl": 22.84,
-            "profit_factor": 6.71,
+            "win_rate": 85.7,
+            "net_pnl": 25.31,
+            "profit_factor": 7.327,
             "max_drawdown_pct": 1.82,
-            "ending_equity": 122.84
+            "ending_equity": 125.31
           },
           "overall": {
-            "trade_count": 55,
-            "wins": 42,
+            "trade_count": 56,
+            "wins": 43,
             "losses": 13,
-            "win_rate": 76.4,
-            "net_pnl": 51.66,
-            "profit_factor": 2.154,
+            "win_rate": 76.8,
+            "net_pnl": 54.13,
+            "profit_factor": 2.209,
             "max_drawdown_pct": 10.47,
-            "ending_equity": 151.66
+            "ending_equity": 154.13
           }
         },
         {
@@ -435,24 +435,24 @@
             "ending_equity": 128.82
           },
           "val": {
-            "trade_count": 13,
-            "wins": 11,
+            "trade_count": 14,
+            "wins": 12,
             "losses": 2,
-            "win_rate": 84.6,
-            "net_pnl": 22.84,
-            "profit_factor": 6.71,
+            "win_rate": 85.7,
+            "net_pnl": 25.31,
+            "profit_factor": 7.327,
             "max_drawdown_pct": 1.82,
-            "ending_equity": 122.84
+            "ending_equity": 125.31
           },
           "overall": {
-            "trade_count": 55,
-            "wins": 42,
+            "trade_count": 56,
+            "wins": 43,
             "losses": 13,
-            "win_rate": 76.4,
-            "net_pnl": 51.66,
-            "profit_factor": 2.154,
+            "win_rate": 76.8,
+            "net_pnl": 54.13,
+            "profit_factor": 2.209,
             "max_drawdown_pct": 10.47,
-            "ending_equity": 151.66
+            "ending_equity": 154.13
           }
         },
         {
@@ -469,24 +469,24 @@
             "ending_equity": 128.82
           },
           "val": {
-            "trade_count": 13,
-            "wins": 11,
+            "trade_count": 14,
+            "wins": 12,
             "losses": 2,
-            "win_rate": 84.6,
-            "net_pnl": 22.84,
-            "profit_factor": 6.71,
+            "win_rate": 85.7,
+            "net_pnl": 25.31,
+            "profit_factor": 7.327,
             "max_drawdown_pct": 1.82,
-            "ending_equity": 122.84
+            "ending_equity": 125.31
           },
           "overall": {
-            "trade_count": 55,
-            "wins": 42,
+            "trade_count": 56,
+            "wins": 43,
             "losses": 13,
-            "win_rate": 76.4,
-            "net_pnl": 51.66,
-            "profit_factor": 2.154,
+            "win_rate": 76.8,
+            "net_pnl": 54.13,
+            "profit_factor": 2.209,
             "max_drawdown_pct": 10.47,
-            "ending_equity": 151.66
+            "ending_equity": 154.13
           }
         },
         {
@@ -503,24 +503,24 @@
             "ending_equity": 128.82
           },
           "val": {
-            "trade_count": 13,
-            "wins": 11,
+            "trade_count": 14,
+            "wins": 12,
             "losses": 2,
-            "win_rate": 84.6,
-            "net_pnl": 22.84,
-            "profit_factor": 6.71,
+            "win_rate": 85.7,
+            "net_pnl": 25.31,
+            "profit_factor": 7.327,
             "max_drawdown_pct": 1.82,
-            "ending_equity": 122.84
+            "ending_equity": 125.31
           },
           "overall": {
-            "trade_count": 55,
-            "wins": 42,
+            "trade_count": 56,
+            "wins": 43,
             "losses": 13,
-            "win_rate": 76.4,
-            "net_pnl": 51.66,
-            "profit_factor": 2.154,
+            "win_rate": 76.8,
+            "net_pnl": 54.13,
+            "profit_factor": 2.209,
             "max_drawdown_pct": 10.47,
-            "ending_equity": 151.66
+            "ending_equity": 154.13
           }
         },
         {
@@ -537,24 +537,24 @@
             "ending_equity": 128.82
           },
           "val": {
-            "trade_count": 13,
-            "wins": 11,
+            "trade_count": 14,
+            "wins": 12,
             "losses": 2,
-            "win_rate": 84.6,
-            "net_pnl": 22.84,
-            "profit_factor": 6.71,
+            "win_rate": 85.7,
+            "net_pnl": 25.31,
+            "profit_factor": 7.327,
             "max_drawdown_pct": 1.82,
-            "ending_equity": 122.84
+            "ending_equity": 125.31
           },
           "overall": {
-            "trade_count": 55,
-            "wins": 42,
+            "trade_count": 56,
+            "wins": 43,
             "losses": 13,
-            "win_rate": 76.4,
-            "net_pnl": 51.66,
-            "profit_factor": 2.154,
+            "win_rate": 76.8,
+            "net_pnl": 54.13,
+            "profit_factor": 2.209,
             "max_drawdown_pct": 10.47,
-            "ending_equity": 151.66
+            "ending_equity": 154.13
           }
         },
         {
@@ -571,24 +571,24 @@
             "ending_equity": 128.82
           },
           "val": {
-            "trade_count": 13,
-            "wins": 11,
+            "trade_count": 14,
+            "wins": 12,
             "losses": 2,
-            "win_rate": 84.6,
-            "net_pnl": 22.84,
-            "profit_factor": 6.71,
+            "win_rate": 85.7,
+            "net_pnl": 25.31,
+            "profit_factor": 7.327,
             "max_drawdown_pct": 1.82,
-            "ending_equity": 122.84
+            "ending_equity": 125.31
           },
           "overall": {
-            "trade_count": 55,
-            "wins": 42,
+            "trade_count": 56,
+            "wins": 43,
             "losses": 13,
-            "win_rate": 76.4,
-            "net_pnl": 51.66,
-            "profit_factor": 2.154,
+            "win_rate": 76.8,
+            "net_pnl": 54.13,
+            "profit_factor": 2.209,
             "max_drawdown_pct": 10.47,
-            "ending_equity": 151.66
+            "ending_equity": 154.13
           }
         },
         {
@@ -605,24 +605,24 @@
             "ending_equity": 128.82
           },
           "val": {
-            "trade_count": 13,
-            "wins": 11,
+            "trade_count": 14,
+            "wins": 12,
             "losses": 2,
-            "win_rate": 84.6,
-            "net_pnl": 22.84,
-            "profit_factor": 6.71,
+            "win_rate": 85.7,
+            "net_pnl": 25.31,
+            "profit_factor": 7.327,
             "max_drawdown_pct": 1.82,
-            "ending_equity": 122.84
+            "ending_equity": 125.31
           },
           "overall": {
-            "trade_count": 55,
-            "wins": 42,
+            "trade_count": 56,
+            "wins": 43,
             "losses": 13,
-            "win_rate": 76.4,
-            "net_pnl": 51.66,
-            "profit_factor": 2.154,
+            "win_rate": 76.8,
+            "net_pnl": 54.13,
+            "profit_factor": 2.209,
             "max_drawdown_pct": 10.47,
-            "ending_equity": 151.66
+            "ending_equity": 154.13
           }
         },
         {
@@ -639,24 +639,24 @@
             "ending_equity": 128.82
           },
           "val": {
-            "trade_count": 13,
-            "wins": 11,
+            "trade_count": 14,
+            "wins": 12,
             "losses": 2,
-            "win_rate": 84.6,
-            "net_pnl": 22.84,
-            "profit_factor": 6.71,
+            "win_rate": 85.7,
+            "net_pnl": 25.31,
+            "profit_factor": 7.327,
             "max_drawdown_pct": 1.82,
-            "ending_equity": 122.84
+            "ending_equity": 125.31
           },
           "overall": {
-            "trade_count": 55,
-            "wins": 42,
+            "trade_count": 56,
+            "wins": 43,
             "losses": 13,
-            "win_rate": 76.4,
-            "net_pnl": 51.66,
-            "profit_factor": 2.154,
+            "win_rate": 76.8,
+            "net_pnl": 54.13,
+            "profit_factor": 2.209,
             "max_drawdown_pct": 10.47,
-            "ending_equity": 151.66
+            "ending_equity": 154.13
           }
         },
         {
@@ -673,41 +673,41 @@
             "ending_equity": 128.82
           },
           "val": {
-            "trade_count": 13,
-            "wins": 11,
+            "trade_count": 14,
+            "wins": 12,
             "losses": 2,
-            "win_rate": 84.6,
-            "net_pnl": 22.84,
-            "profit_factor": 6.71,
+            "win_rate": 85.7,
+            "net_pnl": 25.31,
+            "profit_factor": 7.327,
             "max_drawdown_pct": 1.82,
-            "ending_equity": 122.84
+            "ending_equity": 125.31
           },
           "overall": {
-            "trade_count": 55,
-            "wins": 42,
+            "trade_count": 56,
+            "wins": 43,
             "losses": 13,
-            "win_rate": 76.4,
-            "net_pnl": 51.66,
-            "profit_factor": 2.154,
+            "win_rate": 76.8,
+            "net_pnl": 54.13,
+            "profit_factor": 2.209,
             "max_drawdown_pct": 10.47,
-            "ending_equity": 151.66
+            "ending_equity": 154.13
           }
         }
       ],
       "best_chart": "multi-TF",
       "best_exit": "hold to expiry",
       "best_reader": "spread \u22644\u00a2",
-      "takeaway": "Best unseen chart is multi-TF (+$22.84, 84.6% WR on 13 trades). Best market-reader gate is spread \u22644\u00a2 (+$22.84). Best exit rule is hold to expiry (+$22.84, 84.6% WR on 13 trades) on 1328 windows with a full bid path."
+      "takeaway": "Best unseen chart is multi-TF (+$25.31, 85.7% WR on 14 trades). Best market-reader gate is spread \u22644\u00a2 (+$25.31). Best exit rule is hold to expiry (+$25.31, 85.7% WR on 14 trades) on 1328 windows with a full bid path."
     },
     "last_promoted_at": "2026-11-30T02:58:55Z",
     "last_promoted_at_pt": "Nov 29, 2026, 6:58 PM PT",
     "v1": {
       "label": "Version 1.2 \u00b7 Chart-Confirmed Active",
-      "version_n": 11,
+      "version_n": 12,
       "params": {
         "min_ask_cents": 35,
         "max_ask_cents": 65,
-        "min_strike_gap_usd": 25.0,
+        "min_strike_gap_usd": 30.0,
         "min_mins_left": 2,
         "max_entries_per_window": 1,
         "allow_flip": false,
@@ -724,49 +724,49 @@
       },
       "metrics": {
         "overall": {
-          "trade_count": 133,
-          "wins": 94,
-          "losses": 39,
-          "win_rate": 70.7,
-          "net_pnl": 109.96,
-          "profit_factor": 1.392,
-          "max_drawdown_pct": 17.51,
-          "ending_equity": 209.96
+          "trade_count": 110,
+          "wins": 79,
+          "losses": 31,
+          "win_rate": 71.8,
+          "net_pnl": 103.31,
+          "profit_factor": 1.468,
+          "max_drawdown_pct": 21.06,
+          "ending_equity": 203.31
         },
         "train": {
-          "trade_count": 95,
-          "wins": 68,
-          "losses": 27,
-          "win_rate": 71.6,
-          "net_pnl": 93.12,
-          "profit_factor": 1.478,
-          "max_drawdown_pct": 17.51,
-          "ending_equity": 193.12
+          "trade_count": 82,
+          "wins": 59,
+          "losses": 23,
+          "win_rate": 72.0,
+          "net_pnl": 79.36,
+          "profit_factor": 1.483,
+          "max_drawdown_pct": 21.06,
+          "ending_equity": 179.36
         },
         "val": {
-          "trade_count": 38,
-          "wins": 26,
-          "losses": 12,
-          "win_rate": 68.4,
-          "net_pnl": 16.84,
-          "profit_factor": 1.196,
-          "max_drawdown_pct": 29.56,
-          "ending_equity": 116.84
+          "trade_count": 28,
+          "wins": 20,
+          "losses": 8,
+          "win_rate": 71.4,
+          "net_pnl": 23.95,
+          "profit_factor": 1.422,
+          "max_drawdown_pct": 17.68,
+          "ending_equity": 123.95
         },
         "train_windows": 929,
         "val_windows": 399
       },
-      "candidate": "v1_max_ask_65",
-      "rules": "Buys the side BTC is on (Yes above the strike, No below) when BTC is at least $25 from the strike, the ask is 35\u201365\u00a2, and 2+ minutes remain. Scores the 1m EMA 9/21/50, MACD, RSI and the 5-minute trend to pick its conviction. The 15-minute trend must not point against the side. Spot-derived fair value must be at least the ask (no overpaying). At most 1 ticket per 15-minute window and never the opposite side of a held ticket. Takes profit at the live Kalshi bid once it reaches 90\u00a2+ and 1m momentum stalls. Otherwise holds to official settlement.",
-      "last_promoted_at": "2026-11-30T02:58:55Z",
-      "last_promoted_at_pt": "Nov 29, 2026, 6:58 PM PT",
-      "metrics_updated_at": "2026-11-30T08:44:27Z",
-      "metrics_updated_at_pt": "Nov 30, 2026, 12:44 AM PT"
+      "candidate": "v1_gap_30",
+      "rules": "Buys the side BTC is on (Yes above the strike, No below) when BTC is at least $30 from the strike, the ask is 35\u201365\u00a2, and 2+ minutes remain. Scores the 1m EMA 9/21/50, MACD, RSI and the 5-minute trend to pick its conviction. The 15-minute trend must not point against the side. Spot-derived fair value must be at least the ask (no overpaying). At most 1 ticket per 15-minute window and never the opposite side of a held ticket. Takes profit at the live Kalshi bid once it reaches 90\u00a2+ and 1m momentum stalls. Otherwise holds to official settlement.",
+      "last_promoted_at": "2026-11-30T10:21:56Z",
+      "last_promoted_at_pt": "Nov 30, 2026, 2:21 AM PT",
+      "metrics_updated_at": "2026-11-30T10:21:56Z",
+      "metrics_updated_at_pt": "Nov 30, 2026, 2:21 AM PT"
     }
   },
   "learning": {
-    "generated_at": "2026-11-30T08:44:27Z",
-    "generated_at_pt": "Nov 30, 2026, 12:44 AM PT",
+    "generated_at": "2026-11-30T10:21:56Z",
+    "generated_at_pt": "Nov 30, 2026, 2:21 AM PT",
     "windows": 1328,
     "history_days": 14,
     "train_windows": 929,
@@ -782,68 +782,68 @@
           "name": "1m",
           "kind": "chart",
           "train": {
-            "trade_count": 70,
-            "wins": 47,
+            "trade_count": 71,
+            "wins": 48,
             "losses": 23,
-            "win_rate": 67.1,
-            "net_pnl": 21.15,
-            "profit_factor": 1.259,
+            "win_rate": 67.6,
+            "net_pnl": 23.03,
+            "profit_factor": 1.282,
             "max_drawdown_pct": 19.42,
-            "ending_equity": 121.15
+            "ending_equity": 123.03
           },
           "val": {
             "trade_count": 21,
             "wins": 17,
             "losses": 4,
             "win_rate": 81.0,
-            "net_pnl": 21.29,
-            "profit_factor": 2.194,
-            "max_drawdown_pct": 5.84,
-            "ending_equity": 121.29
+            "net_pnl": 21.88,
+            "profit_factor": 2.227,
+            "max_drawdown_pct": 5.92,
+            "ending_equity": 121.88
           },
           "overall": {
-            "trade_count": 91,
-            "wins": 64,
+            "trade_count": 92,
+            "wins": 65,
             "losses": 27,
-            "win_rate": 70.3,
-            "net_pnl": 42.44,
-            "profit_factor": 1.427,
+            "win_rate": 70.7,
+            "net_pnl": 44.91,
+            "profit_factor": 1.451,
             "max_drawdown_pct": 19.42,
-            "ending_equity": 142.44
+            "ending_equity": 144.91
           }
         },
         {
           "name": "5m",
           "kind": "chart",
           "train": {
-            "trade_count": 49,
-            "wins": 36,
+            "trade_count": 50,
+            "wins": 37,
             "losses": 13,
-            "win_rate": 73.5,
-            "net_pnl": 31.62,
-            "profit_factor": 1.64,
+            "win_rate": 74.0,
+            "net_pnl": 33.5,
+            "profit_factor": 1.678,
             "max_drawdown_pct": 11.67,
-            "ending_equity": 131.62
+            "ending_equity": 133.5
           },
           "val": {
             "trade_count": 14,
             "wins": 11,
             "losses": 3,
             "win_rate": 78.6,
-            "net_pnl": 12.92,
-            "profit_factor": 2.122,
-            "max_drawdown_pct": 6.24,
-            "ending_equity": 112.92
+            "net_pnl": 13.51,
+            "profit_factor": 2.173,
+            "max_drawdown_pct": 6.34,
+            "ending_equity": 113.51
           },
           "overall": {
-            "trade_count": 63,
-            "wins": 47,
+            "trade_count": 64,
+            "wins": 48,
             "losses": 16,
-            "win_rate": 74.6,
-            "net_pnl": 44.54,
-            "profit_factor": 1.731,
+            "win_rate": 75.0,
+            "net_pnl": 47.01,
+            "profit_factor": 1.771,
             "max_drawdown_pct": 11.67,
-            "ending_equity": 144.54
+            "ending_equity": 147.01
           }
         },
         {
@@ -860,24 +860,24 @@
             "ending_equity": 133.18
           },
           "val": {
-            "trade_count": 11,
-            "wins": 9,
+            "trade_count": 12,
+            "wins": 10,
             "losses": 2,
-            "win_rate": 81.8,
-            "net_pnl": 16.08,
-            "profit_factor": 5.02,
+            "win_rate": 83.3,
+            "net_pnl": 18.55,
+            "profit_factor": 5.638,
             "max_drawdown_pct": 1.83,
-            "ending_equity": 116.08
+            "ending_equity": 118.55
           },
           "overall": {
-            "trade_count": 52,
-            "wins": 40,
+            "trade_count": 53,
+            "wins": 41,
             "losses": 12,
-            "win_rate": 76.9,
-            "net_pnl": 49.26,
-            "profit_factor": 2.218,
+            "win_rate": 77.4,
+            "net_pnl": 51.73,
+            "profit_factor": 2.279,
             "max_drawdown_pct": 11.31,
-            "ending_equity": 149.26
+            "ending_equity": 151.73
           }
         },
         {
@@ -894,24 +894,24 @@
             "ending_equity": 105.29
           },
           "val": {
-            "trade_count": 12,
-            "wins": 9,
+            "trade_count": 13,
+            "wins": 10,
             "losses": 3,
-            "win_rate": 75.0,
-            "net_pnl": 13.75,
-            "profit_factor": 2.334,
+            "win_rate": 76.9,
+            "net_pnl": 16.22,
+            "profit_factor": 2.573,
             "max_drawdown_pct": 5.46,
-            "ending_equity": 113.75
+            "ending_equity": 116.22
           },
           "overall": {
-            "trade_count": 53,
-            "wins": 35,
+            "trade_count": 54,
+            "wins": 36,
             "losses": 18,
-            "win_rate": 66.0,
-            "net_pnl": 19.04,
-            "profit_factor": 1.3,
+            "win_rate": 66.7,
+            "net_pnl": 21.51,
+            "profit_factor": 1.339,
             "max_drawdown_pct": 13.03,
-            "ending_equity": 119.04
+            "ending_equity": 121.51
           }
         },
         {
@@ -928,24 +928,24 @@
             "ending_equity": 128.82
           },
           "val": {
-            "trade_count": 13,
-            "wins": 11,
+            "trade_count": 14,
+            "wins": 12,
             "losses": 2,
-            "win_rate": 84.6,
-            "net_pnl": 22.84,
-            "profit_factor": 6.71,
+            "win_rate": 85.7,
+            "net_pnl": 25.31,
+            "profit_factor": 7.327,
             "max_drawdown_pct": 1.82,
-            "ending_equity": 122.84
+            "ending_equity": 125.31
           },
           "overall": {
-            "trade_count": 55,
-            "wins": 42,
+            "trade_count": 56,
+            "wins": 43,
             "losses": 13,
-            "win_rate": 76.4,
-            "net_pnl": 51.66,
-            "profit_factor": 2.154,
+            "win_rate": 76.8,
+            "net_pnl": 54.13,
+            "profit_factor": 2.209,
             "max_drawdown_pct": 10.47,
-            "ending_equity": 151.66
+            "ending_equity": 154.13
           }
         },
         {
@@ -962,24 +962,24 @@
             "ending_equity": 107.63
           },
           "val": {
-            "trade_count": 20,
-            "wins": 15,
+            "trade_count": 21,
+            "wins": 16,
             "losses": 5,
-            "win_rate": 75.0,
-            "net_pnl": 19.32,
-            "profit_factor": 2.289,
+            "win_rate": 76.2,
+            "net_pnl": 21.79,
+            "profit_factor": 2.454,
             "max_drawdown_pct": 4.95,
-            "ending_equity": 119.32
+            "ending_equity": 121.79
           },
           "overall": {
-            "trade_count": 85,
-            "wins": 57,
+            "trade_count": 86,
+            "wins": 58,
             "losses": 28,
-            "win_rate": 67.1,
-            "net_pnl": 26.95,
-            "profit_factor": 1.268,
+            "win_rate": 67.4,
+            "net_pnl": 29.42,
+            "profit_factor": 1.293,
             "max_drawdown_pct": 18.79,
-            "ending_equity": 126.95
+            "ending_equity": 129.42
           }
         },
         {
@@ -996,24 +996,24 @@
             "ending_equity": 117.89
           },
           "val": {
-            "trade_count": 8,
-            "wins": 8,
+            "trade_count": 9,
+            "wins": 9,
             "losses": 0,
             "win_rate": 100.0,
-            "net_pnl": 20.51,
+            "net_pnl": 22.98,
             "profit_factor": 999.0,
             "max_drawdown_pct": 0.0,
-            "ending_equity": 120.51
+            "ending_equity": 122.98
           },
           "overall": {
-            "trade_count": 32,
-            "wins": 26,
+            "trade_count": 33,
+            "wins": 27,
             "losses": 6,
-            "win_rate": 81.2,
-            "net_pnl": 38.4,
-            "profit_factor": 2.718,
+            "win_rate": 81.8,
+            "net_pnl": 40.87,
+            "profit_factor": 2.829,
             "max_drawdown_pct": 11.5,
-            "ending_equity": 138.4
+            "ending_equity": 140.87
           }
         },
         {
@@ -1098,24 +1098,24 @@
             "ending_equity": 128.82
           },
           "val": {
-            "trade_count": 13,
-            "wins": 11,
+            "trade_count": 14,
+            "wins": 12,
             "losses": 2,
-            "win_rate": 84.6,
-            "net_pnl": 22.84,
-            "profit_factor": 6.71,
+            "win_rate": 85.7,
+            "net_pnl": 25.31,
+            "profit_factor": 7.327,
             "max_drawdown_pct": 1.82,
-            "ending_equity": 122.84
+            "ending_equity": 125.31
           },
           "overall": {
-            "trade_count": 55,
-            "wins": 42,
+            "trade_count": 56,
+            "wins": 43,
             "losses": 13,
-            "win_rate": 76.4,
-            "net_pnl": 51.66,
-            "profit_factor": 2.154,
+            "win_rate": 76.8,
+            "net_pnl": 54.13,
+            "profit_factor": 2.209,
             "max_drawdown_pct": 10.47,
-            "ending_equity": 151.66
+            "ending_equity": 154.13
           }
         },
         {
@@ -1132,24 +1132,24 @@
             "ending_equity": 128.82
           },
           "val": {
-            "trade_count": 13,
-            "wins": 11,
+            "trade_count": 14,
+            "wins": 12,
             "losses": 2,
-            "win_rate": 84.6,
-            "net_pnl": 22.84,
-            "profit_factor": 6.71,
+            "win_rate": 85.7,
+            "net_pnl": 25.31,
+            "profit_factor": 7.327,
             "max_drawdown_pct": 1.82,
-            "ending_equity": 122.84
+            "ending_equity": 125.31
           },
           "overall": {
-            "trade_count": 55,
-            "wins": 42,
+            "trade_count": 56,
+            "wins": 43,
             "losses": 13,
-            "win_rate": 76.4,
-            "net_pnl": 51.66,
-            "profit_factor": 2.154,
+            "win_rate": 76.8,
+            "net_pnl": 54.13,
+            "profit_factor": 2.209,
             "max_drawdown_pct": 10.47,
-            "ending_equity": 151.66
+            "ending_equity": 154.13
           }
         },
         {
@@ -1166,24 +1166,24 @@
             "ending_equity": 128.82
           },
           "val": {
-            "trade_count": 13,
-            "wins": 11,
+            "trade_count": 14,
+            "wins": 12,
             "losses": 2,
-            "win_rate": 84.6,
-            "net_pnl": 22.84,
-            "profit_factor": 6.71,
+            "win_rate": 85.7,
+            "net_pnl": 25.31,
+            "profit_factor": 7.327,
             "max_drawdown_pct": 1.82,
-            "ending_equity": 122.84
+            "ending_equity": 125.31
           },
           "overall": {
-            "trade_count": 55,
-            "wins": 42,
+            "trade_count": 56,
+            "wins": 43,
             "losses": 13,
-            "win_rate": 76.4,
-            "net_pnl": 51.66,
-            "profit_factor": 2.154,
+            "win_rate": 76.8,
+            "net_pnl": 54.13,
+            "profit_factor": 2.209,
             "max_drawdown_pct": 10.47,
-            "ending_equity": 151.66
+            "ending_equity": 154.13
           }
         },
         {
@@ -1200,24 +1200,24 @@
             "ending_equity": 128.82
           },
           "val": {
-            "trade_count": 13,
-            "wins": 11,
+            "trade_count": 14,
+            "wins": 12,
             "losses": 2,
-            "win_rate": 84.6,
-            "net_pnl": 22.84,
-            "profit_factor": 6.71,
+            "win_rate": 85.7,
+            "net_pnl": 25.31,
+            "profit_factor": 7.327,
             "max_drawdown_pct": 1.82,
-            "ending_equity": 122.84
+            "ending_equity": 125.31
           },
           "overall": {
-            "trade_count": 55,
-            "wins": 42,
+            "trade_count": 56,
+            "wins": 43,
             "losses": 13,
-            "win_rate": 76.4,
-            "net_pnl": 51.66,
-            "profit_factor": 2.154,
+            "win_rate": 76.8,
+            "net_pnl": 54.13,
+            "profit_factor": 2.209,
             "max_drawdown_pct": 10.47,
-            "ending_equity": 151.66
+            "ending_equity": 154.13
           }
         },
         {
@@ -1234,24 +1234,24 @@
             "ending_equity": 128.82
           },
           "val": {
-            "trade_count": 13,
-            "wins": 11,
+            "trade_count": 14,
+            "wins": 12,
             "losses": 2,
-            "win_rate": 84.6,
-            "net_pnl": 22.84,
-            "profit_factor": 6.71,
+            "win_rate": 85.7,
+            "net_pnl": 25.31,
+            "profit_factor": 7.327,
             "max_drawdown_pct": 1.82,
-            "ending_equity": 122.84
+            "ending_equity": 125.31
           },
           "overall": {
-            "trade_count": 55,
-            "wins": 42,
+            "trade_count": 56,
+            "wins": 43,
             "losses": 13,
-            "win_rate": 76.4,
-            "net_pnl": 51.66,
-            "profit_factor": 2.154,
+            "win_rate": 76.8,
+            "net_pnl": 54.13,
+            "profit_factor": 2.209,
             "max_drawdown_pct": 10.47,
-            "ending_equity": 151.66
+            "ending_equity": 154.13
           }
         },
         {
@@ -1268,24 +1268,24 @@
             "ending_equity": 128.82
           },
           "val": {
-            "trade_count": 13,
-            "wins": 11,
+            "trade_count": 14,
+            "wins": 12,
             "losses": 2,
-            "win_rate": 84.6,
-            "net_pnl": 22.84,
-            "profit_factor": 6.71,
+            "win_rate": 85.7,
+            "net_pnl": 25.31,
+            "profit_factor": 7.327,
             "max_drawdown_pct": 1.82,
-            "ending_equity": 122.84
+            "ending_equity": 125.31
           },
           "overall": {
-            "trade_count": 55,
-            "wins": 42,
+            "trade_count": 56,
+            "wins": 43,
             "losses": 13,
-            "win_rate": 76.4,
-            "net_pnl": 51.66,
-            "profit_factor": 2.154,
+            "win_rate": 76.8,
+            "net_pnl": 54.13,
+            "profit_factor": 2.209,
             "max_drawdown_pct": 10.47,
-            "ending_equity": 151.66
+            "ending_equity": 154.13
           }
         },
         {
@@ -1302,24 +1302,24 @@
             "ending_equity": 128.82
           },
           "val": {
-            "trade_count": 13,
-            "wins": 11,
+            "trade_count": 14,
+            "wins": 12,
             "losses": 2,
-            "win_rate": 84.6,
-            "net_pnl": 22.84,
-            "profit_factor": 6.71,
+            "win_rate": 85.7,
+            "net_pnl": 25.31,
+            "profit_factor": 7.327,
             "max_drawdown_pct": 1.82,
-            "ending_equity": 122.84
+            "ending_equity": 125.31
           },
           "overall": {
-            "trade_count": 55,
-            "wins": 42,
+            "trade_count": 56,
+            "wins": 43,
             "losses": 13,
-            "win_rate": 76.4,
-            "net_pnl": 51.66,
-            "profit_factor": 2.154,
+            "win_rate": 76.8,
+            "net_pnl": 54.13,
+            "profit_factor": 2.209,
             "max_drawdown_pct": 10.47,
-            "ending_equity": 151.66
+            "ending_equity": 154.13
           }
         },
         {
@@ -1336,24 +1336,24 @@
             "ending_equity": 128.82
           },
           "val": {
-            "trade_count": 13,
-            "wins": 11,
+            "trade_count": 14,
+            "wins": 12,
             "losses": 2,
-            "win_rate": 84.6,
-            "net_pnl": 22.84,
-            "profit_factor": 6.71,
+            "win_rate": 85.7,
+            "net_pnl": 25.31,
+            "profit_factor": 7.327,
             "max_drawdown_pct": 1.82,
-            "ending_equity": 122.84
+            "ending_equity": 125.31
           },
           "overall": {
-            "trade_count": 55,
-            "wins": 42,
+            "trade_count": 56,
+            "wins": 43,
             "losses": 13,
-            "win_rate": 76.4,
-            "net_pnl": 51.66,
-            "profit_factor": 2.154,
+            "win_rate": 76.8,
+            "net_pnl": 54.13,
+            "profit_factor": 2.209,
             "max_drawdown_pct": 10.47,
-            "ending_equity": 151.66
+            "ending_equity": 154.13
           }
         },
         {
@@ -1370,65 +1370,65 @@
             "ending_equity": 128.82
           },
           "val": {
-            "trade_count": 13,
-            "wins": 11,
+            "trade_count": 14,
+            "wins": 12,
             "losses": 2,
-            "win_rate": 84.6,
-            "net_pnl": 22.84,
-            "profit_factor": 6.71,
+            "win_rate": 85.7,
+            "net_pnl": 25.31,
+            "profit_factor": 7.327,
             "max_drawdown_pct": 1.82,
-            "ending_equity": 122.84
+            "ending_equity": 125.31
           },
           "overall": {
-            "trade_count": 55,
-            "wins": 42,
+            "trade_count": 56,
+            "wins": 43,
             "losses": 13,
-            "win_rate": 76.4,
-            "net_pnl": 51.66,
-            "profit_factor": 2.154,
+            "win_rate": 76.8,
+            "net_pnl": 54.13,
+            "profit_factor": 2.209,
             "max_drawdown_pct": 10.47,
-            "ending_equity": 151.66
+            "ending_equity": 154.13
           }
         }
       ],
       "best_chart": "multi-TF",
       "best_exit": "hold to expiry",
       "best_reader": "spread \u22644\u00a2",
-      "takeaway": "Best unseen chart is multi-TF (+$22.84, 84.6% WR on 13 trades). Best market-reader gate is spread \u22644\u00a2 (+$22.84). Best exit rule is hold to expiry (+$22.84, 84.6% WR on 13 trades) on 1328 windows with a full bid path."
+      "takeaway": "Best unseen chart is multi-TF (+$25.31, 85.7% WR on 14 trades). Best market-reader gate is spread \u22644\u00a2 (+$25.31). Best exit rule is hold to expiry (+$25.31, 85.7% WR on 14 trades) on 1328 windows with a full bid path."
     },
     "v1": {
-      "promoted": false,
-      "takeaway": "Kept Version 1.2 rules (overall drawdown 42.8% blows up vs live 17.5%).",
+      "promoted": true,
+      "takeaway": "Version 1.2 learner promoted strike gap from $25 to $30: unseen P&L +$23.95 vs live +$18.69.",
       "live": {
         "train": {
-          "trade_count": 95,
+          "trade_count": 94,
           "wins": 68,
-          "losses": 27,
-          "win_rate": 71.6,
-          "net_pnl": 93.12,
-          "profit_factor": 1.478,
-          "max_drawdown_pct": 17.51,
-          "ending_equity": 193.12
+          "losses": 26,
+          "win_rate": 72.3,
+          "net_pnl": 100.89,
+          "profit_factor": 1.539,
+          "max_drawdown_pct": 16.38,
+          "ending_equity": 200.89
         },
         "val": {
-          "trade_count": 38,
-          "wins": 26,
-          "losses": 12,
-          "win_rate": 68.4,
-          "net_pnl": 16.84,
-          "profit_factor": 1.196,
+          "trade_count": 41,
+          "wins": 28,
+          "losses": 13,
+          "win_rate": 68.3,
+          "net_pnl": 18.69,
+          "profit_factor": 1.2,
           "max_drawdown_pct": 29.56,
-          "ending_equity": 116.84
+          "ending_equity": 118.69
         },
         "overall": {
-          "trade_count": 133,
-          "wins": 94,
+          "trade_count": 135,
+          "wins": 96,
           "losses": 39,
-          "win_rate": 70.7,
-          "net_pnl": 109.96,
-          "profit_factor": 1.392,
-          "max_drawdown_pct": 17.51,
-          "ending_equity": 209.96
+          "win_rate": 71.1,
+          "net_pnl": 119.58,
+          "profit_factor": 1.426,
+          "max_drawdown_pct": 16.38,
+          "ending_equity": 219.58
         }
       },
       "best_candidate": {
@@ -1452,41 +1452,41 @@
           "exit_mode": "tp90_stall"
         },
         "train": {
-          "trade_count": 112,
+          "trade_count": 111,
           "wins": 77,
-          "losses": 35,
-          "win_rate": 68.8,
-          "net_pnl": 89.15,
-          "profit_factor": 1.355,
-          "max_drawdown_pct": 42.81,
-          "ending_equity": 189.15
+          "losses": 34,
+          "win_rate": 69.4,
+          "net_pnl": 96.92,
+          "profit_factor": 1.399,
+          "max_drawdown_pct": 36.33,
+          "ending_equity": 196.92
         },
         "val": {
-          "trade_count": 43,
-          "wins": 30,
-          "losses": 13,
-          "win_rate": 69.8,
-          "net_pnl": 30.65,
-          "profit_factor": 1.335,
+          "trade_count": 46,
+          "wins": 32,
+          "losses": 14,
+          "win_rate": 69.6,
+          "net_pnl": 32.5,
+          "profit_factor": 1.328,
           "max_drawdown_pct": 29.56,
-          "ending_equity": 130.65
+          "ending_equity": 132.5
         },
         "overall": {
-          "trade_count": 155,
-          "wins": 107,
+          "trade_count": 157,
+          "wins": 109,
           "losses": 48,
-          "win_rate": 69.0,
-          "net_pnl": 119.8,
-          "profit_factor": 1.35,
-          "max_drawdown_pct": 42.81,
-          "ending_equity": 219.8
+          "win_rate": 69.4,
+          "net_pnl": 129.42,
+          "profit_factor": 1.378,
+          "max_drawdown_pct": 36.33,
+          "ending_equity": 229.42
         }
       },
       "candidates_tested": 31
     },
     "last_run": {
-      "t": "2026-11-30T08:44:27Z",
-      "t_pt": "Nov 30, 2026, 12:44 AM PT",
+      "t": "2026-11-30T10:21:56Z",
+      "t_pt": "Nov 30, 2026, 2:21 AM PT",
       "windows": 1328,
       "train_windows": 929,
       "val_windows": 399,
@@ -1504,24 +1504,24 @@
           "ending_equity": 128.82
         },
         "val": {
-          "trade_count": 13,
-          "wins": 11,
+          "trade_count": 14,
+          "wins": 12,
           "losses": 2,
-          "win_rate": 84.6,
-          "net_pnl": 22.84,
-          "profit_factor": 6.71,
+          "win_rate": 85.7,
+          "net_pnl": 25.31,
+          "profit_factor": 7.327,
           "max_drawdown_pct": 1.82,
-          "ending_equity": 122.84
+          "ending_equity": 125.31
         },
         "overall": {
-          "trade_count": 55,
-          "wins": 42,
+          "trade_count": 56,
+          "wins": 43,
           "losses": 13,
-          "win_rate": 76.4,
-          "net_pnl": 51.66,
-          "profit_factor": 2.154,
+          "win_rate": 76.8,
+          "net_pnl": 54.13,
+          "profit_factor": 2.209,
           "max_drawdown_pct": 10.47,
-          "ending_equity": 151.66
+          "ending_equity": 154.13
         }
       },
       "best_candidate": {
@@ -1568,24 +1568,24 @@
           "ending_equity": 128.82
         },
         "val": {
-          "trade_count": 13,
-          "wins": 11,
+          "trade_count": 14,
+          "wins": 12,
           "losses": 2,
-          "win_rate": 84.6,
-          "net_pnl": 22.84,
-          "profit_factor": 6.71,
+          "win_rate": 85.7,
+          "net_pnl": 25.31,
+          "profit_factor": 7.327,
           "max_drawdown_pct": 1.82,
-          "ending_equity": 122.84
+          "ending_equity": 125.31
         },
         "overall": {
-          "trade_count": 55,
-          "wins": 42,
+          "trade_count": 56,
+          "wins": 43,
           "losses": 13,
-          "win_rate": 76.4,
-          "net_pnl": 51.66,
-          "profit_factor": 2.154,
+          "win_rate": 76.8,
+          "net_pnl": 54.13,
+          "profit_factor": 2.209,
           "max_drawdown_pct": 10.47,
-          "ending_equity": 151.66
+          "ending_equity": 154.13
         }
       },
       "promoted_to": null,
@@ -1597,26 +1597,158 @@
         "best_chart": "multi-TF",
         "best_exit": "hold to expiry",
         "best_reader": "spread \u22644\u00a2",
-        "takeaway": "Best unseen chart is multi-TF (+$22.84, 84.6% WR on 13 trades). Best market-reader gate is spread \u22644\u00a2 (+$22.84). Best exit rule is hold to expiry (+$22.84, 84.6% WR on 13 trades) on 1328 windows with a full bid path.",
+        "takeaway": "Best unseen chart is multi-TF (+$25.31, 85.7% WR on 14 trades). Best market-reader gate is spread \u22644\u00a2 (+$25.31). Best exit rule is hold to expiry (+$25.31, 85.7% WR on 14 trades) on 1328 windows with a full bid path.",
         "windows_with_exit_path": 1328
       },
       "v1": {
-        "takeaway": "Kept Version 1.2 rules (overall drawdown 42.8% blows up vs live 17.5%).",
-        "promoted": false,
+        "takeaway": "Version 1.2 learner promoted strike gap from $25 to $30: unseen P&L +$23.95 vs live +$18.69.",
+        "promoted": true,
         "live_val": {
-          "trade_count": 38,
-          "wins": 26,
-          "losses": 12,
-          "win_rate": 68.4,
-          "net_pnl": 16.84,
-          "profit_factor": 1.196,
+          "trade_count": 41,
+          "wins": 28,
+          "losses": 13,
+          "win_rate": 68.3,
+          "net_pnl": 18.69,
+          "profit_factor": 1.2,
           "max_drawdown_pct": 29.56,
-          "ending_equity": 116.84
+          "ending_equity": 118.69
         },
         "best": "v1_gap_20"
       }
     },
     "runs": [
+      {
+        "t": "2026-11-30T10:21:56Z",
+        "t_pt": "Nov 30, 2026, 2:21 AM PT",
+        "windows": 1328,
+        "train_windows": 929,
+        "val_windows": 399,
+        "candidates_tested": 66,
+        "live_version": 13,
+        "live": {
+          "train": {
+            "trade_count": 42,
+            "wins": 31,
+            "losses": 11,
+            "win_rate": 73.8,
+            "net_pnl": 28.82,
+            "profit_factor": 1.707,
+            "max_drawdown_pct": 10.47,
+            "ending_equity": 128.82
+          },
+          "val": {
+            "trade_count": 14,
+            "wins": 12,
+            "losses": 2,
+            "win_rate": 85.7,
+            "net_pnl": 25.31,
+            "profit_factor": 7.327,
+            "max_drawdown_pct": 1.82,
+            "ending_equity": 125.31
+          },
+          "overall": {
+            "trade_count": 56,
+            "wins": 43,
+            "losses": 13,
+            "win_rate": 76.8,
+            "net_pnl": 54.13,
+            "profit_factor": 2.209,
+            "max_drawdown_pct": 10.47,
+            "ending_equity": 154.13
+          }
+        },
+        "best_candidate": {
+          "name": "current",
+          "params": {
+            "min_entry_cents": 35,
+            "max_entry_cents": 75,
+            "min_strike_gap_usd": 40.0,
+            "min_mins_left": 2,
+            "max_mins_left": 15,
+            "rsi_bull_min": 55.0,
+            "rsi_bull_max": 70.0,
+            "rsi_bear_min": 25.0,
+            "rsi_bear_max": 48.0,
+            "require_ema50_align": true,
+            "require_5m_align": false,
+            "min_volatility_usd": 0.0,
+            "max_chop_ratio": 1.0,
+            "ema_flat_dollars": 8.0,
+            "chart_mode": "mtf",
+            "require_15m_align": false,
+            "require_1h_align": false,
+            "min_fair_edge": 0.001,
+            "max_spread_cents": 20.0,
+            "enable_early_exits": false,
+            "tp_bid": 0.8,
+            "tp_gain": 0.15,
+            "sl_drop": 0.12,
+            "tp_require_stall": false,
+            "sl_require_reversal": false,
+            "fair_giveback": false,
+            "exit_mode": "reversal",
+            "htf_gate": "off",
+            "require_vwap_side": false
+          },
+          "train": {
+            "trade_count": 42,
+            "wins": 31,
+            "losses": 11,
+            "win_rate": 73.8,
+            "net_pnl": 28.82,
+            "profit_factor": 1.707,
+            "max_drawdown_pct": 10.47,
+            "ending_equity": 128.82
+          },
+          "val": {
+            "trade_count": 14,
+            "wins": 12,
+            "losses": 2,
+            "win_rate": 85.7,
+            "net_pnl": 25.31,
+            "profit_factor": 7.327,
+            "max_drawdown_pct": 1.82,
+            "ending_equity": 125.31
+          },
+          "overall": {
+            "trade_count": 56,
+            "wins": 43,
+            "losses": 13,
+            "win_rate": 76.8,
+            "net_pnl": 54.13,
+            "profit_factor": 2.209,
+            "max_drawdown_pct": 10.47,
+            "ending_equity": 154.13
+          }
+        },
+        "promoted_to": null,
+        "promoted_params": null,
+        "decision": "KEPT v13",
+        "takeaway": "Current v13 still leads on unseen windows \u2014 kept.",
+        "reason": "no alternate beat the live rules on unseen windows",
+        "chart_scorecard": {
+          "best_chart": "multi-TF",
+          "best_exit": "hold to expiry",
+          "best_reader": "spread \u22644\u00a2",
+          "takeaway": "Best unseen chart is multi-TF (+$25.31, 85.7% WR on 14 trades). Best market-reader gate is spread \u22644\u00a2 (+$25.31). Best exit rule is hold to expiry (+$25.31, 85.7% WR on 14 trades) on 1328 windows with a full bid path.",
+          "windows_with_exit_path": 1328
+        },
+        "v1": {
+          "takeaway": "Version 1.2 learner promoted strike gap from $25 to $30: unseen P&L +$23.95 vs live +$18.69.",
+          "promoted": true,
+          "live_val": {
+            "trade_count": 41,
+            "wins": 28,
+            "losses": 13,
+            "win_rate": 68.3,
+            "net_pnl": 18.69,
+            "profit_factor": 1.2,
+            "max_drawdown_pct": 29.56,
+            "ending_equity": 118.69
+          },
+          "best": "v1_gap_20"
+        }
+      },
       {
         "t": "2026-11-30T08:44:27Z",
         "t_pt": "Nov 30, 2026, 12:44 AM PT",
@@ -7928,138 +8060,6 @@
         "v1": {
           "takeaway": "Version 1.2 learner promoted strike gap from $30 to $25: unseen P&L +$44.46 vs live +$31.81.",
           "promoted": true,
-          "live_val": {
-            "trade_count": 40,
-            "wins": 28,
-            "losses": 12,
-            "win_rate": 70.0,
-            "net_pnl": 31.81,
-            "profit_factor": 1.36,
-            "max_drawdown_pct": 14.53,
-            "ending_equity": 131.81
-          },
-          "best": "v1_gap_20"
-        }
-      },
-      {
-        "t": "2026-11-28T02:51:53Z",
-        "t_pt": "Nov 27, 2026, 6:51 PM PT",
-        "windows": 1328,
-        "train_windows": 929,
-        "val_windows": 399,
-        "candidates_tested": 67,
-        "live_version": 9,
-        "live": {
-          "train": {
-            "trade_count": 45,
-            "wins": 31,
-            "losses": 14,
-            "win_rate": 68.9,
-            "net_pnl": 23.54,
-            "profit_factor": 1.25,
-            "max_drawdown_pct": 18.26,
-            "ending_equity": 123.54
-          },
-          "val": {
-            "trade_count": 24,
-            "wins": 21,
-            "losses": 3,
-            "win_rate": 87.5,
-            "net_pnl": 64.94,
-            "profit_factor": 5.821,
-            "max_drawdown_pct": 5.74,
-            "ending_equity": 164.94
-          },
-          "overall": {
-            "trade_count": 69,
-            "wins": 52,
-            "losses": 17,
-            "win_rate": 75.4,
-            "net_pnl": 88.48,
-            "profit_factor": 1.821,
-            "max_drawdown_pct": 18.26,
-            "ending_equity": 188.48
-          }
-        },
-        "best_candidate": {
-          "name": "chart_1m",
-          "params": {
-            "min_entry_cents": 35,
-            "max_entry_cents": 75,
-            "min_strike_gap_usd": 40.0,
-            "min_mins_left": 2,
-            "max_mins_left": 15,
-            "rsi_bull_min": 54.0,
-            "rsi_bull_max": 72.0,
-            "rsi_bear_min": 25.0,
-            "rsi_bear_max": 48.0,
-            "require_ema50_align": true,
-            "require_5m_align": false,
-            "min_volatility_usd": 0.0,
-            "max_chop_ratio": 1.0,
-            "ema_flat_dollars": 8.0,
-            "chart_mode": "1m",
-            "require_15m_align": false,
-            "require_1h_align": false,
-            "min_fair_edge": 0.001,
-            "max_spread_cents": 20.0,
-            "enable_early_exits": false,
-            "tp_bid": 0.8,
-            "tp_gain": 0.15,
-            "sl_drop": 0.12,
-            "tp_require_stall": false,
-            "sl_require_reversal": false,
-            "fair_giveback": false,
-            "exit_mode": "reversal",
-            "htf_gate": "off",
-            "require_vwap_side": false
-          },
-          "train": {
-            "trade_count": 67,
-            "wins": 41,
-            "losses": 26,
-            "win_rate": 61.2,
-            "net_pnl": -1.71,
-            "profit_factor": 0.989,
-            "max_drawdown_pct": 31.81,
-            "ending_equity": 98.29
-          },
-          "val": {
-            "trade_count": 31,
-            "wins": 26,
-            "losses": 5,
-            "win_rate": 83.9,
-            "net_pnl": 64.96,
-            "profit_factor": 3.222,
-            "max_drawdown_pct": 6.63,
-            "ending_equity": 164.96
-          },
-          "overall": {
-            "trade_count": 98,
-            "wins": 67,
-            "losses": 31,
-            "win_rate": 68.4,
-            "net_pnl": 63.25,
-            "profit_factor": 1.349,
-            "max_drawdown_pct": 31.81,
-            "ending_equity": 163.25
-          }
-        },
-        "promoted_to": null,
-        "promoted_params": null,
-        "decision": "KEPT v9",
-        "takeaway": "A candidate that changed 5-minute filter from on to off and chart mode from 1m_5m to 1m looked better on unseen windows (+$64.96 vs live +$64.94), but a promotion landed too recently \u2014 kept v9.",
-        "reason": "unseen P&L +$64.96 does not beat live +$64.94 by \u2265+$1.50",
-        "chart_scorecard": {
-          "best_chart": "1m",
-          "best_exit": "hold to expiry",
-          "best_reader": "spread \u22644\u00a2",
-          "takeaway": "Best unseen chart is 1m (+$64.96, 83.9% WR on 31 trades). Best market-reader gate is spread \u22644\u00a2 (+$64.94). Best exit rule is hold to expiry (+$64.94, 87.5% WR on 24 trades) on 1328 windows with a full bid path.",
-          "windows_with_exit_path": 1328
-        },
-        "v1": {
-          "takeaway": "Kept Version 1.2 rules (promotion cooldown still active).",
-          "promoted": false,
           "live_val": {
             "trade_count": 40,
             "wins": 28,
