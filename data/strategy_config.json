@@ -70,8 +70,8 @@
     "val_windows": 399,
     "promoted_from": 12,
     "candidate": "rsi_bull_55_70",
-    "metrics_updated_at": "2026-11-30T19:06:03Z",
-    "metrics_updated_at_pt": "Nov 30, 2026, 11:06 AM PT"
+    "metrics_updated_at": "2026-11-30T20:07:36Z",
+    "metrics_updated_at_pt": "Nov 30, 2026, 12:07 PM PT"
   },
   "plain_english": "Buys Yes/No when the 1-minute trend is clean, BTC is at least $40 from the strike, the ask is 35\u201375\u00a2, and 2\u201315 minutes remain in the window. Requires the 50-period EMA to agree. Requires a multi-timeframe consensus (at least two of the 5-minute, 15-minute, and 1-hour charts agreeing). Only buys when the spot-derived fair probability is at least the ask (no overpaying vs fair value). No extra chop filter. Sells early at the live Kalshi bid only when BTC breaks back through the strike and the 1m EMA 9/21 plus MACD both flip against the ticket. Otherwise holds to official settlement.",
   "last_promoted_at": "2026-11-30T02:58:55Z",
@@ -254,24 +254,24 @@
         "name": "no fair-edge gate",
         "kind": "reader",
         "train": {
-          "trade_count": 65,
+          "trade_count": 66,
           "wins": 42,
-          "losses": 23,
-          "win_rate": 64.6,
-          "net_pnl": 6.76,
-          "profit_factor": 1.079,
+          "losses": 24,
+          "win_rate": 63.6,
+          "net_pnl": 2.7,
+          "profit_factor": 1.03,
           "max_drawdown_pct": 19.21,
-          "ending_equity": 106.76
+          "ending_equity": 102.7
         },
         "val": {
-          "trade_count": 25,
+          "trade_count": 24,
           "wins": 19,
-          "losses": 6,
-          "win_rate": 76.0,
-          "net_pnl": 28.66,
-          "profit_factor": 2.505,
-          "max_drawdown_pct": 5.02,
-          "ending_equity": 128.66
+          "losses": 5,
+          "win_rate": 79.2,
+          "net_pnl": 32.72,
+          "profit_factor": 3.184,
+          "max_drawdown_pct": 4.83,
+          "ending_equity": 132.72
         },
         "overall": {
           "trade_count": 90,
@@ -695,8 +695,8 @@
     ],
     "best_chart": "multi-TF",
     "best_exit": "hold to expiry",
-    "best_reader": "spread \u22644\u00a2",
-    "takeaway": "Best unseen chart is multi-TF (+$30.30, 82.4% WR on 17 trades). Best market-reader gate is spread \u22644\u00a2 (+$30.30). Best exit rule is hold to expiry (+$30.30, 82.4% WR on 17 trades) on 1328 windows with a full bid path."
+    "best_reader": "no fair-edge gate",
+    "takeaway": "Best unseen chart is multi-TF (+$30.30, 82.4% WR on 17 trades). Best market-reader gate is no fair-edge gate (+$32.72). Best exit rule is hold to expiry (+$30.30, 82.4% WR on 17 trades) on 1328 windows with a full bid path."
   },
   "v1": {
     "label": "Version 1.2 \u00b7 Chart-Confirmed Active",
@@ -721,14 +721,14 @@
     },
     "metrics": {
       "overall": {
-        "trade_count": 113,
-        "wins": 82,
+        "trade_count": 115,
+        "wins": 84,
         "losses": 31,
-        "win_rate": 72.6,
-        "net_pnl": 121.58,
-        "profit_factor": 1.546,
+        "win_rate": 73.0,
+        "net_pnl": 130.57,
+        "profit_factor": 1.586,
         "max_drawdown_pct": 21.4,
-        "ending_equity": 221.58
+        "ending_equity": 230.57
       },
       "train": {
         "trade_count": 86,
@@ -741,14 +741,14 @@
         "ending_equity": 162.7
       },
       "val": {
-        "trade_count": 27,
-        "wins": 22,
+        "trade_count": 29,
+        "wins": 24,
         "losses": 5,
-        "win_rate": 81.5,
-        "net_pnl": 58.88,
-        "profit_factor": 2.571,
+        "win_rate": 82.8,
+        "net_pnl": 67.87,
+        "profit_factor": 2.811,
         "max_drawdown_pct": 12.44,
-        "ending_equity": 158.88
+        "ending_equity": 167.87
       },
       "train_windows": 929,
       "val_windows": 399
@@ -757,7 +757,7 @@
     "rules": "Buys the side BTC is on (Yes above the strike, No below) when BTC is at least $30 from the strike, the ask is 35\u201365\u00a2, and 2+ minutes remain. Scores the 1m EMA 9/21/50, MACD, RSI and the 5-minute trend to pick its conviction. The 15-minute trend must not point against the side. Spot-derived fair value must be at least the ask (no overpaying). Price must be on the trade\u2019s side of 1m VWAP. At most 1 ticket per 15-minute window and never the opposite side of a held ticket. Takes profit at the live Kalshi bid once it reaches 90\u00a2+ and 1m momentum stalls. Otherwise holds to official settlement.",
     "last_promoted_at": "2026-11-30T15:04:10Z",
     "last_promoted_at_pt": "Nov 30, 2026, 7:04 AM PT",
-    "metrics_updated_at": "2026-11-30T19:06:03Z",
-    "metrics_updated_at_pt": "Nov 30, 2026, 11:06 AM PT"
+    "metrics_updated_at": "2026-11-30T20:07:36Z",
+    "metrics_updated_at_pt": "Nov 30, 2026, 12:07 PM PT"
   }
 }
