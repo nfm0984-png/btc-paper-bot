@@ -1,8 +1,8 @@
 {
-  "start": "2026-11-25T09:30:00Z",
-  "end": "2026-11-30T09:15:00Z",
-  "start_pt": "Nov 25, 2026, 1:30 AM PT",
-  "end_pt": "Nov 30, 2026, 1:15 AM PT",
+  "start": "2026-11-25T09:45:00Z",
+  "end": "2026-11-30T09:30:00Z",
+  "start_pt": "Nov 25, 2026, 1:45 AM PT",
+  "end_pt": "Nov 30, 2026, 1:30 AM PT",
   "days": 5.0,
   "windows_scanned": 471,
   "windows_traded": 18,
@@ -27,11 +27,6 @@
   "gross_loss": 6.61,
   "net_pnl": 28.76,
   "equity_history": [
-    {
-      "t": 1795599060,
-      "t_pt": "Nov 25, 2026, 1:31 AM PT",
-      "equity": 100.0
-    },
     {
       "t": 1795599960,
       "t_pt": "Nov 25, 2026, 1:46 AM PT",
@@ -2381,6 +2376,11 @@
       "t": 1796029260,
       "t_pt": "Nov 30, 2026, 1:01 AM PT",
       "equity": 128.76
+    },
+    {
+      "t": 1796030160,
+      "t_pt": "Nov 30, 2026, 1:16 AM PT",
+      "equity": 128.76
     }
   ],
   "trades": [
@@ -2552,7 +2552,7 @@
       "expiration_value": 59730.66,
       "strike": 59931.32,
       "pnl": 1.77,
-      "reason_entry": "EMA 9 < 21 ($59,923 < $59,938); price below the 50-period EMA; MACD histogram is negative; RSI 33. BTC $-48.19 vs the $59,931.32 strike, No ask 69\u00a2 \u2014 Buy No. Spot-fair edge +5\u00a2. Edge-weighted $4 ticket (spot-fair edge +5\u00a2; $4 under 8\u00a2, $8 at 8\u00a2+). Chart notes: RSI 33 in the heart of the bearish band.",
+      "reason_entry": "EMA 9 < 21 ($59,923 < $59,938); price below the 50-period EMA; MACD histogram is negative; RSI 33. BTC $-48.19 vs the $59,931.32 strike, No ask 69\u00a2 \u2014 Buy No. Spot-fair edge +4\u00a2. Edge-weighted $4 ticket (spot-fair edge +4\u00a2; $4 under 8\u00a2, $8 at 8\u00a2+). Chart notes: RSI 33 in the heart of the bearish band.",
       "reason_exit": "Held to settlement: official result was NO (BTC 59730.66 vs strike 59931.32).",
       "kalshi_url": "https://kalshi.com/markets/kxbtc15m/kxbtc15m-26nov280015-15",
       "running_balance": 120.25,
@@ -2582,7 +2582,7 @@
       "expiration_value": 59903.97,
       "strike": 59949.53,
       "pnl": 1.71,
-      "reason_entry": "EMA 9 < 21 ($59,944 < $59,988); price below the 50-period EMA; MACD histogram is negative; RSI 26. BTC $-56.40 vs the $59,949.53 strike, No ask 70\u00a2 \u2014 Buy No. Spot-fair edge +6\u00a2. Edge-weighted $4 ticket (spot-fair edge +6\u00a2; $4 under 8\u00a2, $8 at 8\u00a2+). Chart notes: EMA 9/21 spread $44; BTC $56 from the strike; 5-minute trend is clearly aligned ($22 EMA spread).",
+      "reason_entry": "EMA 9 < 21 ($59,944 < $59,988); price below the 50-period EMA; MACD histogram is negative; RSI 26. BTC $-56.41 vs the $59,949.53 strike, No ask 70\u00a2 \u2014 Buy No. Spot-fair edge +6\u00a2. Edge-weighted $4 ticket (spot-fair edge +6\u00a2; $4 under 8\u00a2, $8 at 8\u00a2+). Chart notes: EMA 9/21 spread $44; BTC $56 from the strike; 5-minute trend is clearly aligned ($22 EMA spread).",
       "reason_exit": "Held to settlement: official result was NO (BTC 59903.97 vs strike 59949.53).",
       "kalshi_url": "https://kalshi.com/markets/kxbtc15m/kxbtc15m-26nov272200-00",
       "running_balance": 118.48,
@@ -2927,8 +2927,8 @@
   ],
   "assumption_note": "Each window is evaluated once, 1 minute after it opens, using the real Kalshi Yes/No quotes at that minute and Coinbase 1-minute / 5-minute / 15-minute / 1-hour BTC candles, plus a spot-derived fair probability from realized 1-minute volatility. Trades use Version 2's $4 / $8 edge-weighted stake (no 2\u00d7 press) and the official quadratic taker fee. When a full 15-minute Kalshi bid path is available, early take-profit and cut-loss rules are applied on that path; otherwise the ticket is held to official Yes/No settlement. The live bot can also enter later in a window (on a 5-minute scan) and uses live order-book and taker-flow data as a market reader; those live-only prints are not in this backtest.",
   "fee_note": "Paper PnL includes Kalshi\u2019s taker fee: ceil(0.07 \u00d7 contracts \u00d7 price \u00d7 (1 \u2212 price)), rounded up to the next cent.",
-  "generated_at": "2026-11-30T09:25:49Z",
-  "generated_at_pt": "Nov 30, 2026, 1:25 AM PT",
+  "generated_at": "2026-11-30T09:30:49Z",
+  "generated_at_pt": "Nov 30, 2026, 1:30 AM PT",
   "candle_source_1m": "coinbase",
   "candle_source_5m": "coinbase",
   "candle_source_15m": "coinbase",
