@@ -25,8 +25,8 @@
     "strike": 59308.32,
     "reason": "EMA 9 < 21 ($59,319 < $59,409); price below the 50-period EMA; MACD histogram is negative; RSI 30. BTC $-76.56 vs the $59,308.32 strike, No ask 59\u00a2 \u2014 Buy No. Spot-fair edge +16\u00a2. Edge-weighted $8 ticket (spot-fair edge +16\u00a2; $4 under 8\u00a2, $8 at 8\u00a2+). Chart notes: EMA 9/21 spread $90; MACD hist 21.5; BTC $77 from the strike.",
     "kalshi_url": "https://kalshi.com/markets/kxbtc15m/kxbtc15m-26nov300715-15",
-    "mark": 7.54,
-    "pnl": -0.36,
+    "mark": 12.83,
+    "pnl": 4.93,
     "pnl_kind": "unrealized"
   },
   "trades": [
@@ -5291,11 +5291,16 @@
       "t": 1796040225,
       "t_pt": "Nov 30, 2026, 4:03 AM PT",
       "equity": 108.33
+    },
+    {
+      "t": 1796040525,
+      "t_pt": "Nov 30, 2026, 4:08 AM PT",
+      "equity": 113.62
     }
   ],
   "created_at": "2026-11-26T18:33:31Z",
-  "updated_at": "2026-11-30T12:03:45Z",
-  "updated_at_pt": "Nov 30, 2026, 4:03 AM PT",
+  "updated_at": "2026-11-30T12:08:45Z",
+  "updated_at_pt": "Nov 30, 2026, 4:08 AM PT",
   "session": {
     "starting_balance": 40.0,
     "stake": 5.0,
@@ -5546,8 +5551,8 @@
         "reason": "Picked NO @ 59\u00a2 \u2014 BTC is \u2212$77 below strike with 1m trending down & RSI cooled to 30.",
         "kalshi_url": "https://kalshi.com/markets/kxbtc15m/kxbtc15m-26nov300715-15",
         "window_entry": 1,
-        "mark": 7.54,
-        "pnl": -0.36,
+        "mark": 12.83,
+        "pnl": 4.93,
         "pnl_kind": "unrealized",
         "book_id": "v1",
         "book_label": "Version 1.2"
@@ -5575,8 +5580,8 @@
           "reason": "Picked NO @ 59\u00a2 \u2014 BTC is \u2212$77 below strike with 1m trending down & RSI cooled to 30.",
           "kalshi_url": "https://kalshi.com/markets/kxbtc15m/kxbtc15m-26nov300715-15",
           "window_entry": 1,
-          "mark": 7.54,
-          "pnl": -0.36,
+          "mark": 12.83,
+          "pnl": 4.93,
           "pnl_kind": "unrealized",
           "book_id": "v1",
           "book_label": "Version 1.2"
@@ -6216,30 +6221,6 @@
         }
       ],
       "checks": [
-        {
-          "t": "2026-11-30T04:24:04Z",
-          "t_pt": "Nov 29, 2026, 8:24 PM PT",
-          "ticker": "KXBTC15M-26NOV292330-30",
-          "close_time": "2026-11-30T04:30:00Z",
-          "close_time_pt": "Nov 29, 2026, 8:30 PM PT",
-          "window_label": "8:15 PM \u2013 8:30 PM PT",
-          "action": "WAIT",
-          "label": "WAIT \u2014 No tradable ask",
-          "reason": "Neither Yes nor No is in Version 1\u2019s 35\u00a2\u201365\u00a2 buy band, so it stands aside.",
-          "reason_full": "Neither Yes nor No is in Version 1\u2019s 35\u00a2\u201365\u00a2 buy band, so it stands aside.",
-          "btc_price": 60198.9,
-          "strike": 60316.34,
-          "yes_ask": 0.073,
-          "no_ask": 0.928,
-          "side": null,
-          "ask": null,
-          "contracts": null,
-          "entry_price": null,
-          "cash": 82.6,
-          "book_id": "v1",
-          "book_label": "Version 1.2",
-          "open_count": 0
-        },
         {
           "t": "2026-11-30T04:29:05Z",
           "t_pt": "Nov 29, 2026, 8:29 PM PT",
@@ -8135,11 +8116,35 @@
           "book_id": "v1",
           "book_label": "Version 1.2",
           "open_count": 1
+        },
+        {
+          "t": "2026-11-30T12:08:45Z",
+          "t_pt": "Nov 30, 2026, 4:08 AM PT",
+          "ticker": "KXBTC15M-26NOV300715-15",
+          "close_time": "2026-11-30T12:15:00Z",
+          "close_time_pt": "Nov 30, 2026, 4:15 AM PT",
+          "window_label": "4:00 AM \u2013 4:15 AM PT",
+          "action": "HOLD",
+          "label": "WAIT \u2014 No tradable ask",
+          "reason": "Neither Yes nor No is in Version 1\u2019s 35\u00a2\u201365\u00a2 buy band, so it stands aside.",
+          "reason_full": "Neither Yes nor No is in Version 1\u2019s 35\u00a2\u201365\u00a2 buy band, so it stands aside.",
+          "btc_price": 59058.47,
+          "strike": 59308.32,
+          "yes_ask": 0.013,
+          "no_ask": 0.988,
+          "side": "no",
+          "ask": null,
+          "contracts": 13,
+          "entry_price": 0.59,
+          "cash": 75.66,
+          "book_id": "v1",
+          "book_label": "Version 1.2",
+          "open_count": 1
         }
       ],
-      "equity": 83.2,
-      "pnl": -16.8,
-      "pnl_pct": -16.8,
+      "equity": 88.49,
+      "pnl": -11.51,
+      "pnl_pct": -11.51,
       "amount_bought": 128.24,
       "contracts_total": 236,
       "wins": 9,
@@ -8170,9 +8175,9 @@
         "Settled NO on KXBTC15M-26NOV300545-45: Settled YES at BTC 59582.14 vs strike 59565.38. PnL -4.30",
         "Opened NO 13x KXBTC15M-26NOV300715-15 @ 59\u00a2 (bought $7.90, $8 ticket, entry #1 in window)"
       ],
-      "net_pnl": -16.8,
-      "updated_at": "2026-11-30T12:03:45Z",
-      "updated_at_pt": "Nov 30, 2026, 4:03 AM PT"
+      "net_pnl": -11.51,
+      "updated_at": "2026-11-30T12:08:45Z",
+      "updated_at_pt": "Nov 30, 2026, 4:08 AM PT"
     },
     "v2": {
       "id": "v2",
@@ -8205,8 +8210,8 @@
         "strike": 59308.32,
         "reason": "EMA 9 < 21 ($59,319 < $59,409); price below the 50-period EMA; MACD histogram is negative; RSI 30. BTC $-76.56 vs the $59,308.32 strike, No ask 59\u00a2 \u2014 Buy No. Spot-fair edge +16\u00a2. Edge-weighted $8 ticket (spot-fair edge +16\u00a2; $4 under 8\u00a2, $8 at 8\u00a2+). Chart notes: EMA 9/21 spread $90; MACD hist 21.5; BTC $77 from the strike.",
         "kalshi_url": "https://kalshi.com/markets/kxbtc15m/kxbtc15m-26nov300715-15",
-        "mark": 7.54,
-        "pnl": -0.36,
+        "mark": 12.83,
+        "pnl": 4.93,
         "pnl_kind": "unrealized",
         "book_id": "v2",
         "book_label": "Version 2.2"
@@ -8233,8 +8238,8 @@
           "strike": 59308.32,
           "reason": "EMA 9 < 21 ($59,319 < $59,409); price below the 50-period EMA; MACD histogram is negative; RSI 30. BTC $-76.56 vs the $59,308.32 strike, No ask 59\u00a2 \u2014 Buy No. Spot-fair edge +16\u00a2. Edge-weighted $8 ticket (spot-fair edge +16\u00a2; $4 under 8\u00a2, $8 at 8\u00a2+). Chart notes: EMA 9/21 spread $90; MACD hist 21.5; BTC $77 from the strike.",
           "kalshi_url": "https://kalshi.com/markets/kxbtc15m/kxbtc15m-26nov300715-15",
-          "mark": 7.54,
-          "pnl": -0.36,
+          "mark": 12.83,
+          "pnl": 4.93,
           "pnl_kind": "unrealized",
           "book_id": "v2",
           "book_label": "Version 2.2"
@@ -8489,30 +8494,6 @@
         }
       ],
       "checks": [
-        {
-          "t": "2026-11-30T04:24:04Z",
-          "t_pt": "Nov 29, 2026, 8:24 PM PT",
-          "ticker": "KXBTC15M-26NOV292330-30",
-          "close_time": "2026-11-30T04:30:00Z",
-          "close_time_pt": "Nov 29, 2026, 8:30 PM PT",
-          "window_label": "8:15 PM \u2013 8:30 PM PT",
-          "action": "HOLD",
-          "label": "HOLD NO",
-          "reason": "Holding NO from 68\u00a2; live bid 93\u00a2. No exit trigger yet \u2014 still watching until settlement or a flip.",
-          "reason_full": "Holding NO from 68\u00a2; live bid 93\u00a2. No exit trigger yet \u2014 still watching until settlement or a flip.",
-          "btc_price": 60198.9,
-          "strike": 60316.34,
-          "yes_ask": 0.073,
-          "no_ask": 0.928,
-          "side": "no",
-          "ask": null,
-          "contracts": 11,
-          "entry_price": 0.68,
-          "cash": 85.92,
-          "book_id": "v2",
-          "book_label": "Version 2.2",
-          "open_count": 1
-        },
         {
           "t": "2026-11-30T04:29:05Z",
           "t_pt": "Nov 29, 2026, 8:29 PM PT",
@@ -10408,11 +10389,35 @@
           "book_id": "v2",
           "book_label": "Version 2.2",
           "open_count": 1
+        },
+        {
+          "t": "2026-11-30T12:08:45Z",
+          "t_pt": "Nov 30, 2026, 4:08 AM PT",
+          "ticker": "KXBTC15M-26NOV300715-15",
+          "close_time": "2026-11-30T12:15:00Z",
+          "close_time_pt": "Nov 30, 2026, 4:15 AM PT",
+          "window_label": "4:00 AM \u2013 4:15 AM PT",
+          "action": "HOLD",
+          "label": "HOLD NO",
+          "reason": "Holding NO from 59\u00a2; live bid 99\u00a2. No exit trigger yet \u2014 still watching until settlement or a flip.",
+          "reason_full": "Holding NO from 59\u00a2; live bid 99\u00a2. No exit trigger yet \u2014 still watching until settlement or a flip.",
+          "btc_price": 59058.47,
+          "strike": 59308.32,
+          "yes_ask": 0.013,
+          "no_ask": 0.988,
+          "side": "no",
+          "ask": null,
+          "contracts": 13,
+          "entry_price": 0.59,
+          "cash": 106.69,
+          "book_id": "v2",
+          "book_label": "Version 2.2",
+          "open_count": 1
         }
       ],
-      "equity": 114.23,
-      "pnl": 14.23,
-      "pnl_pct": 14.23,
+      "equity": 119.52,
+      "pnl": 19.52,
+      "pnl_pct": 19.52,
       "amount_bought": 58.51,
       "contracts_total": 99,
       "wins": 5,
@@ -10421,12 +10426,10 @@
       "win_rate": 71.4,
       "next_stake_label": "Next stake: $4 or $8 by fair-value edge (no press)",
       "created_at": "2026-11-29T11:35:26Z",
-      "events": [
-        "Opened NO 13x KXBTC15M-26NOV300715-15 @ 59\u00a2 (bought $7.90, $8 ticket, fee $0.23)"
-      ],
-      "net_pnl": 14.23,
-      "updated_at": "2026-11-30T12:03:45Z",
-      "updated_at_pt": "Nov 30, 2026, 4:03 AM PT"
+      "events": [],
+      "net_pnl": 19.52,
+      "updated_at": "2026-11-30T12:08:45Z",
+      "updated_at_pt": "Nov 30, 2026, 4:08 AM PT"
     },
     "leader": "v2",
     "leader_label": "Version 2 ahead",
@@ -10435,25 +10438,25 @@
     "choice": {
       "v1": {
         "action": "HOLD",
-        "label": "BOUGHT NO @ 59\u00a2",
-        "reason": "Picked NO @ 59\u00a2 \u2014 BTC is \u2212$77 below strike with 1m trending down & RSI cooled to 30.",
+        "label": "WAIT \u2014 No tradable ask",
+        "reason": "Neither Yes nor No is in Version 1\u2019s 35\u00a2\u201365\u00a2 buy band, so it stands aside.",
         "side": "no",
-        "ask": 0.59,
-        "strength": "top",
-        "base_stake": 8.0
+        "ask": null,
+        "strength": null,
+        "base_stake": null
       },
       "v2": {
         "action": "HOLD",
-        "label": "HOLD NO @ 59\u00a2",
-        "reason": "5; BTC $77 from the strike.",
+        "label": "HOLD NO",
+        "reason": "Holding NO from 59\u00a2; live bid 99\u00a2. No exit trigger yet \u2014 still watching until settlement or a flip.",
         "side": "no",
-        "ask": 0.59,
-        "strength": "top",
-        "base_stake": 8.0
+        "ask": null,
+        "strength": null,
+        "base_stake": null
       }
     },
-    "updated_at": "2026-11-30T12:03:45Z",
-    "updated_at_pt": "Nov 30, 2026, 4:03 AM PT"
+    "updated_at": "2026-11-30T12:08:45Z",
+    "updated_at_pt": "Nov 30, 2026, 4:08 AM PT"
   },
   "race_archive": [
     {
