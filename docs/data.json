@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-01T23:51:18Z",
-  "generated_at_pt": "Dec 1, 2026, 3:51 PM PT",
+  "generated_at": "2026-12-01T23:56:18Z",
+  "generated_at_pt": "Dec 1, 2026, 3:56 PM PT",
   "series_ticker": "KXBTC15M",
   "price_source": "coinbase",
   "candle_source_1m": "coinbase",
@@ -11,35 +11,35 @@
     "charts": {
       "1m": {
         "tf": "1m",
-        "bias": "down",
+        "bias": "up",
         "ready": true,
-        "ema9": 59543.36,
-        "ema21": 59564.74,
-        "ema50": 59639.69,
-        "rsi14": 43.3,
-        "macd_hist": 4.46,
-        "ema_slope": 4.53,
-        "vwap": 59567.13,
-        "vwap_dist": -36.08,
-        "atr": 41.84,
-        "momentum": -2.86,
-        "close": 59531.05
+        "ema9": 59587.75,
+        "ema21": 59579.57,
+        "ema50": 59632.74,
+        "rsi14": 56.0,
+        "macd_hist": 16.03,
+        "ema_slope": 38.97,
+        "vwap": 59574.91,
+        "vwap_dist": 53.62,
+        "atr": 39.79,
+        "momentum": 69.06,
+        "close": 59628.53
       },
       "5m": {
         "tf": "5m",
         "bias": "down",
         "ready": true,
-        "ema9": 59626.2,
-        "ema21": 59794.31,
-        "ema50": 60072.2,
-        "rsi14": 37.11,
-        "macd_hist": -4.99,
-        "ema_slope": -77.23,
-        "vwap": 59811.74,
-        "vwap_dist": -234.17,
-        "atr": 128.05,
-        "momentum": -107.54,
-        "close": 59577.57
+        "ema9": 59630.67,
+        "ema21": 59781.06,
+        "ema50": 60055.58,
+        "rsi14": 40.84,
+        "macd_hist": 5.82,
+        "ema_slope": -37.56,
+        "vwap": 59798.92,
+        "vwap_dist": -150.34,
+        "atr": 127.95,
+        "momentum": 121.13,
+        "close": 59648.58
       },
       "15m": {
         "tf": "15m",
@@ -75,7 +75,7 @@
       }
     },
     "consensus": {
-      "bias": "down",
+      "bias": "mixed",
       "ready": [
         "1m",
         "5m",
@@ -83,10 +83,10 @@
         "1h"
       ],
       "up": [
+        "1m",
         "1h"
       ],
       "down": [
-        "1m",
         "5m",
         "15m"
       ],
@@ -100,8 +100,8 @@
         "1h"
       ],
       "higher_agree": 2,
-      "score": -2,
-      "label": "Bearish alignment"
+      "score": 0,
+      "label": "Mixed / choppy"
     },
     "best_chart": "multi-TF",
     "scorecard": {
@@ -726,25 +726,25 @@
       "best_reader": "no fair-edge gate",
       "takeaway": "Best unseen chart is multi-TF (+$27.95, 82.4% WR on 17 trades). Best market-reader gate is no fair-edge gate (+$27.95). Best exit rule is hold to expiry (+$27.95, 82.4% WR on 17 trades) on 1328 windows with a full bid path."
     },
-    "fair_yes": 0.6801,
-    "fair_no": 0.3199,
-    "implied_yes": 0.65,
-    "yes_edge": 0.0301,
-    "no_edge": -0.0401,
-    "yes_bid": 0.64,
-    "yes_ask": 0.65,
-    "no_bid": 0.35,
-    "no_ask": 0.36,
-    "sigma_usd_per_sqrt_min": 36.8,
-    "minutes_left": 8.7,
+    "fair_yes": 0.9355,
+    "fair_no": 0.0645,
+    "implied_yes": 0.979,
+    "yes_edge": -0.0435,
+    "no_edge": 0.0425,
+    "yes_bid": 0.978,
+    "yes_ask": 0.979,
+    "no_bid": 0.021,
+    "no_ask": 0.022,
+    "sigma_usd_per_sqrt_min": 32.96,
+    "minutes_left": 3.7,
     "btc_book": {
-      "best_bid": 59559.6,
-      "best_ask": 59559.7,
+      "best_bid": 59603.3,
+      "best_ask": 59603.4,
       "spread": 0.09999999999854481,
-      "mid": 59559.649999999994,
-      "bid_depth": 2.559,
-      "ask_depth": 1.402,
-      "imbalance": 0.2921,
+      "mid": 59603.350000000006,
+      "bid_depth": 6.057,
+      "ask_depth": 2.368,
+      "imbalance": 0.4379,
       "bias": "buy",
       "levels": 10,
       "source": "kraken"
@@ -752,22 +752,22 @@
     "btc_flow": {
       "source": "coinbase",
       "trades": 80,
-      "buy_volume": 0.300835,
-      "sell_volume": 0.207037,
-      "delta": 0.1847,
+      "buy_volume": 0.093312,
+      "sell_volume": 0.009841,
+      "delta": 0.8092,
       "bias": "buy"
     },
     "btc_bias": "buy",
     "btc_spread_usd": 0.1,
     "kalshi_book": {
-      "yes_depth": 84031.87,
-      "no_depth": 275067.39,
-      "imbalance": -0.532,
+      "yes_depth": 6164.86,
+      "no_depth": 228535.03,
+      "imbalance": -0.9475,
       "bias": "no",
-      "yes_bid": 0.64,
-      "yes_ask": 0.65,
-      "spread": 0.01,
-      "spread_cents": 1.0,
+      "yes_bid": 0.978,
+      "yes_ask": 0.979,
+      "spread": 0.001,
+      "spread_cents": 0.1,
       "yes_levels": 20,
       "no_levels": 20,
       "ok": true
@@ -781,12 +781,12 @@
     "note": "The dashboard polls Coinbase\u2019s public API every 20 seconds for a live BTC price and 1-minute indicators (CORS is open). Kalshi\u2019s public API blocks browser CORS, so contract quotes, the official Buy/Sell/Wait call, and paper-trade grading refresh with each GitHub Actions run (every 5 minutes)."
   },
   "live": {
-    "btc_price": 59553.11,
+    "btc_price": 59598.51,
     "strike": 59502.3,
-    "distance": 50.81,
+    "distance": 96.21,
     "call": "WAIT",
     "call_label": "WAIT \u2014 No Trade",
-    "reason": "Choppy / no clean edge: price is above the strike, but the 1-minute trend/momentum is not cleanly bullish (EMA 9 is below EMA 21; price is below the 50-period EMA; RSI 43 is short of the 55 momentum mark); Yes ask 65\u00a2.",
+    "reason": "Choppy / no clean edge: price is above the strike, but the 1-minute trend/momentum is not cleanly bullish (price is below the 50-period EMA); Yes ask 98\u00a2.",
     "side": null,
     "ask": null,
     "bid": null,
@@ -801,45 +801,45 @@
       "open_time_pt": "Dec 1, 2026, 3:45 PM PT",
       "close_time": "2026-12-02T00:00:00Z",
       "close_time_pt": "Dec 1, 2026, 4:00 PM PT",
-      "remaining_sec": 522,
-      "yes_bid": 0.64,
-      "yes_ask": 0.65,
-      "no_bid": 0.35,
-      "no_ask": 0.36,
-      "last": 0.65,
-      "volume": 1510958.96,
+      "remaining_sec": 222,
+      "yes_bid": 0.978,
+      "yes_ask": 0.979,
+      "no_bid": 0.021,
+      "no_ask": 0.022,
+      "last": 0.978,
+      "volume": 2961435.84,
       "result": null,
       "expiration_value": null,
       "kalshi_url": "https://kalshi.com/markets/kxbtc15m/kxbtc15m-26dec011900-00",
       "rules": "If the simple average of the sixty seconds of CF Benchmarks' BRTI before 7:00 PM EST on Dec 1, 2026 is at least the simple average of the sixty seconds of CF Benchmarks' BRTI before 6:45 PM EST on December 1, 2026, then the market resolves to Yes."
     },
     "indicators_1m": {
-      "ema9": 59543.36,
-      "ema21": 59564.74,
-      "ema50": 59639.69,
-      "rsi14": 43.3,
-      "macd_hist": 4.46,
-      "close": 59531.05,
+      "ema9": 59587.75,
+      "ema21": 59579.57,
+      "ema50": 59632.74,
+      "rsi14": 56.0,
+      "macd_hist": 16.03,
+      "close": 59628.53,
       "ready": true,
-      "ema_slope": 4.53,
-      "vwap": 59567.13,
-      "vwap_dist": -36.08,
-      "atr": 41.84,
-      "momentum": -2.86
+      "ema_slope": 38.97,
+      "vwap": 59574.91,
+      "vwap_dist": 53.62,
+      "atr": 39.79,
+      "momentum": 69.06
     },
     "indicators_5m": {
-      "ema9": 59626.2,
-      "ema21": 59794.31,
-      "ema50": 60072.2,
-      "rsi14": 37.11,
-      "macd_hist": -4.99,
-      "close": 59577.57,
+      "ema9": 59630.67,
+      "ema21": 59781.06,
+      "ema50": 60055.58,
+      "rsi14": 40.84,
+      "macd_hist": 5.82,
+      "close": 59648.58,
       "ready": true,
-      "ema_slope": -77.23,
-      "vwap": 59811.74,
-      "vwap_dist": -234.17,
-      "atr": 128.05,
-      "momentum": -107.54
+      "ema_slope": -37.56,
+      "vwap": 59798.92,
+      "vwap_dist": -150.34,
+      "atr": 127.95,
+      "momentum": 121.13
     },
     "indicators_15m": {
       "ema9": 59861.26,
@@ -869,8 +869,8 @@
       "atr": 514.34,
       "momentum": -789.23
     },
-    "last_1m_close": 59531.05,
-    "last_1m_time_pt": "Dec 1, 2026, 3:50 PM PT",
+    "last_1m_close": 59628.53,
+    "last_1m_time_pt": "Dec 1, 2026, 3:55 PM PT",
     "cash": 138.98,
     "equity": 138.98,
     "pnl": 38.98,
@@ -7123,6 +7123,11 @@
         "t": 1796169078,
         "t_pt": "Dec 1, 2026, 3:51 PM PT",
         "equity": 138.98
+      },
+      {
+        "t": 1796169378,
+        "t_pt": "Dec 1, 2026, 3:56 PM PT",
+        "equity": 138.98
       }
     ],
     "trades": [
@@ -9599,30 +9604,6 @@
       ],
       "checks": [
         {
-          "t": "2026-12-01T14:56:38Z",
-          "t_pt": "Dec 1, 2026, 6:56 AM PT",
-          "ticker": "KXBTC15M-26DEC011000-00",
-          "close_time": "2026-12-01T15:00:00Z",
-          "close_time_pt": "Dec 1, 2026, 7:00 AM PT",
-          "window_label": "6:45 AM \u2013 7:00 AM PT",
-          "action": "WAIT",
-          "label": "WAIT \u2014 No tradable ask",
-          "reason": "Neither Yes nor No is in Version 1\u2019s 35\u00a2\u201365\u00a2 buy band, so it stands aside.",
-          "reason_full": "Neither Yes nor No is in Version 1\u2019s 35\u00a2\u201365\u00a2 buy band, so it stands aside.",
-          "btc_price": 61028.28,
-          "strike": 60514.55,
-          "yes_ask": 0.994,
-          "no_ask": 0.007,
-          "side": null,
-          "ask": null,
-          "contracts": null,
-          "entry_price": null,
-          "cash": 92.13,
-          "book_id": "v1",
-          "book_label": "Version 1.2",
-          "open_count": 0
-        },
-        {
           "t": "2026-12-01T15:01:38Z",
           "t_pt": "Dec 1, 2026, 7:01 AM PT",
           "ticker": "KXBTC15M-26DEC011015-15",
@@ -11517,6 +11498,30 @@
           "book_id": "v1",
           "book_label": "Version 1.2",
           "open_count": 0
+        },
+        {
+          "t": "2026-12-01T23:56:18Z",
+          "t_pt": "Dec 1, 2026, 3:56 PM PT",
+          "ticker": "KXBTC15M-26DEC011900-00",
+          "close_time": "2026-12-02T00:00:00Z",
+          "close_time_pt": "Dec 1, 2026, 4:00 PM PT",
+          "window_label": "3:45 PM \u2013 4:00 PM PT",
+          "action": "WAIT",
+          "label": "WAIT \u2014 No tradable ask",
+          "reason": "Neither Yes nor No is in Version 1\u2019s 35\u00a2\u201368\u00a2 buy band, so it stands aside.",
+          "reason_full": "Neither Yes nor No is in Version 1\u2019s 35\u00a2\u201368\u00a2 buy band, so it stands aside.",
+          "btc_price": 59598.51,
+          "strike": 59502.3,
+          "yes_ask": 0.979,
+          "no_ask": 0.022,
+          "side": null,
+          "ask": null,
+          "contracts": null,
+          "entry_price": null,
+          "cash": 92.13,
+          "book_id": "v1",
+          "book_label": "Version 1.2",
+          "open_count": 0
         }
       ],
       "equity": 92.13,
@@ -11553,8 +11558,8 @@
         "Settled YES on KXBTC15M-26DEC010800-00: Settled NO at BTC 61146.5 vs strike 61169.76. PnL -5.64"
       ],
       "net_pnl": -7.87,
-      "updated_at": "2026-12-01T23:51:18Z",
-      "updated_at_pt": "Dec 1, 2026, 3:51 PM PT"
+      "updated_at": "2026-12-01T23:56:18Z",
+      "updated_at_pt": "Dec 1, 2026, 3:56 PM PT"
     },
     "v2": {
       "id": "v2",
@@ -12243,30 +12248,6 @@
         }
       ],
       "checks": [
-        {
-          "t": "2026-12-01T14:56:38Z",
-          "t_pt": "Dec 1, 2026, 6:56 AM PT",
-          "ticker": "KXBTC15M-26DEC011000-00",
-          "close_time": "2026-12-01T15:00:00Z",
-          "close_time_pt": "Dec 1, 2026, 7:00 AM PT",
-          "window_label": "6:45 AM \u2013 7:00 AM PT",
-          "action": "WAIT",
-          "label": "WAIT \u2014 No Edge",
-          "reason": "55 strike, but Yes is already 99\u00a2 \u2014 too expensive (bot only buys 35\u00a2\u201375\u00a2).",
-          "reason_full": "55 strike, but Yes is already 99\u00a2 \u2014 too expensive (bot only buys 35\u00a2\u201375\u00a2).",
-          "btc_price": 61028.28,
-          "strike": 60514.55,
-          "yes_ask": 0.994,
-          "no_ask": 0.007,
-          "side": null,
-          "ask": null,
-          "contracts": null,
-          "entry_price": null,
-          "cash": 151.34,
-          "book_id": "v2",
-          "book_label": "Version 2.2",
-          "open_count": 0
-        },
         {
           "t": "2026-12-01T15:01:38Z",
           "t_pt": "Dec 1, 2026, 7:01 AM PT",
@@ -14162,6 +14143,30 @@
           "book_id": "v2",
           "book_label": "Version 2.2",
           "open_count": 0
+        },
+        {
+          "t": "2026-12-01T23:56:18Z",
+          "t_pt": "Dec 1, 2026, 3:56 PM PT",
+          "ticker": "KXBTC15M-26DEC011900-00",
+          "close_time": "2026-12-02T00:00:00Z",
+          "close_time_pt": "Dec 1, 2026, 4:00 PM PT",
+          "window_label": "3:45 PM \u2013 4:00 PM PT",
+          "action": "WAIT",
+          "label": "WAIT \u2014 No Trade",
+          "reason": "Choppy / no clean edge: price is above the strike, but the 1-minute trend/momentum is not cleanly bullish (price is below the 50-period EMA); Yes ask 98\u00a2.",
+          "reason_full": "Choppy / no clean edge: price is above the strike, but the 1-minute trend/momentum is not cleanly bullish (price is below the 50-period EMA); Yes ask 98\u00a2.",
+          "btc_price": 59598.51,
+          "strike": 59502.3,
+          "yes_ask": 0.979,
+          "no_ask": 0.022,
+          "side": null,
+          "ask": null,
+          "contracts": null,
+          "entry_price": null,
+          "cash": 144.88,
+          "book_id": "v2",
+          "book_label": "Version 2.2",
+          "open_count": 0
         }
       ],
       "equity": 144.88,
@@ -14177,8 +14182,8 @@
       "created_at": "2026-11-29T11:35:26Z",
       "events": [],
       "net_pnl": 44.88,
-      "updated_at": "2026-12-01T23:51:18Z",
-      "updated_at_pt": "Dec 1, 2026, 3:51 PM PT"
+      "updated_at": "2026-12-01T23:56:18Z",
+      "updated_at_pt": "Dec 1, 2026, 3:56 PM PT"
     },
     "leader": "v2",
     "leader_label": "Version 2 ahead",
@@ -14187,8 +14192,8 @@
     "choice": {
       "v1": {
         "action": "WAIT",
-        "label": "WAIT \u2014 Chart gate",
-        "reason": "YES @ 65\u00a2 looks possible (BTC is +$51 above strike), but the 15-minute trend points against it.",
+        "label": "WAIT \u2014 No tradable ask",
+        "reason": "Neither Yes nor No is in Version 1\u2019s 35\u00a2\u201368\u00a2 buy band, so it stands aside.",
         "side": null,
         "ask": null,
         "strength": null,
@@ -14197,15 +14202,15 @@
       "v2": {
         "action": "WAIT",
         "label": "WAIT \u2014 No Trade",
-        "reason": "Choppy / no clean edge: price is above the strike, but the 1-minute trend/momentum is not cleanly bullish (EMA 9 is below EMA 21; price is below the 50-period EMA; RSI 43 is sho\u2026",
+        "reason": "Choppy / no clean edge: price is above the strike, but the 1-minute trend/momentum is not cleanly bullish (price is below the 50-period EMA); Yes ask 98\u00a2.",
         "side": null,
         "ask": null,
         "strength": null,
         "base_stake": null
       }
     },
-    "updated_at": "2026-12-01T23:51:18Z",
-    "updated_at_pt": "Dec 1, 2026, 3:51 PM PT"
+    "updated_at": "2026-12-01T23:56:18Z",
+    "updated_at_pt": "Dec 1, 2026, 3:56 PM PT"
   },
   "backtest": {
     "start": "2026-11-27T00:00:00Z",
@@ -17326,8 +17331,8 @@
     ],
     "assumption_note": "Each window is evaluated once, 1 minute after it opens, using the real Kalshi Yes/No quotes at that minute and Coinbase 1-minute / 5-minute / 15-minute / 1-hour BTC candles, plus a spot-derived fair probability from realized 1-minute volatility. Trades use Version 2's $4 / $8 edge-weighted stake (no 2\u00d7 press) and the official quadratic taker fee. When a full 15-minute Kalshi bid path is available, early take-profit and cut-loss rules are applied on that path; otherwise the ticket is held to official Yes/No settlement. The live bot can also enter later in a window (on a 5-minute scan) and uses live order-book and taker-flow data as a market reader; those live-only prints are not in this backtest.",
     "fee_note": "Paper PnL includes Kalshi\u2019s taker fee: ceil(0.07 \u00d7 contracts \u00d7 price \u00d7 (1 \u2212 price)), rounded up to the next cent.",
-    "generated_at": "2026-12-01T23:51:18Z",
-    "generated_at_pt": "Dec 1, 2026, 3:51 PM PT",
+    "generated_at": "2026-12-01T23:56:18Z",
+    "generated_at_pt": "Dec 1, 2026, 3:56 PM PT",
     "candle_source_1m": "coinbase",
     "candle_source_5m": "coinbase",
     "candle_source_15m": "coinbase",
@@ -18031,8 +18036,6 @@
       "best_reader": "no fair-edge gate",
       "takeaway": "Best unseen chart is multi-TF (+$27.95, 82.4% WR on 17 trades). Best market-reader gate is no fair-edge gate (+$27.95). Best exit rule is hold to expiry (+$27.95, 82.4% WR on 17 trades) on 1328 windows with a full bid path."
     },
-    "last_promoted_at": "2026-12-01T21:55:22Z",
-    "last_promoted_at_pt": "Dec 1, 2026, 1:55 PM PT",
     "v1": {
       "label": "Version 1.2 \u00b7 Chart-Confirmed Active",
       "version_n": 18,
