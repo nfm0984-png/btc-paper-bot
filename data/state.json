@@ -6504,11 +6504,16 @@
       "t": 1796097286,
       "t_pt": "Nov 30, 2026, 7:54 PM PT",
       "equity": 141.32
+    },
+    {
+      "t": 1796097584,
+      "t_pt": "Nov 30, 2026, 7:59 PM PT",
+      "equity": 141.32
     }
   ],
   "created_at": "2026-11-26T18:33:31Z",
-  "updated_at": "2026-12-01T03:54:46Z",
-  "updated_at_pt": "Nov 30, 2026, 7:54 PM PT",
+  "updated_at": "2026-12-01T03:59:44Z",
+  "updated_at_pt": "Nov 30, 2026, 7:59 PM PT",
   "session": {
     "starting_balance": 40.0,
     "stake": 5.0,
@@ -6656,14 +6661,14 @@
           "1m + 5m chart score",
           "$30+ strike gap",
           "35\u201365\u00a2 ask",
-          "15m not against",
+          "15m & 1h not against",
           "fair value \u2265 ask",
           "VWAP side",
           "max 1/window",
           "no opposite-side buys"
         ],
         "exit": "TP 90\u00a2+ on stall at live bid",
-        "rules": "Buys the side BTC is on (Yes above the strike, No below) when BTC is at least $30 from the strike, the ask is 35\u201365\u00a2, and 2+ minutes remain. Scores the 1m EMA 9/21/50, MACD, RSI and the 5-minute trend to pick its conviction. The 15-minute trend must not point against the side. Spot-derived fair value must be at least the ask (no overpaying). Price must be on the trade\u2019s side of 1m VWAP. At most 1 ticket per 15-minute window and never the opposite side of a held ticket. Takes profit at the live Kalshi bid once it reaches 90\u00a2+ and 1m momentum stalls. Otherwise holds to official settlement.",
+        "rules": "Buys the side BTC is on (Yes above the strike, No below) when BTC is at least $30 from the strike, the ask is 35\u201365\u00a2, and 2+ minutes remain. Scores the 1m EMA 9/21/50, MACD, RSI and the 5-minute trend to pick its conviction. Neither the 15-minute nor the 1-hour trend may point against the side. Spot-derived fair value must be at least the ask (no overpaying). Price must be on the trade\u2019s side of 1m VWAP. At most 1 ticket per 15-minute window and never the opposite side of a held ticket. Takes profit at the live Kalshi bid once it reaches 90\u00a2+ and 1m momentum stalls. Otherwise holds to official settlement.",
         "params": {
           "min_ask_cents": 35,
           "max_ask_cents": 65,
@@ -6672,7 +6677,7 @@
           "max_entries_per_window": 1,
           "allow_flip": false,
           "require_5m_confirm": false,
-          "htf_gate": "15m",
+          "htf_gate": "both",
           "min_fair_edge": 0.0,
           "max_chop_ratio": 1.0,
           "min_volatility_usd": 0.0,
@@ -6688,13 +6693,14 @@
         "entry": [
           "1m EMA 9/21 + EMA 50 + MACD + RSI band",
           "multi-TF consensus",
+          "HTF gate 1h not against",
           "$40+ strike gap",
           "35\u201375\u00a2 ask",
           "fair value \u2265 ask",
           "max 1/window"
         ],
         "exit": "reversal exit (strike break + 1m EMA/MACD flip) at live bid",
-        "rules": "Buys Yes/No when the 1-minute trend is clean, BTC is at least $40 from the strike, the ask is 35\u201375\u00a2, and 2\u201315 minutes remain in the window. Requires the 50-period EMA to agree. Requires a multi-timeframe consensus (at least two of the 5-minute, 15-minute, and 1-hour charts agreeing). Only buys when the spot-derived fair probability is at least the ask (no overpaying vs fair value). No extra chop filter. Sells early at the live Kalshi bid only when BTC breaks back through the strike and the 1m EMA 9/21 plus MACD both flip against the ticket. Otherwise holds to official settlement.",
+        "rules": "Buys Yes/No when the 1-minute trend is clean, BTC is at least $40 from the strike, the ask is 35\u201375\u00a2, and 2\u201315 minutes remain in the window. Requires the 50-period EMA to agree. Requires a multi-timeframe consensus (at least two of the 5-minute, 15-minute, and 1-hour charts agreeing). Only buys when the spot-derived fair probability is at least the ask (no overpaying vs fair value). The 1-hour trend must not point against the side. No extra chop filter. Sells early at the live Kalshi bid only when BTC breaks back through the strike and the 1m EMA 9/21 plus MACD both flip against the ticket. Otherwise holds to official settlement.",
         "params": {
           "min_entry_cents": 35,
           "max_entry_cents": 75,
@@ -6723,7 +6729,7 @@
           "sl_require_reversal": false,
           "fair_giveback": false,
           "exit_mode": "reversal",
-          "htf_gate": "off",
+          "htf_gate": "1h",
           "require_vwap_side": false
         }
       }
@@ -7735,30 +7741,6 @@
         }
       ],
       "checks": [
-        {
-          "t": "2026-11-30T20:51:11Z",
-          "t_pt": "Nov 30, 2026, 12:51 PM PT",
-          "ticker": "KXBTC15M-26NOV301600-00",
-          "close_time": "2026-11-30T21:00:00Z",
-          "close_time_pt": "Nov 30, 2026, 1:00 PM PT",
-          "window_label": "12:45 PM \u2013 1:00 PM PT",
-          "action": "WAIT",
-          "label": "WAIT \u2014 Chart gate",
-          "reason": "YES @ 59\u00a2 looks possible (BTC is +$47 above strike), but the 15-minute trend points against it.",
-          "reason_full": "YES @ 59\u00a2 looks possible (BTC is +$47 above strike), but the 15-minute trend points against it.",
-          "btc_price": 58240.83,
-          "strike": 58193.73,
-          "yes_ask": 0.59,
-          "no_ask": 0.42,
-          "side": null,
-          "ask": null,
-          "contracts": null,
-          "entry_price": null,
-          "cash": 97.07,
-          "book_id": "v1",
-          "book_label": "Version 1.2",
-          "open_count": 0
-        },
         {
           "t": "2026-11-30T20:56:12Z",
           "t_pt": "Nov 30, 2026, 12:56 PM PT",
@@ -9654,6 +9636,30 @@
           "book_id": "v1",
           "book_label": "Version 1.2",
           "open_count": 0
+        },
+        {
+          "t": "2026-12-01T03:59:44Z",
+          "t_pt": "Nov 30, 2026, 7:59 PM PT",
+          "ticker": "KXBTC15M-26NOV302300-00",
+          "close_time": "2026-12-01T04:00:00Z",
+          "close_time_pt": "Nov 30, 2026, 8:00 PM PT",
+          "window_label": "7:45 PM \u2013 8:00 PM PT",
+          "action": "WAIT",
+          "label": "Too close to expiry",
+          "reason": "Only 0:16 left in this window, so Version 1 won\u2019t open another ticket.",
+          "reason_full": "Only 0:16 left in this window, so Version 1 won\u2019t open another ticket.",
+          "btc_price": 60485.99,
+          "strike": 60466.57,
+          "yes_ask": 0.978,
+          "no_ask": 0.023,
+          "side": null,
+          "ask": null,
+          "contracts": null,
+          "entry_price": null,
+          "cash": 96.77,
+          "book_id": "v1",
+          "book_label": "Version 1.2",
+          "open_count": 0
         }
       ],
       "equity": 96.77,
@@ -9690,14 +9696,14 @@
         "Settled YES on KXBTC15M-26NOV302200-00: Settled NO at BTC 60120.77 vs strike 60219.78. PnL -7.53"
       ],
       "net_pnl": -3.23,
-      "updated_at": "2026-12-01T03:54:46Z",
-      "updated_at_pt": "Nov 30, 2026, 7:54 PM PT"
+      "updated_at": "2026-12-01T03:59:44Z",
+      "updated_at_pt": "Nov 30, 2026, 7:59 PM PT"
     },
     "v2": {
       "id": "v2",
       "name": "Strict + Fair-Value Edge",
       "short_name": "Version 2.2",
-      "badge": "STRICT + FAIR VALUE \u00b7 v13",
+      "badge": "STRICT + FAIR VALUE \u00b7 v14",
       "starting_balance": 100.0,
       "cash": 147.22,
       "stake": 4.0,
@@ -10284,30 +10290,6 @@
         }
       ],
       "checks": [
-        {
-          "t": "2026-11-30T20:51:11Z",
-          "t_pt": "Nov 30, 2026, 12:51 PM PT",
-          "ticker": "KXBTC15M-26NOV301600-00",
-          "close_time": "2026-11-30T21:00:00Z",
-          "close_time_pt": "Nov 30, 2026, 1:00 PM PT",
-          "window_label": "12:45 PM \u2013 1:00 PM PT",
-          "action": "HOLD",
-          "label": "HOLD YES",
-          "reason": "Holding YES from 59\u00a2; live bid 58\u00a2. No exit trigger yet \u2014 still watching until settlement or a flip.",
-          "reason_full": "Holding YES from 59\u00a2; live bid 58\u00a2. No exit trigger yet \u2014 still watching until settlement or a flip.",
-          "btc_price": 58240.83,
-          "strike": 58193.73,
-          "yes_ask": 0.59,
-          "no_ask": 0.42,
-          "side": "yes",
-          "ask": null,
-          "contracts": 7,
-          "entry_price": 0.59,
-          "cash": 132.99,
-          "book_id": "v2",
-          "book_label": "Version 2.2",
-          "open_count": 1
-        },
         {
           "t": "2026-11-30T20:56:12Z",
           "t_pt": "Nov 30, 2026, 12:56 PM PT",
@@ -12203,6 +12185,30 @@
           "book_id": "v2",
           "book_label": "Version 2.2",
           "open_count": 0
+        },
+        {
+          "t": "2026-12-01T03:59:44Z",
+          "t_pt": "Nov 30, 2026, 7:59 PM PT",
+          "ticker": "KXBTC15M-26NOV302300-00",
+          "close_time": "2026-12-01T04:00:00Z",
+          "close_time_pt": "Nov 30, 2026, 8:00 PM PT",
+          "window_label": "7:45 PM \u2013 8:00 PM PT",
+          "action": "WAIT",
+          "label": "WAIT \u2014 Too close to expiry",
+          "reason": "Only 0:16 left in this window. The bot stands aside under 2 minutes.",
+          "reason_full": "Only 0:16 left in this window. The bot stands aside under 2 minutes.",
+          "btc_price": 60485.99,
+          "strike": 60466.57,
+          "yes_ask": 0.978,
+          "no_ask": 0.023,
+          "side": null,
+          "ask": null,
+          "contracts": null,
+          "entry_price": null,
+          "cash": 147.22,
+          "book_id": "v2",
+          "book_label": "Version 2.2",
+          "open_count": 0
         }
       ],
       "equity": 147.22,
@@ -12218,8 +12224,8 @@
       "created_at": "2026-11-29T11:35:26Z",
       "events": [],
       "net_pnl": 47.22,
-      "updated_at": "2026-12-01T03:54:46Z",
-      "updated_at_pt": "Nov 30, 2026, 7:54 PM PT"
+      "updated_at": "2026-12-01T03:59:44Z",
+      "updated_at_pt": "Nov 30, 2026, 7:59 PM PT"
     },
     "leader": "v2",
     "leader_label": "Version 2 ahead",
@@ -12228,8 +12234,8 @@
     "choice": {
       "v1": {
         "action": "WAIT",
-        "label": "WAIT \u2014 No tradable ask",
-        "reason": "Neither Yes nor No is in Version 1\u2019s 35\u00a2\u201365\u00a2 buy band, so it stands aside.",
+        "label": "Too close to expiry",
+        "reason": "Only 0:16 left in this window, so Version 1 won\u2019t open another ticket.",
         "side": null,
         "ask": null,
         "strength": null,
@@ -12237,16 +12243,16 @@
       },
       "v2": {
         "action": "WAIT",
-        "label": "WAIT \u2014 Too close to strike",
-        "reason": "BTC +$10.03 vs the $60,466.57 strike. That\u2019s inside a $40 band, so settlement could still flip either way.",
+        "label": "WAIT \u2014 Too close to expiry",
+        "reason": "Only 0:16 left in this window. The bot stands aside under 2 minutes.",
         "side": null,
         "ask": null,
         "strength": null,
         "base_stake": null
       }
     },
-    "updated_at": "2026-12-01T03:54:46Z",
-    "updated_at_pt": "Nov 30, 2026, 7:54 PM PT"
+    "updated_at": "2026-12-01T03:59:44Z",
+    "updated_at_pt": "Nov 30, 2026, 7:59 PM PT"
   },
   "race_archive": [
     {
