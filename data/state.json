@@ -7699,11 +7699,16 @@
       "t": 1796191142,
       "t_pt": "Dec 1, 2026, 9:59 PM PT",
       "equity": 125.0
+    },
+    {
+      "t": 1796191442,
+      "t_pt": "Dec 1, 2026, 10:04 PM PT",
+      "equity": 125.0
     }
   ],
   "created_at": "2026-11-26T18:33:31Z",
-  "updated_at": "2026-12-02T05:59:02Z",
-  "updated_at_pt": "Dec 1, 2026, 9:59 PM PT",
+  "updated_at": "2026-12-02T06:04:02Z",
+  "updated_at_pt": "Dec 1, 2026, 10:04 PM PT",
   "session": {
     "starting_balance": 40.0,
     "stake": 5.0,
@@ -9121,30 +9126,6 @@
         }
       ],
       "checks": [
-        {
-          "t": "2026-12-01T20:26:35Z",
-          "t_pt": "Dec 1, 2026, 12:26 PM PT",
-          "ticker": "KXBTC15M-26DEC011530-30",
-          "close_time": "2026-12-01T20:30:00Z",
-          "close_time_pt": "Dec 1, 2026, 12:30 PM PT",
-          "window_label": "12:15 PM \u2013 12:30 PM PT",
-          "action": "WAIT",
-          "label": "WAIT \u2014 No tradable ask",
-          "reason": "Neither Yes nor No is in Version 1\u2019s 35\u00a2\u201368\u00a2 buy band, so it stands aside.",
-          "reason_full": "Neither Yes nor No is in Version 1\u2019s 35\u00a2\u201368\u00a2 buy band, so it stands aside.",
-          "btc_price": 60498.81,
-          "strike": 60471.33,
-          "yes_ask": 0.953,
-          "no_ask": 0.048,
-          "side": null,
-          "ask": null,
-          "contracts": null,
-          "entry_price": null,
-          "cash": 92.13,
-          "book_id": "v1",
-          "book_label": "Version 1.2",
-          "open_count": 0
-        },
         {
           "t": "2026-12-01T20:31:35Z",
           "t_pt": "Dec 1, 2026, 12:31 PM PT",
@@ -11040,6 +11021,30 @@
           "book_id": "v1",
           "book_label": "Version 1.2",
           "open_count": 0
+        },
+        {
+          "t": "2026-12-02T06:04:02Z",
+          "t_pt": "Dec 1, 2026, 10:04 PM PT",
+          "ticker": "KXBTC15M-26DEC020115-15",
+          "close_time": "2026-12-02T06:15:00Z",
+          "close_time_pt": "Dec 1, 2026, 10:15 PM PT",
+          "window_label": "10:00 PM \u2013 10:15 PM PT",
+          "action": "WAIT",
+          "label": "WAIT \u2014 Too close to strike",
+          "reason": "BTC is \u2212$21 below strike. That\u2019s inside a $25 band, so settlement could still flip either way.",
+          "reason_full": "BTC is \u2212$21 below strike. That\u2019s inside a $25 band, so settlement could still flip either way.",
+          "btc_price": 59826.08,
+          "strike": 59847.42,
+          "yes_ask": 0.45,
+          "no_ask": 0.56,
+          "side": null,
+          "ask": null,
+          "contracts": null,
+          "entry_price": null,
+          "cash": 78.57,
+          "book_id": "v1",
+          "book_label": "Version 1.2",
+          "open_count": 0
         }
       ],
       "equity": 78.57,
@@ -11076,8 +11081,8 @@
         "Settled NO on KXBTC15M-26DEC012245-45: Settled YES at BTC 59699.27 vs strike 59671.3. PnL -7.64"
       ],
       "net_pnl": -21.43,
-      "updated_at": "2026-12-02T05:59:02Z",
-      "updated_at_pt": "Dec 1, 2026, 9:59 PM PT"
+      "updated_at": "2026-12-02T06:04:02Z",
+      "updated_at_pt": "Dec 1, 2026, 10:04 PM PT"
     },
     "v2": {
       "id": "v2",
@@ -11862,30 +11867,6 @@
         }
       ],
       "checks": [
-        {
-          "t": "2026-12-01T20:26:35Z",
-          "t_pt": "Dec 1, 2026, 12:26 PM PT",
-          "ticker": "KXBTC15M-26DEC011530-30",
-          "close_time": "2026-12-01T20:30:00Z",
-          "close_time_pt": "Dec 1, 2026, 12:30 PM PT",
-          "window_label": "12:15 PM \u2013 12:30 PM PT",
-          "action": "WAIT",
-          "label": "WAIT \u2014 Too close to strike",
-          "reason": "BTC +$27.48 vs the $60,471.33 strike. That\u2019s inside a $40 band, so settlement could still flip either way.",
-          "reason_full": "BTC +$27.48 vs the $60,471.33 strike. That\u2019s inside a $40 band, so settlement could still flip either way.",
-          "btc_price": 60498.81,
-          "strike": 60471.33,
-          "yes_ask": 0.953,
-          "no_ask": 0.048,
-          "side": null,
-          "ask": null,
-          "contracts": null,
-          "entry_price": null,
-          "cash": 144.88,
-          "book_id": "v2",
-          "book_label": "Version 2.2",
-          "open_count": 0
-        },
         {
           "t": "2026-12-01T20:31:35Z",
           "t_pt": "Dec 1, 2026, 12:31 PM PT",
@@ -13781,6 +13762,30 @@
           "book_id": "v2",
           "book_label": "Version 2.2",
           "open_count": 0
+        },
+        {
+          "t": "2026-12-02T06:04:02Z",
+          "t_pt": "Dec 1, 2026, 10:04 PM PT",
+          "ticker": "KXBTC15M-26DEC020115-15",
+          "close_time": "2026-12-02T06:15:00Z",
+          "close_time_pt": "Dec 1, 2026, 10:15 PM PT",
+          "window_label": "10:00 PM \u2013 10:15 PM PT",
+          "action": "WAIT",
+          "label": "WAIT \u2014 Too close to strike",
+          "reason": "BTC $-21.34 vs the $59,847.42 strike. That\u2019s inside a $40 band, so settlement could still flip either way.",
+          "reason_full": "BTC $-21.34 vs the $59,847.42 strike. That\u2019s inside a $40 band, so settlement could still flip either way.",
+          "btc_price": 59826.08,
+          "strike": 59847.42,
+          "yes_ask": 0.45,
+          "no_ask": 0.56,
+          "side": null,
+          "ask": null,
+          "contracts": null,
+          "entry_price": null,
+          "cash": 130.9,
+          "book_id": "v2",
+          "book_label": "Version 2.2",
+          "open_count": 0
         }
       ],
       "equity": 130.9,
@@ -13796,8 +13801,8 @@
       "created_at": "2026-11-29T11:35:26Z",
       "events": [],
       "net_pnl": 30.9,
-      "updated_at": "2026-12-02T05:59:02Z",
-      "updated_at_pt": "Dec 1, 2026, 9:59 PM PT"
+      "updated_at": "2026-12-02T06:04:02Z",
+      "updated_at_pt": "Dec 1, 2026, 10:04 PM PT"
     },
     "leader": "v2",
     "leader_label": "Version 2 ahead",
@@ -13806,8 +13811,8 @@
     "choice": {
       "v1": {
         "action": "WAIT",
-        "label": "Too close to expiry",
-        "reason": "Only 0:58 left in this window, so Version 1 won\u2019t open another ticket.",
+        "label": "WAIT \u2014 Too close to strike",
+        "reason": "BTC is \u2212$21 below strike. That\u2019s inside a $25 band, so settlement could still flip either way.",
         "side": null,
         "ask": null,
         "strength": null,
@@ -13815,16 +13820,16 @@
       },
       "v2": {
         "action": "WAIT",
-        "label": "WAIT \u2014 Too close to expiry",
-        "reason": "Only 0:58 left in this window. The bot stands aside under 2 minutes.",
+        "label": "WAIT \u2014 Too close to strike",
+        "reason": "BTC $-21.34 vs the $59,847.42 strike. That\u2019s inside a $40 band, so settlement could still flip either way.",
         "side": null,
         "ask": null,
         "strength": null,
         "base_stake": null
       }
     },
-    "updated_at": "2026-12-02T05:59:02Z",
-    "updated_at_pt": "Dec 1, 2026, 9:59 PM PT"
+    "updated_at": "2026-12-02T06:04:02Z",
+    "updated_at_pt": "Dec 1, 2026, 10:04 PM PT"
   },
   "race_archive": [
     {
