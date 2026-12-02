@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-02T10:32:00Z",
-  "updated_at_pt": "Dec 2, 2026, 2:32 AM PT",
+  "updated_at": "2026-12-02T13:06:02Z",
+  "updated_at_pt": "Dec 2, 2026, 5:06 AM PT",
   "runs": [
     {
       "t": "2026-11-26T20:02:10Z",
@@ -12788,6 +12788,138 @@
           "ending_equity": 167.17
         },
         "best": "v1_htf_either"
+      }
+    },
+    {
+      "t": "2026-12-02T13:06:02Z",
+      "t_pt": "Dec 2, 2026, 5:06 AM PT",
+      "windows": 1328,
+      "train_windows": 929,
+      "val_windows": 399,
+      "candidates_tested": 66,
+      "live_version": 15,
+      "live": {
+        "train": {
+          "trade_count": 51,
+          "wins": 34,
+          "losses": 17,
+          "win_rate": 66.7,
+          "net_pnl": 16.05,
+          "profit_factor": 1.266,
+          "max_drawdown_pct": 13.23,
+          "ending_equity": 116.05
+        },
+        "val": {
+          "trade_count": 14,
+          "wins": 11,
+          "losses": 3,
+          "win_rate": 78.6,
+          "net_pnl": 20.07,
+          "profit_factor": 2.93,
+          "max_drawdown_pct": 3.48,
+          "ending_equity": 120.07
+        },
+        "overall": {
+          "trade_count": 65,
+          "wins": 45,
+          "losses": 20,
+          "win_rate": 69.2,
+          "net_pnl": 36.12,
+          "profit_factor": 1.511,
+          "max_drawdown_pct": 13.23,
+          "ending_equity": 136.12
+        }
+      },
+      "best_candidate": {
+        "name": "max_entry_65",
+        "params": {
+          "min_entry_cents": 35,
+          "max_entry_cents": 65,
+          "min_strike_gap_usd": 40.0,
+          "min_mins_left": 2,
+          "max_mins_left": 15,
+          "rsi_bull_min": 55.0,
+          "rsi_bull_max": 70.0,
+          "rsi_bear_min": 25.0,
+          "rsi_bear_max": 48.0,
+          "require_ema50_align": true,
+          "require_5m_align": false,
+          "min_volatility_usd": 0.0,
+          "max_chop_ratio": 1.0,
+          "ema_flat_dollars": 8.0,
+          "chart_mode": "mtf",
+          "require_15m_align": false,
+          "require_1h_align": false,
+          "min_fair_edge": 0.0,
+          "max_spread_cents": 20.0,
+          "enable_early_exits": false,
+          "tp_bid": 0.8,
+          "tp_gain": 0.15,
+          "sl_drop": 0.12,
+          "tp_require_stall": false,
+          "sl_require_reversal": false,
+          "fair_giveback": false,
+          "exit_mode": "reversal",
+          "htf_gate": "1h",
+          "require_vwap_side": false
+        },
+        "train": {
+          "trade_count": 26,
+          "wins": 17,
+          "losses": 9,
+          "win_rate": 65.4,
+          "net_pnl": 12.1,
+          "profit_factor": 1.374,
+          "max_drawdown_pct": 14.65,
+          "ending_equity": 112.1
+        },
+        "val": {
+          "trade_count": 9,
+          "wins": 8,
+          "losses": 1,
+          "win_rate": 88.9,
+          "net_pnl": 20.31,
+          "profit_factor": 6.015,
+          "max_drawdown_pct": 3.55,
+          "ending_equity": 120.31
+        },
+        "overall": {
+          "trade_count": 35,
+          "wins": 25,
+          "losses": 10,
+          "win_rate": 71.4,
+          "net_pnl": 32.41,
+          "profit_factor": 1.89,
+          "max_drawdown_pct": 14.65,
+          "ending_equity": 132.41
+        }
+      },
+      "promoted_to": null,
+      "promoted_params": null,
+      "decision": "KEPT v15",
+      "takeaway": "Current v15 still leads on unseen windows \u2014 kept. Best alternate (max entry from 75\u00a2 to 65\u00a2) unseen P&L +$20.31 does not beat live +$20.07 by \u2265+$1.50.",
+      "reason": "unseen P&L +$20.31 does not beat live +$20.07 by \u2265+$1.50",
+      "chart_scorecard": {
+        "best_chart": "multi-TF",
+        "best_exit": "hold to expiry",
+        "best_reader": "no fair-edge gate",
+        "takeaway": "Best unseen chart is multi-TF (+$20.07, 78.6% WR on 14 trades). Best market-reader gate is no fair-edge gate (+$20.07). Best exit rule is hold to expiry (+$20.07, 78.6% WR on 14 trades) on 1328 windows with a full bid path.",
+        "windows_with_exit_path": 1328
+      },
+      "v1": {
+        "takeaway": "Kept Version 1.2 rules (promotion cooldown still active).",
+        "promoted": false,
+        "live_val": {
+          "trade_count": 30,
+          "wins": 24,
+          "losses": 6,
+          "win_rate": 80.0,
+          "net_pnl": 71.14,
+          "profit_factor": 2.84,
+          "max_drawdown_pct": 5.91,
+          "ending_equity": 171.14
+        },
+        "best": "v1_htf_1h"
       }
     }
   ]
