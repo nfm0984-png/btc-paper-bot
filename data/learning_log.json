@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-03T02:16:12Z",
-  "updated_at_pt": "Dec 2, 2026, 6:16 PM PT",
+  "updated_at": "2026-12-03T05:08:18Z",
+  "updated_at_pt": "Dec 2, 2026, 9:08 PM PT",
   "runs": [
     {
       "t": "2026-11-26T20:02:10Z",
@@ -13740,6 +13740,168 @@
           "profit_factor": 2.276,
           "max_drawdown_pct": 8.43,
           "ending_equity": 168.28
+        },
+        "best": "v1_htf_1h"
+      }
+    },
+    {
+      "t": "2026-12-03T05:08:18Z",
+      "t_pt": "Dec 2, 2026, 9:08 PM PT",
+      "windows": 1328,
+      "train_windows": 929,
+      "val_windows": 399,
+      "candidates_tested": 66,
+      "live_version": 16,
+      "live": {
+        "train": {
+          "trade_count": 57,
+          "wins": 37,
+          "losses": 20,
+          "win_rate": 64.9,
+          "net_pnl": 13.37,
+          "profit_factor": 1.186,
+          "max_drawdown_pct": 15.48,
+          "ending_equity": 113.37
+        },
+        "val": {
+          "trade_count": 19,
+          "wins": 14,
+          "losses": 5,
+          "win_rate": 73.7,
+          "net_pnl": 23.26,
+          "profit_factor": 2.32,
+          "max_drawdown_pct": 6.48,
+          "ending_equity": 123.26
+        },
+        "overall": {
+          "trade_count": 76,
+          "wins": 51,
+          "losses": 25,
+          "win_rate": 67.1,
+          "net_pnl": 36.63,
+          "profit_factor": 1.408,
+          "max_drawdown_pct": 15.48,
+          "ending_equity": 136.63
+        }
+      },
+      "best_candidate": {
+        "name": "fair_edge_3",
+        "params": {
+          "min_entry_cents": 35,
+          "max_entry_cents": 75,
+          "min_strike_gap_usd": 30.0,
+          "min_mins_left": 2,
+          "max_mins_left": 15,
+          "rsi_bull_min": 55.0,
+          "rsi_bull_max": 70.0,
+          "rsi_bear_min": 25.0,
+          "rsi_bear_max": 48.0,
+          "require_ema50_align": true,
+          "require_5m_align": false,
+          "min_volatility_usd": 0.0,
+          "max_chop_ratio": 1.0,
+          "ema_flat_dollars": 8.0,
+          "chart_mode": "mtf",
+          "require_15m_align": false,
+          "require_1h_align": false,
+          "min_fair_edge": 0.03,
+          "max_spread_cents": 20.0,
+          "enable_early_exits": false,
+          "tp_bid": 0.8,
+          "tp_gain": 0.15,
+          "sl_drop": 0.12,
+          "tp_require_stall": false,
+          "sl_require_reversal": false,
+          "fair_giveback": false,
+          "exit_mode": "reversal",
+          "htf_gate": "1h",
+          "require_vwap_side": false
+        },
+        "train": {
+          "trade_count": 25,
+          "wins": 19,
+          "losses": 6,
+          "win_rate": 76.0,
+          "net_pnl": 23.39,
+          "profit_factor": 2.069,
+          "max_drawdown_pct": 6.7,
+          "ending_equity": 123.39
+        },
+        "val": {
+          "trade_count": 11,
+          "wins": 10,
+          "losses": 1,
+          "win_rate": 90.9,
+          "net_pnl": 28.38,
+          "profit_factor": 8.007,
+          "max_drawdown_pct": 3.71,
+          "ending_equity": 128.38
+        },
+        "overall": {
+          "trade_count": 36,
+          "wins": 29,
+          "losses": 7,
+          "win_rate": 80.6,
+          "net_pnl": 51.77,
+          "profit_factor": 2.997,
+          "max_drawdown_pct": 6.7,
+          "ending_equity": 151.77
+        }
+      },
+      "promoted_to": 17,
+      "promoted_params": {
+        "min_entry_cents": 35,
+        "max_entry_cents": 75,
+        "min_strike_gap_usd": 30.0,
+        "min_mins_left": 2,
+        "max_mins_left": 15,
+        "rsi_bull_min": 55.0,
+        "rsi_bull_max": 70.0,
+        "rsi_bear_min": 25.0,
+        "rsi_bear_max": 48.0,
+        "require_ema50_align": true,
+        "require_5m_align": false,
+        "min_volatility_usd": 0.0,
+        "max_chop_ratio": 1.0,
+        "ema_flat_dollars": 8.0,
+        "chart_mode": "mtf",
+        "require_15m_align": false,
+        "require_1h_align": false,
+        "min_fair_edge": 0.03,
+        "max_spread_cents": 20.0,
+        "enable_early_exits": false,
+        "tp_bid": 0.8,
+        "tp_gain": 0.15,
+        "sl_drop": 0.12,
+        "tp_require_stall": false,
+        "sl_require_reversal": false,
+        "fair_giveback": false,
+        "exit_mode": "reversal",
+        "htf_gate": "1h",
+        "require_vwap_side": false
+      },
+      "decision": "PROMOTED v16 \u2192 v17",
+      "takeaway": "Changing min fair edge from 0\u00a2 to 3\u00a2 improved unseen P&L by +$5.12 after fees (90.9% WR on 11 trades). Promoted v16 \u2192 v17.",
+      "reason": "unseen P&L +$28.38 vs live +$23.26",
+      "chart_scorecard": {
+        "best_chart": "1m",
+        "best_exit": "hold to expiry",
+        "best_reader": "fair edge 3\u00a2",
+        "takeaway": "Best unseen chart is 1m (+$24.61, 73.1% WR on 26 trades). Best market-reader gate is fair edge 3\u00a2 (+$28.38). Best exit rule is hold to expiry (+$23.26, 73.7% WR on 19 trades) on 1328 windows with a full bid path.",
+        "windows_with_exit_path": 1328
+      },
+      "v1": {
+        "takeaway": "Version 1.2 learner promoted higher-timeframe gate from both to 1h: unseen P&L +$77.44 vs live +$63.18.",
+        "promoted": true,
+        "live_val": {
+          "trade_count": 32,
+          "wins": 25,
+          "losses": 7,
+          "win_rate": 78.1,
+          "net_pnl": 63.18,
+          "profit_factor": 2.181,
+          "max_drawdown_pct": 8.8,
+          "ending_equity": 163.18
         },
         "best": "v1_htf_1h"
       }
