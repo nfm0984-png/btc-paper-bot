@@ -80,6 +80,9 @@ run_tick() {
   python3 bot.py
 
   git add data/state.json data/backtest.json docs/data.json
+  if [[ -f docs/live.json ]]; then
+    git add docs/live.json
+  fi
   if [[ -f docs/learning.json ]]; then
     git add docs/learning.json
   fi

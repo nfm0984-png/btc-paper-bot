@@ -1,4 +1,21 @@
-# Kalshi 15-Minute BTC Paper Bot
+# Kalshi 15-Minute BTC Bot (Version 2 real money + account tracker)
+
+**Dec 3, 2026:** Version 1 is retired (paper book frozen as history). Version 2 is the real-money trader
+(`live_trader.py`) on Noel's Kalshi account, and the dashboard's first tab is a read-only tracker for the Kalshi
+Bitcoin account (balance, open BTC positions, today/all-time P&L, record, full fill log, daily stop).
+
+Real-money rules (hard-coded in `live_trader.py`; the hourly learner never changes them): $50 bankroll
+(open risk + new ticket never exceeds $50 + realized P&L, and the live Kalshi balance is checked before each order),
+flat $3–$6 per ticket incl. fee ($3 on V2's thin-edge tier, $6 on its 8¢+ edge tier), one entry per 15-minute window,
+limit immediate-or-cancel orders at or better than the Version 2 signal price, $10 daily loss stop per PT day
+(worst case incl. open tickets). Orders are sent only when the repo variable `LIVE_TRADING` is `on`
+(`LIVE_DRY_RUN=1` builds and signs but never sends). Secrets: `KALSHI_API_KEY_ID`, `KALSHI_PRIVATE_KEY`,
+`KALSHI_SCANNER_PASSCODE` (Actions secrets only). The live ledger `docs/live.json` is AES-GCM encrypted with the same
+passcode gate as the other dashboards.
+
+---
+
+Original paper-bot notes:
 
 A live **Buy Yes / Buy No / Wait** signal bot for Kalshi’s 15-minute Bitcoin contract (`KXBTC15M` — “BTC price up in the next 15 mins?”). It runs on GitHub Actions (an hourly job loops `bot.py` every 5 minutes for ~50 minutes), learns from settled windows every hour, and publishes a dashboard on GitHub Pages.
 

@@ -43,8 +43,17 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: Install crypto library (live signing + encrypted ledger)
+        run: python3 -m pip install --quiet "cryptography>=42"
+
       - name: Run 5-minute paper-trade loop
         env:
+          # Real-money kill switch: orders are sent only when the repo variable LIVE_TRADING is exactly "on".
+          LIVE_TRADING: ${{ vars.LIVE_TRADING }}
+          LIVE_DRY_RUN: ${{ vars.LIVE_DRY_RUN }}
+          KALSHI_API_KEY_ID: ${{ secrets.KALSHI_API_KEY_ID }}
+          KALSHI_PRIVATE_KEY: ${{ secrets.KALSHI_PRIVATE_KEY }}
+          KALSHI_SCANNER_PASSCODE: ${{ secrets.KALSHI_SCANNER_PASSCODE }}
           SINGLE_SHOT: ${{ github.event_name == 'workflow_dispatch' && inputs.single_shot || 'false' }}
           TICKS: ${{ github.event_name == 'workflow_dispatch' && inputs.ticks || '10' }}
         run: bash .github/scripts/trade_loop.sh

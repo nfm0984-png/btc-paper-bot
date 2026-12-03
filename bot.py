@@ -53,6 +53,7 @@ SESSION_STAKE = STAKE_NORMAL
 SESSION_MINUTES = 60
 # Head-to-head $100 race: Version 1 (multi-trade) vs Version 2 (strict / learned rules).
 RACE_STARTING = 100.00
+V1_RETIRED = True  # Dec 3, 2026: Version 1 paper trading stopped; Version 2 trades real money (live_trader.py)
 RACE_BOOK_KEYS = ("v1", "v2", "every15m", "selective")
 V1_ASK_MIN = 0.35
 V1_ASK_MAX = 0.75
@@ -4179,10 +4180,17 @@ def run_race(
     except Exception as exc:
         print(f"  Could not grade archived race tickets yet: {exc}", flush=True)
     v1p = v1_params or load_v1_params()
-    v1, sig1 = step_v1_book(
-        dict(race["v1"]), market, settled, ind_1m, ind_5m, btc_price, now,
-        params=params, features=features, v1=v1p,
-    )
+    if V1_RETIRED:
+        # Version 1 retired Dec 3, 2026 (Noel): no new paper trades. Its book stays frozen as history.
+        v1 = dict(race["v1"])
+        v1["retired"] = True
+        v1["retired_note"] = "Version 1 was retired on Dec 3, 2026. Version 2 is the real-money trader."
+        sig1 = Signal("WAIT", "RETIRED", "Version 1 is retired; no new trades.")
+    else:
+        v1, sig1 = step_v1_book(
+            dict(race["v1"]), market, settled, ind_1m, ind_5m, btc_price, now,
+            params=params, features=features, v1=v1p,
+        )
     v2, sig2 = step_v2_book(
         dict(race["v2"]), market, settled, ind_1m, ind_5m, btc_price, now,
         params=params, features=features, strategy_version=strategy_version,
@@ -4201,6 +4209,7 @@ def run_race(
         "leader_label": lead["label"],
         "leader_margin": lead["margin"],
         "leader_text": lead["text"],
+        "v1_retired": V1_RETIRED,
         "choice": {
             "v1": {
                 "action": sig1.action,
@@ -4414,6 +4423,12 @@ def main() -> int:
         params=params, features=features, strategy_version=strategy_cfg.get("version", 2),
         v1_params=load_v1_params(strategy_cfg),
     )
+    # Real-money Version 2 (Noel's $50 Kalshi bankroll). Fully isolated: any failure here never touches the paper books.
+    try:
+        import live_trader
+        live_trader.step((race or {}).get("v2") or {}, now)
+    except Exception as exc:  # noqa: BLE001
+        print(f"  LIVE: skipped this tick ({type(exc).__name__})", flush=True)
     new_state["session"] = session
     new_state["race"] = race
     new_state["race_archive"] = state.get("race_archive") or []

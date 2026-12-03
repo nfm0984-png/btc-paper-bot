@@ -5,19 +5,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
   <meta name="theme-color" content="#EA580C" />
-  <title>BTC 15-Min Bot</title>
-  <meta name="description" content="Version 1 vs Version 2 head-to-head $100 paper race on Kalshi’s 15-minute Bitcoin contracts." />
+  <title>Kalshi BTC Account</title>
+  <meta name="description" content="Noel’s Kalshi Bitcoin account and the Version 2 15-minute trader." />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%23F7931A'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-size='18' font-family='Georgia' fill='%231C140A'%3E%E2%82%BF%3C/text%3E%3C/svg%3E" />
-  <link rel="stylesheet" href="style.css?v=20261127-ui10" />
+  <link rel="stylesheet" href="style.css?v=20261203-acct1" />
 </head>
-<body>
+<body class="v1-retired">
   <div class="wrap">
     <header class="hero">
       <div class="hero-row">
         <div class="hero-copy">
           <div class="hero-kicker" id="hero-date">Kalshi · KXBTC15M</div>
-          <h1>BTC 15-Min Bot</h1>
-          <p class="hero-sub">Version 1 vs Version 2 in a live $100 race on the 15-minute Bitcoin contract. $4–$8 flat per trade (no press), real Kalshi fees.</p>
+          <h1>Kalshi BTC Account</h1>
+          <p class="hero-sub">Your real Kalshi Bitcoin balance, positions and P&amp;L, plus the Version 2 15-minute trader ($50 bankroll, $3–$6 flat, $10 daily stop). Version 2 paper history stays below for reference.</p>
         </div>
         <div class="hero-live">
           <div class="btc-live-label"><span id="btc-dot" class="dot"></span>Live Bitcoin</div>
@@ -28,7 +28,7 @@
       </div>
     </header>
 
-    <div class="stats">
+    <div class="stats paper-stats">
       <div class="stat">
         <div class="lbl">Version 1</div>
         <div class="val" id="stat-v1-val">$100.00</div>
@@ -52,7 +52,8 @@
     </div>
 
     <nav class="tabs" role="tablist">
-      <button type="button" role="tab" id="tab-live" aria-selected="true" aria-controls="panel-live">Live</button>
+      <button type="button" role="tab" id="tab-account" aria-selected="true" aria-controls="panel-account">Account</button>
+      <button type="button" role="tab" id="tab-live" aria-selected="false" aria-controls="panel-live">V2 Paper</button>
       <button type="button" role="tab" id="tab-trades" aria-selected="false" aria-controls="panel-trades">Trades</button>
       <button type="button" role="tab" id="tab-learning" aria-selected="false" aria-controls="panel-learning">Learning</button>
       <button type="button" role="tab" id="tab-backtest" aria-selected="false" aria-controls="panel-backtest">Backtest</button>
@@ -61,7 +62,11 @@
 
     <div id="error" hidden class="err"></div>
 
-    <section id="panel-live" class="panel" role="tabpanel">
+    <section id="panel-account" class="panel" role="tabpanel">
+      <div id="account-root"><article class="card"><p class="note">Loading your Kalshi account…</p></article></div>
+    </section>
+
+    <section id="panel-live" class="panel" role="tabpanel" hidden>
       <article id="race-bar" class="card race-bar">
         <div class="race-bar-main">
           <div class="race-bar-copy">
@@ -328,6 +333,7 @@
 
     <section id="panel-rules" class="panel" role="tabpanel" hidden>
       <article class="card">
+        <p class="note"><strong>Dec 3, 2026:</strong> Version 1 is retired (its paper book is frozen as history). Version 2 is the real-money trader on your Kalshi account: $50 bankroll, $3–$6 flat per trade, one entry per 15-minute window, limit orders only, $10 daily loss stop (PT). It only sends orders when the repo variable LIVE_TRADING is “on”. The hourly learner can tune Version 2’s signal but can never change these money limits.</p>
         <h2 style="text-transform:none;font-size:20px;letter-spacing:-0.03em;color:var(--ink)">How the bot trades</h2>
         <p class="note" style="margin-bottom:10px">This is a paper bot for Kalshi’s <strong>KXBTC15M</strong> market — “BTC price up in the next 15 mins?” It never places a real order. Yes wins if the CF Benchmarks BRTI average in the last 60 seconds of the window is at or above the strike. No wins if it finishes below.</p>
         <ol class="rules">
@@ -351,6 +357,7 @@
       <div><a href="https://github.com/nfm0984-png/btc-paper-bot">GitHub repo</a> · Bot runs every 5 minutes · Learns every hour · BTC price polls live every 20 seconds</div>
     </footer>
   </div>
-  <script src="app.js?v=20261127-ui10"></script>
+  <script src="app.js?v=20261203-acct1"></script>
+  <script src="account.js?v=20261203-acct1"></script>
 </body>
 </html>

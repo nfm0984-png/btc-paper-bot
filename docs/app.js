@@ -110,16 +110,16 @@
   let closeTimer = null;
   let sessionTimer = null;
 
-  const TABS = ["live", "trades", "learning", "backtest", "rules"];
+  const TABS = ["account", "live", "trades", "learning", "backtest", "rules"];
   let TRADE_FILTER = "all";
 
   function parseHash() {
-    const h = (location.hash || "#live").slice(1);
+    const h = (location.hash || "#account").slice(1);
     if (h === "trades-v1" || h === "trades/v1") return { tab: "trades", filter: "v1" };
     if (h === "trades-v2" || h === "trades/v2") return { tab: "trades", filter: "v2" };
     if (h === "trades-all" || h === "trades") return { tab: "trades", filter: "all" };
     if (TABS.includes(h)) return { tab: h, filter: null };
-    return { tab: "live", filter: null };
+    return { tab: "account", filter: null };
   }
 
   function tradesHash(filter) {
@@ -144,7 +144,7 @@
 
   function switchTab(id, opts) {
     opts = opts || {};
-    let name = String(id || "live").replace(/^tab-/, "");
+    let name = String(id || "account").replace(/^tab-/, "");
     if (name === "trades-v1" || name === "trades/v1") { name = "trades"; if (opts.filter == null) opts.filter = "v1"; }
     if (name === "trades-v2" || name === "trades/v2") { name = "trades"; if (opts.filter == null) opts.filter = "v2"; }
     if (name === "trades-all") name = "trades";

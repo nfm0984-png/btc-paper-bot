@@ -1,0 +1,499 @@
+"""Real-money Version 2 trader for Kalshi KXBTC15M (Noel's $50 live bankroll).
+
+Mirrors the Version 2 (Strict Rules) PAPER entry: when the paper V2 book opens a ticket this tick, this module
+may send ONE matching limit order (immediate-or-cancel, at or better than the V2 signal price) to Kalshi.
+
+Safety (all hard-coded here; the hourly learner never reads or writes these):
+  * Kill switch: orders go out only when env LIVE_TRADING == "on" (GitHub repo variable). Anything else = OFF.
+  * LIVE_DRY_RUN=1 builds + signs the order but never sends it.
+  * Bankroll $50: open risk + new ticket never exceeds $50 + realized P&L; live Kalshi balance checked first.
+  * Flat $3-$6 per ticket incl. fee (V2 $4 edge tier -> $3, V2 $8 edge tier -> $6). No press, no doubling.
+  * One entry attempt per 15-minute window. $10 daily loss stop per PT day (worst case incl. open tickets).
+  * Limit IOC orders only (no resting orders, no market sweeps). Backs off on 429.
+Secrets (KALSHI_API_KEY_ID, KALSHI_PRIVATE_KEY, KALSHI_SCANNER_PASSCODE) are read from env and never printed.
+The ledger is stored AES-GCM encrypted in docs/live.json with the same passcode gate as Noel's other dashboards.
+"""
+from __future__ import annotations
+
+import base64, hashlib, json, math, os, re, secrets, time, urllib.error, urllib.parse, urllib.request
+from datetime import datetime, timezone
+from pathlib import Path
+from zoneinfo import ZoneInfo
+
+ROOT = Path(__file__).resolve().parent
+LIVE_PATH = ROOT / "docs" / "live.json"
+GATE_PATH = ROOT / "docs" / "live_gate.json"
+PT = ZoneInfo("America/Los_Angeles")
+
+# ---- live risk limits (NOT learnable; learn.py never touches this file) ----
+BANKROLL_START = 50.00
+STAKE_SMALL = 3.00
+STAKE_BIG = 6.00
+STAKE_MIN = 3.00
+STAKE_MAX = 6.00
+V2_BIG_TIER = 8.00          # V2 paper stake that means "edge >= 8c" -> $6 live
+DAILY_LOSS_STOP = 10.00
+FEE_RATE = 0.07
+MIN_PRICE = 0.05
+MAX_PRICE = 0.95
+
+API = os.environ.get("KALSHI_API_BASE", "https://api.elections.kalshi.com/trade-api/v2").rstrip("/")
+UA = "btc-paper-bot-live/1.0"
+
+
+def _now():
+    return datetime.now(timezone.utc)
+
+
+def _iso(d):
+    return d.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def _pt(d):
+    return d.astimezone(PT).strftime("%b %-d, %-I:%M %p PT")
+
+
+def _f(x, d=None):
+    try:
+        return float(x)
+    except (TypeError, ValueError):
+        return d
+
+
+def mode():
+    return "on" if (os.environ.get("LIVE_TRADING") or "").strip().lower() == "on" else "off"
+
+
+def dry_run():
+    return (os.environ.get("LIVE_DRY_RUN") or "").strip() in ("1", "true", "yes")
+
+
+# ------------------------------------------------------------------ encryption (same gate as other dashboards)
+def _gate():
+    try:
+        return json.loads(GATE_PATH.read_text())
+    except Exception:
+        return None
+
+
+def _aes_key(gate):
+    pw = (os.environ.get("KALSHI_SCANNER_PASSCODE") or "").encode()
+    if not pw or not gate:
+        return None
+    salt = bytes.fromhex(gate["salt"])
+    if not secrets.compare_digest(hashlib.sha256(salt + b"\0" + pw).hexdigest(), gate.get("hash") or ""):
+        return None
+    return hashlib.pbkdf2_hmac("sha256", pw, salt, int(gate.get("iters") or 100000), dklen=32)
+
+
+def load_state():
+    """Returns (state, ok). ok=False means an existing ledger could not be decrypted -> never trade."""
+    if not LIVE_PATH.exists():
+        return new_state(), True
+    try:
+        raw = json.loads(LIVE_PATH.read_text())
+        if raw.get("enc") != 1:
+            return raw, True
+        from cryptography.hazmat.primitives.ciphers.aead import AESGCM
+        key = _aes_key(_gate())
+        if not key:
+            return None, False
+        plain = AESGCM(key).decrypt(base64.b64decode(raw["iv"]), base64.b64decode(raw["ct"]) + base64.b64decode(raw["tag"]), None)
+        return json.loads(plain.decode()), True
+    except Exception:
+        return None, False
+
+
+def save_state(st):
+    from cryptography.hazmat.primitives.ciphers.aead import AESGCM
+    key = _aes_key(_gate())
+    if not key:
+        raise RuntimeError("live ledger passcode missing or wrong; refusing to write it unencrypted")
+    iv = secrets.token_bytes(12)
+    packed = AESGCM(key).encrypt(iv, json.dumps(st, separators=(",", ":")).encode(), None)
+    out = {"enc": 1, "v": 1, "iv": base64.b64encode(iv).decode(), "ct": base64.b64encode(packed[:-16]).decode(),
+           "tag": base64.b64encode(packed[-16:]).decode()}
+    tmp = LIVE_PATH.with_suffix(".tmp")
+    tmp.write_text(json.dumps(out, separators=(",", ":")))
+    tmp.replace(LIVE_PATH)
+
+
+def new_state():
+    return {"bankroll_start": BANKROLL_START, "created_at": _iso(_now()), "trades": [], "checks": [],
+            "balance": None, "balance_at": None, "auth": None}
+
+
+# ------------------------------------------------------------------ signed Kalshi client
+_KEY = None
+
+
+def _private_key():
+    global _KEY
+    if _KEY is None:
+        from cryptography.hazmat.primitives import serialization
+        p = (os.environ.get("KALSHI_PRIVATE_KEY") or "").replace("\\n", "\n").strip()
+        m = re.match(r"(-----BEGIN [A-Z ]+-----)(.*?)(-----END [A-Z ]+-----)", p, re.S)
+        if not m:
+            raise RuntimeError("private key missing or not PEM")
+        body = re.sub(r"\s+", "", m.group(2))
+        pem = m.group(1) + "\n" + "\n".join(body[i:i + 64] for i in range(0, len(body), 64)) + "\n" + m.group(3) + "\n"
+        _KEY = serialization.load_pem_private_key(pem.encode(), password=None)
+    return _KEY
+
+
+def creds_ok():
+    kid = (os.environ.get("KALSHI_API_KEY_ID") or "").strip()
+    if not re.fullmatch(r"[0-9a-fA-F-]{20,64}", kid):
+        return False, "KALSHI_API_KEY_ID is missing or is not a key id"
+    try:
+        _private_key()
+    except Exception:
+        return False, "KALSHI_PRIVATE_KEY is missing or unreadable"
+    return True, ""
+
+
+def _sign(method, path):
+    from cryptography.hazmat.primitives import hashes
+    from cryptography.hazmat.primitives.asymmetric import padding
+    from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
+    ts = str(int(time.time() * 1000))
+    sign_path = urllib.parse.urlparse(API + path).path
+    msg = (ts + method + sign_path).encode()
+    k = _private_key()
+    if isinstance(k, Ed25519PrivateKey):
+        sig = k.sign(msg)
+    else:
+        sig = k.sign(msg, padding.PSS(mgf=padding.MGF1(hashes.SHA256()), salt_length=padding.PSS.DIGEST_LENGTH), hashes.SHA256())
+    return {"KALSHI-ACCESS-KEY": (os.environ.get("KALSHI_API_KEY_ID") or "").strip(), "KALSHI-ACCESS-TIMESTAMP": ts,
+            "KALSHI-ACCESS-SIGNATURE": base64.b64encode(sig).decode()}
+
+
+def kreq(method, path, body=None, tries=4):
+    """Signed request. Returns (status, json|None, error_code|None). Never raises; never logs headers."""
+    for i in range(tries):
+        h = {"Accept": "application/json", "User-Agent": UA, **_sign(method, path)}
+        data = None
+        if body is not None:
+            data = json.dumps(body).encode()
+            h["Content-Type"] = "application/json"
+        try:
+            with urllib.request.urlopen(urllib.request.Request(API + path, data=data, headers=h, method=method), timeout=20) as r:
+                return r.status, json.loads(r.read().decode() or "{}"), None
+        except urllib.error.HTTPError as e:
+            if e.code == 429 or e.code >= 500:
+                time.sleep(0.5 * (2 ** i))
+                continue
+            try:
+                err = json.loads(e.read().decode()).get("error") or {}
+            except Exception:
+                err = {}
+            return e.code, None, (err.get("code") or str(e.code))
+        except Exception as e:  # noqa: BLE001
+            time.sleep(0.5 * (2 ** i))
+            last = type(e).__name__
+    return 0, None, "network"
+
+
+def public_market(ticker):
+    try:
+        with urllib.request.urlopen(urllib.request.Request("%s/markets/%s" % (API, ticker), headers={"User-Agent": UA}), timeout=20) as r:
+            return json.load(r).get("market") or {}
+    except Exception:
+        return {}
+
+
+# ------------------------------------------------------------------ sizing + order
+def taker_fee(n, p):
+    return math.ceil(round(FEE_RATE * n * p * (1 - p) * 100, 6)) / 100.0
+
+
+def size(price, target):
+    """Whole contracts whose total (cost + taker fee) is in [$3, target<=$6]. None = skip."""
+    target = min(max(target, STAKE_MIN), STAKE_MAX)
+    best = None
+    for n in range(1, 200):
+        tot = round(n * price + taker_fee(n, price), 2)
+        if tot <= target + 1e-9:
+            best = (n, tot)
+        else:
+            break
+    if not best:
+        return None
+    n, tot = best
+    while tot < STAKE_MIN - 1e-9:
+        n2 = n + 1
+        t2 = round(n2 * price + taker_fee(n2, price), 2)
+        if t2 > STAKE_MAX + 1e-9:
+            return None
+        n, tot = n2, t2
+    return n, tot
+
+
+def build_order(ticker, side, price, contracts, tag):
+    """V2 order shape: book side bid = long YES, ask = long NO; price is always the YES-leg price.
+    Buying NO at q <=> ask (sell YES) at 1-q, so it can only fill at a NO cost of q or less."""
+    yes_px = price if side == "yes" else round(1 - price, 4)
+    return {"ticker": ticker, "client_order_id": tag, "side": "bid" if side == "yes" else "ask",
+            "count": str(int(contracts)), "price": "%.4f" % yes_px, "time_in_force": "immediate_or_cancel",
+            "self_trade_prevention_type": "taker_at_cross", "post_only": False, "reduce_only": False,
+            "cancel_order_on_pause": True}
+
+
+# ------------------------------------------------------------------ ledger maths
+def pt_day(iso):
+    return datetime.fromisoformat(iso.replace("Z", "+00:00")).astimezone(PT).strftime("%Y-%m-%d")
+
+
+def totals(st, today):
+    realized = sum(t.get("pnl") or 0 for t in st["trades"] if t.get("status") == "settled")
+    realized_today = sum(t.get("pnl") or 0 for t in st["trades"] if t.get("status") == "settled" and t.get("pt_day") == today)
+    open_risk = sum(t.get("total") or 0 for t in st["trades"] if t.get("status") in ("filled", "partial", "sent"))
+    open_today = sum(t.get("total") or 0 for t in st["trades"] if t.get("status") in ("filled", "partial", "sent") and t.get("pt_day") == today)
+    w = sum(1 for t in st["trades"] if t.get("status") == "settled" and (t.get("pnl") or 0) > 0)
+    l = sum(1 for t in st["trades"] if t.get("status") == "settled" and (t.get("pnl") or 0) <= 0)
+    return {"realized": round(realized, 2), "realized_today": round(realized_today, 2), "open_risk": round(open_risk, 2),
+            "open_today": round(open_today, 2), "wins": w, "losses": l,
+            "bankroll": round(BANKROLL_START + realized, 2), "available": round(BANKROLL_START + realized - open_risk, 2)}
+
+
+def daily_stopped(tt):
+    return tt["realized_today"] <= -DAILY_LOSS_STOP + 1e-9
+
+
+def check(st, now, action, reason, extra=None):
+    st["checks"].append({"at": _iso(now), "at_pt": _pt(now), "action": action, "reason": reason, **(extra or {})})
+    st["checks"] = st["checks"][-60:]
+
+
+# ------------------------------------------------------------------ reconcile with Kalshi
+def reconcile(st, now):
+    for t in st["trades"]:
+        if t.get("status") in ("sent", "partial") and t.get("order_id"):
+            s, o, err = kreq("GET", "/portfolio/orders/%s" % t["order_id"])
+            o = (o or {}).get("order") or {}
+            if o:
+                fc = _f(o.get("fill_count_fp"), 0) or 0
+                cost = (_f(o.get("taker_fill_cost_dollars"), 0) or 0) + (_f(o.get("maker_fill_cost_dollars"), 0) or 0)
+                fee = (_f(o.get("taker_fees_dollars"), 0) or 0) + (_f(o.get("maker_fees_dollars"), 0) or 0)
+                if o.get("status") in ("canceled", "executed"):
+                    t["fill_count"], t["cost"], t["fee"] = fc, round(cost, 2), round(fee, 2)
+                    t["total"] = round(cost + fee, 2)
+                    t["status"] = "filled" if fc > 0 else "unfilled"
+        if t.get("status") == "filled":
+            m = public_market(t["ticker"])
+            res = (m.get("result") or "").lower()
+            if m.get("status") in ("settled", "finalized", "determined") or res in ("yes", "no"):
+                if res in ("yes", "no"):
+                    payout = (t.get("fill_count") or 0) * (1.0 if res == t["side"] else 0.0)
+                    t["result"], t["payout"] = res, round(payout, 2)
+                    t["pnl"] = round(payout - (t.get("total") or 0), 2)
+                    t["status"], t["settled_at"] = "settled", _iso(now)
+                    t["won"] = res == t["side"]
+
+
+def refresh_balance(st, now):
+    s, b, err = kreq("GET", "/portfolio/balance")
+    if s == 200 and b:
+        cents = b.get("balance")
+        dollars = _f(b.get("balance_dollars"))
+        st["balance"] = round(dollars if dollars is not None else (cents or 0) / 100.0, 2)
+        st["balance_at"] = _iso(now)
+        st["auth"] = {"ok": True, "at": _iso(now)}
+        return st["balance"]
+    st["auth"] = {"ok": False, "at": _iso(now), "error": err or str(s)}
+    return None
+
+
+# ------------------------------------------------------------------ account tracker (read-only)
+BTC_PREFIX = "KXBTC"
+
+
+def _ts(x):
+    try:
+        return datetime.fromisoformat(str(x).replace("Z", "+00:00")).timestamp()
+    except Exception:
+        return _f(x)
+
+
+def _pages(path, key, params, max_pages):
+    out, cur = [], None
+    for _ in range(max_pages):
+        q = dict(params, **({"cursor": cur} if cur else {}))
+        s, d, err = kreq("GET", path + "?" + urllib.parse.urlencode(q))
+        if s != 200 or not d:
+            return out, False
+        out += d.get(key) or []
+        cur = d.get("cursor")
+        if not cur:
+            break
+    return out, True
+
+
+def settle_pnl(x):
+    rev = _f(x.get("revenue_dollars"))
+    if rev is None:
+        rev = (_f(x.get("revenue"), 0) or 0) / 100.0
+    cost = (_f(x.get("yes_total_cost_dollars"), 0) or 0) + (_f(x.get("no_total_cost_dollars"), 0) or 0)
+    return round(rev - cost - (_f(x.get("fee_cost"), 0) or 0), 2), round(rev, 2), round(cost, 2)
+
+
+def sync_account(st, now):
+    """Noel's Kalshi BTC account: open positions, settlements (P&L, record) and fills (trade log). BTC markets only."""
+    acct = st.setdefault("account", {"settlements": {}, "fills": {}, "synced_ts": 0})
+    since = max(0, int(acct.get("synced_ts") or 0) - 2 * 86400)
+    p = {"limit": 1000}
+    if since:
+        p["min_ts"] = since
+    sets, ok1 = _pages("/portfolio/settlements", "settlements", p, 1 if since else 25)
+    for x in sets:
+        if (x.get("ticker") or "").startswith(BTC_PREFIX):
+            pnl, rev, cost = settle_pnl(x)
+            k = "%s|%s" % (x.get("ticker"), x.get("settled_time"))
+            acct["settlements"][k] = {"ticker": x.get("ticker"), "result": x.get("market_result"), "settled_time": x.get("settled_time"),
+                                      "yes": _f(x.get("yes_count_fp"), 0), "no": _f(x.get("no_count_fp"), 0),
+                                      "cost": cost, "revenue": rev, "fee": _f(x.get("fee_cost"), 0), "pnl": pnl}
+    fills, ok2 = _pages("/portfolio/fills", "fills", p, 1 if since else 25)
+    for x in fills:
+        if (x.get("ticker") or x.get("market_ticker") or "").startswith(BTC_PREFIX):
+            side = x.get("outcome_side") or x.get("side")
+            px = _f(x.get("yes_price_dollars")) if side == "yes" else _f(x.get("no_price_dollars"))
+            acct["fills"][x.get("fill_id") or x.get("trade_id")] = {
+                "ticker": x.get("ticker") or x.get("market_ticker"), "side": side, "action": x.get("action"),
+                "count": _f(x.get("count_fp"), 0), "price": px, "fee": _f(x.get("fee_cost"), 0), "time": x.get("created_time"),
+                "order_id": x.get("order_id"), "bot": any(t.get("order_id") and t.get("order_id") == x.get("order_id") for t in st["trades"])}
+    if len(acct["fills"]) > 3000:
+        acct["fills"] = dict(sorted(acct["fills"].items(), key=lambda kv: kv[1].get("time") or "")[-3000:])
+    pos, ok3 = _pages("/portfolio/positions", "market_positions", {"limit": 1000, "count_filter": "position"}, 3)
+    openp = []
+    for x in pos:
+        tk = x.get("ticker") or ""
+        n = _f(x.get("position_fp"), 0) or 0
+        if not tk.startswith(BTC_PREFIX) or not n:
+            continue
+        side = "yes" if n > 0 else "no"
+        m = public_market(tk) if len(openp) < 12 else {}
+        bid = _f(m.get("yes_bid_dollars" if side == "yes" else "no_bid_dollars"))
+        openp.append({"ticker": tk, "title": m.get("title"), "side": side, "contracts": abs(n),
+                      "cost": _f(x.get("market_exposure_dollars"), 0), "fees": _f(x.get("fees_paid_dollars"), 0),
+                      "bid": bid, "value": round(abs(n) * bid, 2) if bid is not None else None, "close_time": m.get("close_time"),
+                      "bot": any(t.get("ticker") == tk and t.get("status") in ("filled", "sent", "partial") for t in st["trades"])})
+    acct["open"] = openp
+    if ok1 and ok2:
+        acct["synced_ts"] = int(now.timestamp())
+    acct["ok"] = ok1 and ok2 and ok3
+    acct["at"] = _iso(now)
+    today = now.astimezone(PT).strftime("%Y-%m-%d")
+    S = list(acct["settlements"].values())
+    tday = [x for x in S if x.get("settled_time") and datetime.fromtimestamp(_ts(x["settled_time"]), PT).strftime("%Y-%m-%d") == today]
+    acct["summary"] = {"pnl_all": round(sum(x["pnl"] for x in S), 2), "pnl_today": round(sum(x["pnl"] for x in tday), 2),
+                       "wins": sum(1 for x in S if x["pnl"] > 0), "losses": sum(1 for x in S if x["pnl"] <= 0),
+                       "wins_today": sum(1 for x in tday if x["pnl"] > 0), "losses_today": sum(1 for x in tday if x["pnl"] <= 0),
+                       "open_cost": round(sum(p["cost"] or 0 for p in openp), 2),
+                       "open_value": round(sum(p["value"] or 0 for p in openp), 2), "settled_count": len(S), "fills_count": len(acct["fills"])}
+    return acct
+
+
+# ------------------------------------------------------------------ main hook
+def step(v2_book, now=None):
+    """Called once per bot tick after the paper race updates. Returns the public-safe summary for logging."""
+    now = now or _now()
+    st, ok = load_state()
+    if not ok:
+        print("  LIVE: ledger could not be decrypted (passcode missing/wrong) -> no live trading this tick", flush=True)
+        return {"mode": mode(), "error": "ledger locked"}
+    st["mode"] = mode()
+    st["dry_run"] = dry_run()
+    st["limits"] = {"bankroll_start": BANKROLL_START, "stake_small": STAKE_SMALL, "stake_big": STAKE_BIG,
+                    "daily_loss_stop": DAILY_LOSS_STOP, "one_per_window": True, "order_type": "limit IOC"}
+    cok, why = creds_ok()
+    bal = None
+    if cok:
+        try:
+            reconcile(st, now)
+        except Exception as e:  # noqa: BLE001
+            check(st, now, "ERROR", "reconcile failed (%s)" % type(e).__name__)
+        bal = refresh_balance(st, now)
+        if bal is not None:
+            try:
+                sync_account(st, now)
+            except Exception as e:  # noqa: BLE001
+                check(st, now, "ERROR", "account sync failed (%s)" % type(e).__name__)
+    else:
+        st["auth"] = {"ok": False, "at": _iso(now), "error": why}
+    today = now.astimezone(PT).strftime("%Y-%m-%d")
+    tt = totals(st, today)
+    acct_today = ((st.get("account") or {}).get("summary") or {}).get("pnl_today")
+    if acct_today is not None and acct_today < tt["realized_today"]:
+        tt["realized_today"] = acct_today   # account-wide BTC P&L today counts toward the stop if it is worse
+    st["totals"] = tt
+    st["daily_stop"] = {"day": today, "hit": daily_stopped(tt), "limit": DAILY_LOSS_STOP, "realized_today": tt["realized_today"]}
+
+    # --- did paper V2 open a ticket THIS tick? ---
+    pos = (v2_book or {}).get("position") or None
+    fresh = bool(pos and pos.get("entry_time") == _iso(now))
+    if fresh:
+        ticker, side, price = pos["ticker"], pos["side"], float(pos["entry_price"])
+        tier = STAKE_BIG if float(pos.get("stake") or 0) >= V2_BIG_TIER - 1e-9 else STAKE_SMALL
+        block = None
+        sized = size(price, tier) if MIN_PRICE <= price <= MAX_PRICE else None
+        if any(t.get("ticker") == ticker for t in st["trades"]):
+            block = "already used this window's one entry"
+        elif not sized:
+            block = "price %.2f can't make a $3-$6 ticket" % price
+        elif daily_stopped(tt):
+            block = "daily $10 loss stop hit for %s" % today
+        elif tt["realized_today"] - tt["open_today"] - sized[1] < -DAILY_LOSS_STOP - 1e-9:
+            block = "worst case would pass today's $10 loss stop"
+        elif tt["open_risk"] + sized[1] > tt["bankroll"] + 1e-9:
+            block = "bankroll cap: open $%.2f + ticket $%.2f > $%.2f" % (tt["open_risk"], sized[1], tt["bankroll"])
+        elif not cok:
+            block = "Kalshi credentials not usable (%s)" % why
+        elif bal is None:
+            block = "could not read live Kalshi balance"
+        elif bal + 1e-9 < sized[1]:
+            block = "Kalshi balance $%.2f < ticket $%.2f" % (bal, sized[1])
+        if block:
+            check(st, now, "SKIP", block, {"ticker": ticker, "side": side, "price": price})
+        else:
+            n, tot = sized
+            tag = "btcv2-%s-%d" % (ticker, int(now.timestamp()))
+            body = build_order(ticker, side, price, n, tag)
+            if mode() != "on" or dry_run():
+                check(st, now, "WOULD_BUY", "LIVE_TRADING is %s%s: order built and signed, not sent" % (mode(), " (dry run)" if dry_run() else ""),
+                      {"ticker": ticker, "side": side, "price": price, "contracts": n, "total": tot, "order": body})
+            else:
+                trade = {"ticker": ticker, "side": side, "signal_price": price, "contracts": n, "planned_total": tot, "total": tot,
+                         "client_order_id": tag, "placed_at": _iso(now), "placed_pt": _pt(now), "pt_day": today, "status": "sent",
+                         "tier": tier, "close_time": pos.get("close_time"), "strike": pos.get("strike")}
+                s, r, err = kreq("POST", "/portfolio/events/orders", body, tries=1)  # never auto-retry a write
+                if s in (200, 201) and r:
+                    trade["order_id"] = r.get("order_id")
+                    fc = _f(r.get("fill_count"), 0) or 0
+                    trade["fill_count"] = fc
+                    trade["status"] = "sent" if fc > 0 else "unfilled"
+                    if fc > 0:
+                        avg = _f(r.get("average_fill_price"))
+                        fee = (_f(r.get("average_fee_paid"), 0) or 0) * fc
+                        if avg is not None:
+                            px = avg if side == "yes" else round(1 - avg, 4)
+                            trade["cost"], trade["fee"] = round(px * fc, 2), round(fee, 2)
+                            trade["total"] = round(px * fc + fee, 2)
+                    check(st, now, "BUY" if fc > 0 else "NO_FILL", "IOC limit %s %d @ %.0f¢: filled %g" % (side.upper(), n, price * 100, fc),
+                          {"ticker": ticker})
+                else:
+                    trade["status"] = "rejected"
+                    trade["error"] = err or str(s)
+                    check(st, now, "ERROR", "order rejected (%s)" % (err or s), {"ticker": ticker})
+                st["trades"].append(trade)
+    else:
+        check(st, now, "WAIT", "no new Version 2 entry this tick")
+    t2 = totals(st, today)
+    t2["realized_today"] = min(t2["realized_today"], tt["realized_today"])
+    st["totals"] = t2
+    st["updated_at"], st["updated_at_pt"] = _iso(now), _pt(now)
+    save_state(st)
+    # Actions logs are public: print no balance, P&L or order details.
+    print("  LIVE[%s%s]: auth %s | last check: %s" % (st["mode"], "/dry" if st["dry_run"] else "",
+          "ok" if (st.get("auth") or {}).get("ok") else "FAIL", st["checks"][-1]["action"] if st["checks"] else "-"), flush=True)
+    tt = st["totals"]
+    return {"mode": st["mode"], "totals": tt}
