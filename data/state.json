@@ -9559,11 +9559,16 @@
       "t": 1796331636,
       "t_pt": "Dec 3, 2026, 1:00 PM PT",
       "equity": 155.39
+    },
+    {
+      "t": 1796331936,
+      "t_pt": "Dec 3, 2026, 1:05 PM PT",
+      "equity": 155.39
     }
   ],
   "created_at": "2026-11-26T18:33:31Z",
-  "updated_at": "2026-12-03T21:00:36Z",
-  "updated_at_pt": "Dec 3, 2026, 1:00 PM PT",
+  "updated_at": "2026-12-03T21:05:36Z",
+  "updated_at_pt": "Dec 3, 2026, 1:05 PM PT",
   "session": {
     "starting_balance": 40.0,
     "stake": 5.0,
@@ -14604,30 +14609,6 @@
       ],
       "checks": [
         {
-          "t": "2026-12-03T10:40:53Z",
-          "t_pt": "Dec 3, 2026, 2:40 AM PT",
-          "ticker": "KXBTC15M-26DEC030545-45",
-          "close_time": "2026-12-03T10:45:00Z",
-          "close_time_pt": "Dec 3, 2026, 2:45 AM PT",
-          "window_label": "2:30 AM \u2013 2:45 AM PT",
-          "action": "WAIT",
-          "label": "WAIT \u2014 No Edge",
-          "reason": "33 strike, but No is already 99\u00a2 \u2014 too expensive (bot only buys 35\u00a2\u201375\u00a2).",
-          "reason_full": "33 strike, but No is already 99\u00a2 \u2014 too expensive (bot only buys 35\u00a2\u201375\u00a2).",
-          "btc_price": 53052.69,
-          "strike": 53457.33,
-          "yes_ask": 0.015,
-          "no_ask": 0.986,
-          "side": null,
-          "ask": null,
-          "contracts": null,
-          "entry_price": null,
-          "cash": 135.25,
-          "book_id": "v2",
-          "book_label": "Version 2.2",
-          "open_count": 0
-        },
-        {
           "t": "2026-12-03T10:45:53Z",
           "t_pt": "Dec 3, 2026, 2:45 AM PT",
           "ticker": "KXBTC15M-26DEC030600-00",
@@ -16522,6 +16503,30 @@
           "book_id": "v2",
           "book_label": "Version 2.2",
           "open_count": 0
+        },
+        {
+          "t": "2026-12-03T21:05:36Z",
+          "t_pt": "Dec 3, 2026, 1:05 PM PT",
+          "ticker": "KXBTC15M-26DEC031615-15",
+          "close_time": "2026-12-03T21:15:00Z",
+          "close_time_pt": "Dec 3, 2026, 1:15 PM PT",
+          "window_label": "1:00 PM \u2013 1:15 PM PT",
+          "action": "WAIT",
+          "label": "WAIT \u2014 No Trade",
+          "reason": "Choppy / no clean edge: price is below the strike, but the 1-minute trend/momentum is not cleanly bearish (EMA 9 is still above EMA 21; price is still above the 50-period EMA; R\u2026",
+          "reason_full": "Choppy / no clean edge: price is below the strike, but the 1-minute trend/momentum is not cleanly bearish (EMA 9 is still above EMA 21; price is still above the 50-period EMA; R\u2026",
+          "btc_price": 52173.91,
+          "strike": 52426.49,
+          "yes_ask": 0.26,
+          "no_ask": 0.75,
+          "side": null,
+          "ask": null,
+          "contracts": null,
+          "entry_price": null,
+          "cash": 161.29,
+          "book_id": "v2",
+          "book_label": "Version 2.2",
+          "open_count": 0
         }
       ],
       "equity": 161.29,
@@ -16537,8 +16542,8 @@
       "created_at": "2026-11-29T11:35:26Z",
       "events": [],
       "net_pnl": 61.29,
-      "updated_at": "2026-12-03T21:00:36Z",
-      "updated_at_pt": "Dec 3, 2026, 1:00 PM PT"
+      "updated_at": "2026-12-03T21:05:36Z",
+      "updated_at_pt": "Dec 3, 2026, 1:05 PM PT"
     },
     "leader": "v2",
     "leader_label": "Version 2 ahead",
@@ -16557,16 +16562,16 @@
       },
       "v2": {
         "action": "WAIT",
-        "label": "WAIT \u2014 No Edge",
-        "reason": "49 strike, Yes ask 60\u00a2, but the ask is rich vs spot fair value (fair 55\u00a2 vs ask 60\u00a2, edge -5\u00a2, need 1\u00a2).",
+        "label": "WAIT \u2014 No Trade",
+        "reason": "Choppy / no clean edge: price is below the strike, but the 1-minute trend/momentum is not cleanly bearish (EMA 9 is still above EMA 21; price is still above the 50-period EMA; R\u2026",
         "side": null,
         "ask": null,
         "strength": null,
         "base_stake": null
       }
     },
-    "updated_at": "2026-12-03T21:00:36Z",
-    "updated_at_pt": "Dec 3, 2026, 1:00 PM PT"
+    "updated_at": "2026-12-03T21:05:36Z",
+    "updated_at_pt": "Dec 3, 2026, 1:05 PM PT"
   },
   "race_archive": [
     {
