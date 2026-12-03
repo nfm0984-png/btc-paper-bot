@@ -9549,11 +9549,16 @@
       "t": 1796331035,
       "t_pt": "Dec 3, 2026, 12:50 PM PT",
       "equity": 155.39
+    },
+    {
+      "t": 1796331335,
+      "t_pt": "Dec 3, 2026, 12:55 PM PT",
+      "equity": 155.39
     }
   ],
   "created_at": "2026-11-26T18:33:31Z",
-  "updated_at": "2026-12-03T20:50:35Z",
-  "updated_at_pt": "Dec 3, 2026, 12:50 PM PT",
+  "updated_at": "2026-12-03T20:55:35Z",
+  "updated_at_pt": "Dec 3, 2026, 12:55 PM PT",
   "session": {
     "starting_balance": 40.0,
     "stake": 5.0,
@@ -14594,30 +14599,6 @@
       ],
       "checks": [
         {
-          "t": "2026-12-03T10:30:52Z",
-          "t_pt": "Dec 3, 2026, 2:30 AM PT",
-          "ticker": "KXBTC15M-26DEC030545-45",
-          "close_time": "2026-12-03T10:45:00Z",
-          "close_time_pt": "Dec 3, 2026, 2:45 AM PT",
-          "window_label": "2:30 AM \u2013 2:45 AM PT",
-          "action": "WAIT",
-          "label": "WAIT \u2014 Too close to strike",
-          "reason": "BTC $-29.09 vs the $53,457.33 strike. That\u2019s inside a $30 band, so settlement could still flip either way.",
-          "reason_full": "BTC $-29.09 vs the $53,457.33 strike. That\u2019s inside a $30 band, so settlement could still flip either way.",
-          "btc_price": 53428.24,
-          "strike": 53457.33,
-          "yes_ask": 0.54,
-          "no_ask": 0.47,
-          "side": null,
-          "ask": null,
-          "contracts": null,
-          "entry_price": null,
-          "cash": 135.25,
-          "book_id": "v2",
-          "book_label": "Version 2.2",
-          "open_count": 0
-        },
-        {
           "t": "2026-12-03T10:35:52Z",
           "t_pt": "Dec 3, 2026, 2:35 AM PT",
           "ticker": "KXBTC15M-26DEC030545-45",
@@ -16512,6 +16493,30 @@
           "book_id": "v2",
           "book_label": "Version 2.2",
           "open_count": 0
+        },
+        {
+          "t": "2026-12-03T20:55:35Z",
+          "t_pt": "Dec 3, 2026, 12:55 PM PT",
+          "ticker": "KXBTC15M-26DEC031600-00",
+          "close_time": "2026-12-03T21:00:00Z",
+          "close_time_pt": "Dec 3, 2026, 1:00 PM PT",
+          "window_label": "12:45 PM \u2013 1:00 PM PT",
+          "action": "WAIT",
+          "label": "WAIT \u2014 No Edge",
+          "reason": "31 strike, but Yes is already 98\u00a2 \u2014 too expensive (bot only buys 35\u00a2\u201365\u00a2).",
+          "reason_full": "31 strike, but Yes is already 98\u00a2 \u2014 too expensive (bot only buys 35\u00a2\u201365\u00a2).",
+          "btc_price": 52361.38,
+          "strike": 51799.31,
+          "yes_ask": 0.978,
+          "no_ask": 0.023,
+          "side": null,
+          "ask": null,
+          "contracts": null,
+          "entry_price": null,
+          "cash": 161.29,
+          "book_id": "v2",
+          "book_label": "Version 2.2",
+          "open_count": 0
         }
       ],
       "equity": 161.29,
@@ -16527,8 +16532,8 @@
       "created_at": "2026-11-29T11:35:26Z",
       "events": [],
       "net_pnl": 61.29,
-      "updated_at": "2026-12-03T20:50:35Z",
-      "updated_at_pt": "Dec 3, 2026, 12:50 PM PT"
+      "updated_at": "2026-12-03T20:55:35Z",
+      "updated_at_pt": "Dec 3, 2026, 12:55 PM PT"
     },
     "leader": "v2",
     "leader_label": "Version 2 ahead",
@@ -16547,16 +16552,16 @@
       },
       "v2": {
         "action": "WAIT",
-        "label": "WAIT \u2014 No Trade",
-        "reason": "Choppy / no clean edge: price is above the strike, but the 1-minute trend/momentum is not cleanly bullish (EMA 9 is below EMA 21; MACD histogram is negative; RSI 50 is short of \u2026",
+        "label": "WAIT \u2014 No Edge",
+        "reason": "31 strike, but Yes is already 98\u00a2 \u2014 too expensive (bot only buys 35\u00a2\u201365\u00a2).",
         "side": null,
         "ask": null,
         "strength": null,
         "base_stake": null
       }
     },
-    "updated_at": "2026-12-03T20:50:35Z",
-    "updated_at_pt": "Dec 3, 2026, 12:50 PM PT"
+    "updated_at": "2026-12-03T20:55:35Z",
+    "updated_at_pt": "Dec 3, 2026, 12:55 PM PT"
   },
   "race_archive": [
     {
