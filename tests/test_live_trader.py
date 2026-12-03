@@ -338,7 +338,7 @@ class TestFillsAndLedger(Base):
         st, _ = L.load_state()
         self.assertEqual(st["start_balance"], L.DISPLAY_START_BALANCE)
         self.assertEqual(st["start_at_pt"], L.DISPLAY_START_AT_PT)
-        self.assertEqual(st["totals"]["bankroll"], 50.0)          # trading cap, not the $53.01 display baseline
+        self.assertEqual(st["totals"]["bankroll"], 50.0)          # trading cap equals the $50 display baseline at $0 bot P&L
         self.assertEqual(st["limits"]["bankroll_start"], 50.0)
         self.assertEqual(st["limits"]["daily_loss_stop"], 10.0)
         self.assertEqual(st["limits"]["stake_small"], 3.0)
@@ -346,7 +346,7 @@ class TestFillsAndLedger(Base):
         self.assertEqual(st["limits"]["fill_tolerance"], 0.02)
         pub = L._read_enc(L.LIVE_PATH)
         self.assertEqual(pub["start_balance"], L.DISPLAY_START_BALANCE)
-        self.assertEqual(L.DISPLAY_START_BALANCE, 53.01)
+        self.assertEqual(L.DISPLAY_START_BALANCE, 50.00)
 
 
 if __name__ == "__main__":

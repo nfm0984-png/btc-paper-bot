@@ -42,9 +42,9 @@ MAX_PRICE = 0.95
 FILL_TOLERANCE = 0.02       # Dec 3, 2026 (Noel): limit = signal + 2c, capped at 99c. Hard-coded, NOT learnable.
 MAX_LIMIT = 0.99
 
-# Display-only tracker baseline. Dec 3, 3:11 PM PT: Noel asked to reset to the live Kalshi balance.
+# Display-only tracker baseline. Dec 3, 3:11 PM PT reset; Noel then set the start to exactly $50.00.
 # Does not change the $50 trading cap, $3/$6 stakes, $10 daily stop, +2c tolerance, or signal logic.
-DISPLAY_START_BALANCE = 53.01
+DISPLAY_START_BALANCE = 50.00
 DISPLAY_START_AT = "2026-12-03T23:11:00Z"
 DISPLAY_START_AT_PT = "Dec 3, 3:11 PM PT"
 
