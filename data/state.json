@@ -9664,11 +9664,16 @@
       "t": 1796337405,
       "t_pt": "Dec 3, 2026, 2:36 PM PT",
       "equity": 157.93
+    },
+    {
+      "t": 1796338984,
+      "t_pt": "Dec 3, 2026, 3:03 PM PT",
+      "equity": 157.93
     }
   ],
   "created_at": "2026-11-26T18:33:31Z",
-  "updated_at": "2026-12-03T22:36:45Z",
-  "updated_at_pt": "Dec 3, 2026, 2:36 PM PT",
+  "updated_at": "2026-12-03T23:03:04Z",
+  "updated_at_pt": "Dec 3, 2026, 3:03 PM PT",
   "session": {
     "starting_balance": 40.0,
     "stake": 5.0,
@@ -9852,8 +9857,8 @@
           "fair edge \u2265 1\u00a2",
           "max 1/window"
         ],
-        "exit": "reversal exit (strike break + 1m EMA/MACD flip) at live bid",
-        "rules": "Buys Yes/No when the 1-minute trend is clean, BTC is at least $30 from the strike, the ask is 35\u201365\u00a2, and 2\u201315 minutes remain in the window. Requires the 50-period EMA to agree. Requires a multi-timeframe consensus (at least two of the 5-minute, 15-minute, and 1-hour charts agreeing). Only buys when the spot-derived fair probability beats the ask by at least 1\u00a2 of edge. No extra chop filter. Sells early at the live Kalshi bid only when BTC breaks back through the strike and the 1m EMA 9/21 plus MACD both flip against the ticket. Otherwise holds to official settlement.",
+        "exit": "hold to settlement",
+        "rules": "Buys Yes/No when the 1-minute trend is clean, BTC is at least $30 from the strike, the ask is 35\u201365\u00a2, and 2\u201315 minutes remain in the window. Requires the 50-period EMA to agree. Requires a multi-timeframe consensus (at least two of the 5-minute, 15-minute, and 1-hour charts agreeing). Only buys when the spot-derived fair probability beats the ask by at least 1\u00a2 of edge. No extra chop filter. Holds every ticket to official Kalshi settlement (no early exits).",
         "params": {
           "min_entry_cents": 35,
           "max_entry_cents": 65,
@@ -9881,7 +9886,7 @@
           "tp_require_stall": false,
           "sl_require_reversal": false,
           "fair_giveback": false,
-          "exit_mode": "reversal",
+          "exit_mode": "hold",
           "htf_gate": "off",
           "require_vwap_side": false
         }
@@ -13513,7 +13518,7 @@
       "id": "v2",
       "name": "Strict + Fair-Value Edge",
       "short_name": "Version 2.2",
-      "badge": "STRICT + FAIR VALUE \u00b7 v20",
+      "badge": "STRICT + FAIR VALUE \u00b7 v21",
       "starting_balance": 100.0,
       "cash": 163.83,
       "stake": 4.0,
@@ -14740,30 +14745,6 @@
         }
       ],
       "checks": [
-        {
-          "t": "2026-12-03T12:58:11Z",
-          "t_pt": "Dec 3, 2026, 4:58 AM PT",
-          "ticker": "KXBTC15M-26DEC030800-00",
-          "close_time": "2026-12-03T13:00:00Z",
-          "close_time_pt": "Dec 3, 2026, 5:00 AM PT",
-          "window_label": "4:45 AM \u2013 5:00 AM PT",
-          "action": "HOLD",
-          "label": "HOLD NO",
-          "reason": "Holding NO from 70\u00a2; live bid 96\u00a2. No exit trigger yet \u2014 still watching until settlement or a flip.",
-          "reason_full": "Holding NO from 70\u00a2; live bid 96\u00a2. No exit trigger yet \u2014 still watching until settlement or a flip.",
-          "btc_price": 51271.65,
-          "strike": 51529.42,
-          "yes_ask": 0.045,
-          "no_ask": 0.956,
-          "side": "no",
-          "ask": null,
-          "contracts": 11,
-          "entry_price": 0.7,
-          "cash": 127.38,
-          "book_id": "v2",
-          "book_label": "Version 2.2",
-          "open_count": 1
-        },
         {
           "t": "2026-12-03T13:03:12Z",
           "t_pt": "Dec 3, 2026, 5:03 AM PT",
@@ -16659,6 +16640,30 @@
           "book_id": "v2",
           "book_label": "Version 2.2",
           "open_count": 0
+        },
+        {
+          "t": "2026-12-03T23:03:04Z",
+          "t_pt": "Dec 3, 2026, 3:03 PM PT",
+          "ticker": "KXBTC15M-26DEC031815-15",
+          "close_time": "2026-12-03T23:15:00Z",
+          "close_time_pt": "Dec 3, 2026, 3:15 PM PT",
+          "window_label": "3:00 PM \u2013 3:15 PM PT",
+          "action": "WAIT",
+          "label": "WAIT \u2014 No Edge",
+          "reason": "08 strike, but No is already 78\u00a2 \u2014 too expensive (bot only buys 35\u00a2\u201365\u00a2).",
+          "reason_full": "08 strike, but No is already 78\u00a2 \u2014 too expensive (bot only buys 35\u00a2\u201365\u00a2).",
+          "btc_price": 53327.15,
+          "strike": 53628.08,
+          "yes_ask": 0.23,
+          "no_ask": 0.78,
+          "side": null,
+          "ask": null,
+          "contracts": null,
+          "entry_price": null,
+          "cash": 163.83,
+          "book_id": "v2",
+          "book_label": "Version 2.2",
+          "open_count": 0
         }
       ],
       "equity": 163.83,
@@ -16674,8 +16679,8 @@
       "created_at": "2026-11-29T11:35:26Z",
       "events": [],
       "net_pnl": 63.83,
-      "updated_at": "2026-12-03T22:36:45Z",
-      "updated_at_pt": "Dec 3, 2026, 2:36 PM PT"
+      "updated_at": "2026-12-03T23:03:04Z",
+      "updated_at_pt": "Dec 3, 2026, 3:03 PM PT"
     },
     "leader": "v2",
     "leader_label": "Version 2 ahead",
@@ -16694,16 +16699,16 @@
       },
       "v2": {
         "action": "WAIT",
-        "label": "WAIT \u2014 No Trade",
-        "reason": "Choppy / no clean edge: price is below the strike, but the 1-minute trend/momentum is not cleanly bearish (EMA 9 is still above EMA 21; price is still above the 50-period EMA; M\u2026",
+        "label": "WAIT \u2014 No Edge",
+        "reason": "08 strike, but No is already 78\u00a2 \u2014 too expensive (bot only buys 35\u00a2\u201365\u00a2).",
         "side": null,
         "ask": null,
         "strength": null,
         "base_stake": null
       }
     },
-    "updated_at": "2026-12-03T22:36:45Z",
-    "updated_at_pt": "Dec 3, 2026, 2:36 PM PT"
+    "updated_at": "2026-12-03T23:03:04Z",
+    "updated_at_pt": "Dec 3, 2026, 3:03 PM PT"
   },
   "race_archive": [
     {
