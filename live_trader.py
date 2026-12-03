@@ -29,7 +29,7 @@ GATE_PATH = ROOT / "docs" / "live_gate.json"
 PT = ZoneInfo("America/Los_Angeles")
 
 # ---- live risk limits (NOT learnable; learn.py never touches this file) ----
-BANKROLL_START = 50.00
+BANKROLL_START = 50.00          # trading cap (open risk + new ticket); NOT the dashboard baseline
 STAKE_SMALL = 3.00
 STAKE_BIG = 6.00
 STAKE_MIN = 3.00
@@ -41,6 +41,12 @@ MIN_PRICE = 0.05
 MAX_PRICE = 0.95
 FILL_TOLERANCE = 0.02       # Dec 3, 2026 (Noel): limit = signal + 2c, capped at 99c. Hard-coded, NOT learnable.
 MAX_LIMIT = 0.99
+
+# Display-only tracker baseline. Dec 3, 3:11 PM PT: Noel asked to reset to the live Kalshi balance.
+# Does not change the $50 trading cap, $3/$6 stakes, $10 daily stop, +2c tolerance, or signal logic.
+DISPLAY_START_BALANCE = 53.01
+DISPLAY_START_AT = "2026-12-03T23:11:00Z"
+DISPLAY_START_AT_PT = "Dec 3, 3:11 PM PT"
 
 API = os.environ.get("KALSHI_API_BASE", "https://api.elections.kalshi.com/trade-api/v2").rstrip("/")
 UA = "btc-paper-bot-live/1.0"
@@ -474,6 +480,10 @@ def step(v2_book, now=None):
     st["dry_run"] = dry_run()
     st["limits"] = {"bankroll_start": BANKROLL_START, "stake_small": STAKE_SMALL, "stake_big": STAKE_BIG,
                     "daily_loss_stop": DAILY_LOSS_STOP, "one_per_window": True, "order_type": "limit IOC", "fill_tolerance": FILL_TOLERANCE}
+    # Display baseline only (Since live start / shown bankroll). Trading caps stay in limits / BANKROLL_START.
+    st["start_balance"] = DISPLAY_START_BALANCE
+    st["start_at"] = DISPLAY_START_AT
+    st["start_at_pt"] = DISPLAY_START_AT_PT
     cok, why = creds_ok()
     bal = None
     if cok:

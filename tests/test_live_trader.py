@@ -331,6 +331,23 @@ class TestFillsAndLedger(Base):
         self.assertEqual(L.FILL_TOLERANCE, 0.02)
         self.assertEqual((L.BANKROLL_START, L.STAKE_SMALL, L.STAKE_BIG, L.DAILY_LOSS_STOP), (50.0, 3.0, 6.0, 10.0))
 
+    def test_display_baseline_does_not_change_trading_cap(self):
+        """Reset of the 'Since live start' baseline is display-only; the $50 cap and other limits stay put."""
+        with self.fake():
+            L.step(v2(), NOW)
+        st, _ = L.load_state()
+        self.assertEqual(st["start_balance"], L.DISPLAY_START_BALANCE)
+        self.assertEqual(st["start_at_pt"], L.DISPLAY_START_AT_PT)
+        self.assertEqual(st["totals"]["bankroll"], 50.0)          # trading cap, not the $53.01 display baseline
+        self.assertEqual(st["limits"]["bankroll_start"], 50.0)
+        self.assertEqual(st["limits"]["daily_loss_stop"], 10.0)
+        self.assertEqual(st["limits"]["stake_small"], 3.0)
+        self.assertEqual(st["limits"]["stake_big"], 6.0)
+        self.assertEqual(st["limits"]["fill_tolerance"], 0.02)
+        pub = L._read_enc(L.LIVE_PATH)
+        self.assertEqual(pub["start_balance"], L.DISPLAY_START_BALANCE)
+        self.assertEqual(L.DISPLAY_START_BALANCE, 53.01)
+
 
 if __name__ == "__main__":
     unittest.main()
