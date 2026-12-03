@@ -33,7 +33,8 @@ class Base(unittest.TestCase):
                                                 "KALSHI_PRIVATE_KEY": pem.replace("\n", " "), "LIVE_TRADING": "off", "LIVE_DRY_RUN": ""})
         self.env.start()
         L._KEY = None
-        self.p = [mock.patch.object(L, "LIVE_PATH", Path(self.tmp.name) / "live.json"), mock.patch.object(L, "GATE_PATH", self.gate)]
+        self.p = [mock.patch.object(L, "LIVE_PATH", Path(self.tmp.name) / "live.json"), mock.patch.object(L, "PRIVATE_PATH", Path(self.tmp.name) / "priv" / "live_private.json"),
+                  mock.patch.object(L, "GATE_PATH", self.gate)]
         for x in self.p:
             x.start()
         self.sent = []
@@ -74,7 +75,7 @@ class TestLive(Base):
         self.assertEqual(c["action"], "WOULD_BUY")
         self.assertEqual(c["order"]["side"], "bid")
         self.assertEqual(c["order"]["time_in_force"], "immediate_or_cancel")
-        self.assertTrue(3.0 - 1e-9 <= c["total"] <= 6.0 + 1e-9)
+        self.assertTrue(2.0 <= c["total"] <= 6.0 + 1e-9)   # worst case <= stake; whole-contract granularity may land a bit under it
 
     def test_ledger_is_encrypted(self):
         with self.fake():
@@ -91,7 +92,7 @@ class TestLive(Base):
         self.assertEqual(len(self.sent), 1)
         o = self.sent[0]
         self.assertEqual(o["side"], "ask")          # long NO
-        self.assertEqual(o["price"], "0.6000")     # YES-leg price = 1 - 0.40
+        self.assertEqual(o["price"], "0.5800")     # YES-leg price = 1 - (0.40 + 2c tolerance)
         st, _ = L.load_state()
         self.assertEqual(st["checks"][-1]["action"], "SKIP")
         t = st["trades"][0]
@@ -198,14 +199,126 @@ class TestLive(Base):
         with mock.patch.object(L, "kreq", side_effect=kreq), mock.patch.object(L, "public_market", return_value={"no_bid_dollars": "0.50", "title": "t"}):
             L.step(v2(), NOW)
         st, _ = L.load_state()
-        a = st["account"]
-        # Historic all-time account BTC fields must not be persisted (stale JS used to render them).
-        self.assertNotIn("summary", a)
-        self.assertNotIn("fills", a)
-        self.assertNotIn("settlements", a)
+        # The PUBLISHED copy must not carry all-time account BTC fields (stale JS used to render them) ...
+        pub = L._read_enc(L.LIVE_PATH)
+        for k in ("summary", "fills", "settlements"):
+            self.assertNotIn(k, pub["account"])
+        # ... while the private working ledger keeps them.
+        self.assertIn("settlements", st["account"])
+        self.assertIn("fills", st["account"])
         self.assertEqual(st["risk"]["account_pnl_today"], -11.40)
         self.assertEqual(self.sent, [])                       # account lost $11.40 today -> stop
         self.assertTrue(st["daily_stop"]["hit"])
+
+
+class TestFillsAndLedger(Base):
+    def test_limit_is_signal_plus_2c_and_stays_in_stake(self):
+        os.environ["LIVE_TRADING"] = "on"
+        with self.fake(fill=0):
+            L.step(v2(price=0.62, stake=4.0), NOW)
+        o = self.sent[0]
+        self.assertEqual(o["side"], "bid")
+        self.assertEqual(o["price"], "0.6400")                    # 62c + 2c
+        self.assertEqual(o["time_in_force"], "immediate_or_cancel")
+        n = int(o["count"])
+        worst = n * 0.64 + L.taker_fee(n, 0.64)
+        self.assertLessEqual(worst, 3.0 + 1e-9)                   # never above the $3 stake at the NEW limit
+        self.assertEqual(L.size_at_limit(0.64, 3.0)[0], n)
+        self.assertEqual(n, 4)                                    # 5 would cost $3.28 at the limit -> over the stake
+
+    def test_limit_cap_99c_and_big_tier(self):
+        self.assertEqual(L.limit_price(0.95), 0.97)
+        self.assertEqual(L.limit_price(0.985), 0.99)
+        self.assertEqual(L.limit_price(0.99), 0.99)
+        for px in (0.35, 0.5, 0.62, 0.75, 0.93):
+            lp = L.limit_price(px)
+            for tier in (3.0, 6.0):
+                s = L.size_at_limit(lp, tier)
+                if s:
+                    self.assertLessEqual(s[1], tier + 1e-9)
+
+    def test_no_side_limit(self):
+        os.environ["LIVE_TRADING"] = "on"
+        with self.fake(fill=0):
+            L.step(v2(price=0.45, side="no", stake=8.0), NOW)
+        o = self.sent[0]
+        self.assertEqual(o["side"], "ask")
+        self.assertEqual(o["price"], "0.5300")                    # NO cost 47c -> YES leg 53c
+        self.assertLessEqual(int(o["count"]) * 0.47 + L.taker_fee(int(o["count"]), 0.47), 6.0 + 1e-9)
+
+    def test_unfilled_recorded_and_not_counted(self):
+        os.environ["LIVE_TRADING"] = "on"
+        with self.fake(fill=0):
+            L.step(v2(price=0.62), NOW)
+        st, _ = L.load_state()
+        t = st["trades"][0]
+        self.assertEqual(t["status"], "unfilled")
+        self.assertEqual(t["fill_count"], 0)
+        self.assertEqual(t["limit_price"], 0.64)
+        self.assertEqual(st["checks"][-1]["action"], "NO_FILL")
+        self.assertEqual(st["totals"]["open_risk"], 0)
+        self.assertEqual((st["totals"]["wins"], st["totals"]["losses"]), (0, 0))
+
+    def test_filled_response(self):
+        os.environ["LIVE_TRADING"] = "on"
+        with self.fake():
+            L.step(v2(price=0.50), NOW)
+        st, _ = L.load_state()
+        t = st["trades"][0]
+        self.assertEqual(t["status"], "sent")
+        self.assertGreater(t["fill_count"], 0)
+        self.assertEqual(st["checks"][-1]["action"], "BUY")
+        self.assertLessEqual(t["planned_total"], 3.0 + 1e-9)
+
+    def test_stripped_ledger_reload_does_not_break_sync(self):
+        """Regression: a stripped ledger (no settlements/fills) used to raise KeyError in sync_account every tick."""
+        os.environ["LIVE_TRADING"] = "on"
+        st = L.new_state()
+        st["account"] = {"ok": True, "at": "x", "open": []}       # exactly what the old published copy looked like
+        L._write_enc(L.LIVE_PATH, st)                              # only the published file exists (migration path)
+        calls = []
+        def kreq(method, path, body=None, tries=4):
+            calls.append(path)
+            if path == "/portfolio/balance":
+                return 200, {"balance": 5000, "balance_dollars": "50.00"}, None
+            if path.startswith("/portfolio/settlements"):
+                return 200, {"settlements": [{"ticker": "KXBTC15M-26DEC031400-00", "market_result": "yes", "settled_time": "2026-12-03T19:15:05Z",
+                     "yes_count_fp": "5", "yes_total_cost_dollars": "2.5", "no_count_fp": "0", "no_total_cost_dollars": "0",
+                     "revenue_dollars": "5", "fee_cost": "0.1"}], "cursor": ""}, None
+            if path.startswith("/portfolio/fills"):
+                return 200, {"fills": [], "cursor": ""}, None
+            if path.startswith("/portfolio/positions"):
+                return 200, {"market_positions": []}, None
+            return 201, {"order_id": "o", "fill_count": "0.00"}, None
+        with mock.patch.object(L, "kreq", side_effect=kreq):
+            L.step(v2(), NOW)
+        st2, ok = L.load_state()
+        self.assertTrue(ok)
+        self.assertFalse([c for c in st2["checks"] if c["action"] == "ERROR"], st2["checks"])
+        self.assertTrue(L.PRIVATE_PATH.exists())
+        priv = L._read_enc(L.PRIVATE_PATH)
+        self.assertEqual(len(priv["account"]["settlements"]), 1)   # full ledger kept privately
+        # second tick loads from the PRIVATE file and still works
+        with mock.patch.object(L, "kreq", side_effect=kreq):
+            L.step(v2(ticker="KXBTC15M-26DEC031515-15"), NOW.replace(minute=51))
+        st3, _ = L.load_state()
+        self.assertFalse([c for c in st3["checks"][-2:] if c["action"] == "ERROR"])
+        self.assertEqual(len(st3["account"]["settlements"]), 1)
+
+    def test_both_ledgers_encrypted(self):
+        with self.fake():
+            L.step(v2(), NOW)
+        for p in (L.LIVE_PATH, L.PRIVATE_PATH):
+            self.assertEqual(json.loads(p.read_text())["enc"], 1)
+            self.assertNotIn("KXBTC15M", p.read_text())
+
+    def test_learner_cannot_touch_tolerance(self):
+        import re
+        src = (Path(__file__).resolve().parent.parent / "learn.py").read_text()
+        self.assertNotIn("live_trader", src)
+        self.assertNotIn("FILL_TOLERANCE", src)
+        self.assertEqual(L.FILL_TOLERANCE, 0.02)
+        self.assertEqual((L.BANKROLL_START, L.STAKE_SMALL, L.STAKE_BIG, L.DAILY_LOSS_STOP), (50.0, 3.0, 6.0, 10.0))
 
 
 if __name__ == "__main__":

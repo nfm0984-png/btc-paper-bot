@@ -1,7 +1,7 @@
 """Real-money Version 2 trader for Kalshi KXBTC15M (Noel's $50 live bankroll).
 
 Mirrors the Version 2 (Strict Rules) PAPER entry: when the paper V2 book opens a ticket this tick, this module
-may send ONE matching limit order (immediate-or-cancel, at or better than the V2 signal price) to Kalshi.
+may send ONE matching limit order (immediate-or-cancel, at most FILL_TOLERANCE above the V2 signal price) to Kalshi.
 
 Safety (all hard-coded here; the hourly learner never reads or writes these):
   * Kill switch: orders go out only when env LIVE_TRADING == "on" (GitHub repo variable). Anything else = OFF.
@@ -11,7 +11,9 @@ Safety (all hard-coded here; the hourly learner never reads or writes these):
   * One entry attempt per 15-minute window. $10 daily loss stop per PT day (worst case incl. open tickets).
   * Limit IOC orders only (no resting orders, no market sweeps). Backs off on 429.
 Secrets (KALSHI_API_KEY_ID, KALSHI_PRIVATE_KEY, KALSHI_SCANNER_PASSCODE) are read from env and never printed.
-The ledger is stored AES-GCM encrypted in docs/live.json with the same passcode gate as Noel's other dashboards.
+The full ledger is AES-GCM encrypted in data/live_private.json; a stripped copy for the dashboard is encrypted in docs/live.json
+(same passcode gate as Noel's other dashboards).
+Fill tolerance: the limit is the V2 signal price + 2c (cap 99c); contracts are sized at that limit so the worst-case cost never exceeds the $3/$6 stake.
 """
 from __future__ import annotations
 
@@ -21,7 +23,8 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 ROOT = Path(__file__).resolve().parent
-LIVE_PATH = ROOT / "docs" / "live.json"
+LIVE_PATH = ROOT / "docs" / "live.json"          # PUBLISHED, stripped copy (encrypted) for the dashboard
+PRIVATE_PATH = ROOT / "data" / "live_private.json"  # FULL working ledger (encrypted); not under docs/, so not published
 GATE_PATH = ROOT / "docs" / "live_gate.json"
 PT = ZoneInfo("America/Los_Angeles")
 
@@ -36,6 +39,8 @@ DAILY_LOSS_STOP = 10.00
 FEE_RATE = 0.07
 MIN_PRICE = 0.05
 MAX_PRICE = 0.95
+FILL_TOLERANCE = 0.02       # Dec 3, 2026 (Noel): limit = signal + 2c, capped at 99c. Hard-coded, NOT learnable.
+MAX_LIMIT = 0.99
 
 API = os.environ.get("KALSHI_API_BASE", "https://api.elections.kalshi.com/trade-api/v2").rstrip("/")
 UA = "btc-paper-bot-live/1.0"
@@ -86,22 +91,31 @@ def _aes_key(gate):
     return hashlib.pbkdf2_hmac("sha256", pw, salt, int(gate.get("iters") or 100000), dklen=32)
 
 
+def _read_enc(path):
+    raw = json.loads(path.read_text())
+    if raw.get("enc") != 1:
+        return raw
+    from cryptography.hazmat.primitives.ciphers.aead import AESGCM
+    key = _aes_key(_gate())
+    if not key:
+        raise ValueError("no key")
+    plain = AESGCM(key).decrypt(base64.b64decode(raw["iv"]), base64.b64decode(raw["ct"]) + base64.b64decode(raw["tag"]), None)
+    return json.loads(plain.decode())
+
+
 def load_state():
-    """Returns (state, ok). ok=False means an existing ledger could not be decrypted -> never trade."""
-    if not LIVE_PATH.exists():
-        return new_state(), True
-    try:
-        raw = json.loads(LIVE_PATH.read_text())
-        if raw.get("enc") != 1:
-            return raw, True
-        from cryptography.hazmat.primitives.ciphers.aead import AESGCM
-        key = _aes_key(_gate())
-        if not key:
-            return None, False
-        plain = AESGCM(key).decrypt(base64.b64decode(raw["iv"]), base64.b64decode(raw["ct"]) + base64.b64decode(raw["tag"]), None)
-        return json.loads(plain.decode()), True
-    except Exception:
-        return None, False
+    """Returns (state, ok). ok=False means an existing ledger could not be decrypted -> never trade.
+
+    The FULL working ledger lives in data/live_private.json. If it does not exist yet (first run after the split)
+    we migrate from the published docs/live.json; that copy is stripped, so sync_account rebuilds the rest.
+    """
+    for path in (PRIVATE_PATH, LIVE_PATH):
+        if path.exists():
+            try:
+                return _read_enc(path), True
+            except Exception:
+                return None, False
+    return new_state(), True
 
 
 def public_state(st):
@@ -130,18 +144,25 @@ def public_state(st):
     return out
 
 
-def save_state(st):
+def _write_enc(path, obj):
     from cryptography.hazmat.primitives.ciphers.aead import AESGCM
     key = _aes_key(_gate())
     if not key:
         raise RuntimeError("live ledger passcode missing or wrong; refusing to write it unencrypted")
     iv = secrets.token_bytes(12)
-    packed = AESGCM(key).encrypt(iv, json.dumps(public_state(st), separators=(",", ":")).encode(), None)
+    packed = AESGCM(key).encrypt(iv, json.dumps(obj, separators=(",", ":")).encode(), None)
     out = {"enc": 1, "v": 1, "iv": base64.b64encode(iv).decode(), "ct": base64.b64encode(packed[:-16]).decode(),
            "tag": base64.b64encode(packed[-16:]).decode()}
-    tmp = LIVE_PATH.with_suffix(".tmp")
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_suffix(".tmp")
     tmp.write_text(json.dumps(out, separators=(",", ":")))
-    tmp.replace(LIVE_PATH)
+    tmp.replace(path)
+
+
+def save_state(st):
+    """Full ledger -> data/live_private.json (working state); stripped copy -> docs/live.json (dashboard)."""
+    _write_enc(PRIVATE_PATH, st)
+    _write_enc(LIVE_PATH, public_state(st))
 
 
 def new_state():
@@ -255,6 +276,25 @@ def size(price, target):
     return n, tot
 
 
+def size_at_limit(limit_px, target):
+    """Largest whole-contract ticket whose WORST-case total (cost + taker fee, all filled at the limit) is <= the stake.
+    Never rounds up past the stake (Dec 3 fill-tolerance change). None = skip."""
+    target = min(max(target, STAKE_MIN), STAKE_MAX)
+    best = None
+    for n in range(1, 400):
+        tot = round(n * limit_px + taker_fee(n, limit_px), 2)
+        if tot <= target + 1e-9:
+            best = (n, tot)
+        else:
+            break
+    return best
+
+
+def limit_price(signal):
+    """Fill tolerance: pay up to FILL_TOLERANCE above the signal price (cost side), never above MAX_LIMIT."""
+    return round(min(MAX_LIMIT, signal + FILL_TOLERANCE), 4)
+
+
 def build_order(ticker, side, price, contracts, tag):
     """V2 order shape: book side bid = long YES, ask = long NO; price is always the YES-leg price.
     Buying NO at q <=> ask (sell YES) at 1-q, so it can only fill at a NO cost of q or less."""
@@ -365,7 +405,10 @@ def settle_pnl(x):
 
 def sync_account(st, now):
     """Noel's Kalshi BTC account: open positions, settlements (P&L, record) and fills (trade log). BTC markets only."""
-    acct = st.setdefault("account", {"settlements": {}, "fills": {}, "synced_ts": 0})
+    acct = st.setdefault("account", {})
+    acct.setdefault("settlements", {})   # stopgap: a stripped/older ledger may lack these keys
+    acct.setdefault("fills", {})
+    acct.setdefault("synced_ts", 0)
     since = max(0, int(acct.get("synced_ts") or 0) - 2 * 86400)
     p = {"limit": 1000}
     if since:
@@ -430,7 +473,7 @@ def step(v2_book, now=None):
     st["mode"] = mode()
     st["dry_run"] = dry_run()
     st["limits"] = {"bankroll_start": BANKROLL_START, "stake_small": STAKE_SMALL, "stake_big": STAKE_BIG,
-                    "daily_loss_stop": DAILY_LOSS_STOP, "one_per_window": True, "order_type": "limit IOC"}
+                    "daily_loss_stop": DAILY_LOSS_STOP, "one_per_window": True, "order_type": "limit IOC", "fill_tolerance": FILL_TOLERANCE}
     cok, why = creds_ok()
     bal = None
     if cok:
@@ -465,7 +508,8 @@ def step(v2_book, now=None):
         ticker, side, price = pos["ticker"], pos["side"], float(pos["entry_price"])
         tier = STAKE_BIG if float(pos.get("stake") or 0) >= V2_BIG_TIER - 1e-9 else STAKE_SMALL
         block = None
-        sized = size(price, tier) if MIN_PRICE <= price <= MAX_PRICE else None
+        limit_px = limit_price(price)
+        sized = size_at_limit(limit_px, tier) if MIN_PRICE <= price <= MAX_PRICE else None   # sized at the WORST-case (limit) price
         if any(t.get("ticker") == ticker for t in st["trades"]):
             block = "already used this window's one entry"
         elif not sized:
@@ -487,12 +531,12 @@ def step(v2_book, now=None):
         else:
             n, tot = sized
             tag = "btcv2-%s-%d" % (ticker, int(now.timestamp()))
-            body = build_order(ticker, side, price, n, tag)
+            body = build_order(ticker, side, limit_px, n, tag)
             if mode() != "on" or dry_run():
                 check(st, now, "WOULD_BUY", "LIVE_TRADING is %s%s: order built and signed, not sent" % (mode(), " (dry run)" if dry_run() else ""),
-                      {"ticker": ticker, "side": side, "price": price, "contracts": n, "total": tot, "order": body})
+                      {"ticker": ticker, "side": side, "price": price, "limit": limit_px, "contracts": n, "total": tot, "order": body})
             else:
-                trade = {"ticker": ticker, "side": side, "signal_price": price, "contracts": n, "planned_total": tot, "total": tot,
+                trade = {"ticker": ticker, "side": side, "signal_price": price, "limit_price": limit_px, "contracts": n, "planned_total": tot, "total": tot,
                          "client_order_id": tag, "placed_at": _iso(now), "placed_pt": _pt(now), "pt_day": today, "status": "sent",
                          "tier": tier, "close_time": pos.get("close_time"), "strike": pos.get("strike")}
                 s, r, err = kreq("POST", "/portfolio/events/orders", body, tries=1)  # never auto-retry a write
@@ -508,7 +552,7 @@ def step(v2_book, now=None):
                             px = avg if side == "yes" else round(1 - avg, 4)
                             trade["cost"], trade["fee"] = round(px * fc, 2), round(fee, 2)
                             trade["total"] = round(px * fc + fee, 2)
-                    check(st, now, "BUY" if fc > 0 else "NO_FILL", "IOC limit %s %d @ %.0f¢: filled %g" % (side.upper(), n, price * 100, fc),
+                    check(st, now, "BUY" if fc > 0 else "NO_FILL", "IOC limit %s %d @ %.0f¢ (signal %.0f¢): filled %g" % (side.upper(), n, limit_px * 100, price * 100, fc),
                           {"ticker": ticker})
                 else:
                     trade["status"] = "rejected"
@@ -520,6 +564,7 @@ def step(v2_book, now=None):
     t2 = totals(st, today)
     t2["realized_today"] = min(t2["realized_today"], tt["realized_today"])
     st["totals"] = t2
+    st["risk"] = {"day": today, "account_pnl_today": acct_today}
     st["updated_at"], st["updated_at_pt"] = _iso(now), _pt(now)
     save_state(st)
     # Actions logs are public: print no balance, P&L or order details.
