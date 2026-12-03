@@ -1,16 +1,16 @@
 {
-  "start": "2026-11-28T07:00:00Z",
-  "end": "2026-12-03T06:45:00Z",
-  "start_pt": "Nov 27, 2026, 11:00 PM PT",
-  "end_pt": "Dec 2, 2026, 10:45 PM PT",
+  "start": "2026-11-28T07:15:00Z",
+  "end": "2026-12-03T07:00:00Z",
+  "start_pt": "Nov 27, 2026, 11:15 PM PT",
+  "end_pt": "Dec 2, 2026, 11:00 PM PT",
   "days": 5.0,
   "windows_scanned": 479,
   "windows_traded": 13,
   "windows_skipped": 466,
   "skip_reasons": {
-    "WAIT \u2014 Too close to strike": 267,
-    "WAIT \u2014 No Trade": 148,
-    "WAIT \u2014 No Edge": 51
+    "WAIT \u2014 No Trade": 149,
+    "WAIT \u2014 No Edge": 51,
+    "WAIT \u2014 Too close to strike": 266
   },
   "starting_balance": 100.0,
   "stake": 4.0,
@@ -27,11 +27,6 @@
   "gross_loss": 4.05,
   "net_pnl": 33.24,
   "equity_history": [
-    {
-      "t": 1795849260,
-      "t_pt": "Nov 27, 2026, 11:01 PM PT",
-      "equity": 100.0
-    },
     {
       "t": 1795850160,
       "t_pt": "Nov 27, 2026, 11:16 PM PT",
@@ -2421,6 +2416,11 @@
       "t": 1796279460,
       "t_pt": "Dec 2, 2026, 10:31 PM PT",
       "equity": 133.24
+    },
+    {
+      "t": 1796280360,
+      "t_pt": "Dec 2, 2026, 10:46 PM PT",
+      "equity": 133.24
     }
   ],
   "trades": [
@@ -2817,8 +2817,8 @@
   ],
   "assumption_note": "Each window is evaluated once, 1 minute after it opens, using the real Kalshi Yes/No quotes at that minute and Coinbase 1-minute / 5-minute / 15-minute / 1-hour BTC candles, plus a spot-derived fair probability from realized 1-minute volatility. Trades use Version 2's $4 / $8 edge-weighted stake (no 2\u00d7 press) and the official quadratic taker fee. When a full 15-minute Kalshi bid path is available, early take-profit and cut-loss rules are applied on that path; otherwise the ticket is held to official Yes/No settlement. The live bot can also enter later in a window (on a 5-minute scan) and uses live order-book and taker-flow data as a market reader; those live-only prints are not in this backtest.",
   "fee_note": "Paper PnL includes Kalshi\u2019s taker fee: ceil(0.07 \u00d7 contracts \u00d7 price \u00d7 (1 \u2212 price)), rounded up to the next cent.",
-  "generated_at": "2026-12-03T06:58:59Z",
-  "generated_at_pt": "Dec 2, 2026, 10:58 PM PT",
+  "generated_at": "2026-12-03T07:04:00Z",
+  "generated_at_pt": "Dec 2, 2026, 11:04 PM PT",
   "candle_source_1m": "coinbase",
   "candle_source_5m": "coinbase",
   "candle_source_15m": "coinbase",
