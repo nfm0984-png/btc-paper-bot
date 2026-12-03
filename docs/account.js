@@ -43,8 +43,29 @@
 
   function tile(l, v, sub, c) { return '<div class="stat"><div class="lbl">' + l + '</div><div class="val ' + (c || "") + '">' + v + '</div><div class="sub">' + (sub || "") + "</div></div>"; }
 
+  // Live-bot start: first production balance after LIVE_TRADING was turned on (Dec 3, 11:43 AM PT).
+  var LIVE_START_BALANCE = 50.04;
+  var LIVE_START_LABEL = "vs $50.04 start, Dec 3, 11:43 AM PT";
+
+  function botStats(d) {
+    var day = (d.daily_stop || {}).day || "";
+    var settled = (d.trades || []).filter(function (t) { return t.status === "settled"; });
+    var today = settled.filter(function (t) { return t.pt_day === day; });
+    function rec(rows) {
+      var w = rows.filter(function (t) { return (t.pnl || 0) > 0; }).length;
+      var l = rows.filter(function (t) { return (t.pnl || 0) <= 0; }).length;
+      var pnl = 0;
+      rows.forEach(function (t) { pnl += (t.pnl || 0); });
+      return { wins: w, losses: l, pnl: Math.round(pnl * 100) / 100, n: rows.length };
+    }
+    var all = rec(settled), tod = rec(today);
+    var since = (d.balance != null) ? Math.round((d.balance - LIVE_START_BALANCE) * 100) / 100 : null;
+    return { since: since, today: tod, all: all };
+  }
+
   function render(el, d) {
-    var a = d.account || {}, s = a.summary || {}, tt = d.totals || {}, ds = d.daily_stop || {}, auth = d.auth || {};
+    var a = d.account || {}, tt = d.totals || {}, ds = d.daily_stop || {}, auth = d.auth || {};
+    var bot = botStats(d);
     var on = d.mode === "on" && !d.dry_run;
     var stopUsed = Math.max(0, -(ds.realized_today || 0));
     var html = "";
@@ -55,30 +76,31 @@
       (on ? "Version 2 places real $3–$6 limit orders on its signals." : "Version 2 signals are checked and orders are built, but nothing is sent.") + "</div>";
     html += '<div class="stats">' +
       tile("Kalshi balance", d.balance != null ? usd(d.balance) : "—", d.balance_at ? "as of " + pt(d.balance_at) : "not read yet") +
-      tile("Today (BTC)", sgn(s.pnl_today), (s.wins_today || 0) + "W–" + (s.losses_today || 0) + "L settled today", cls(s.pnl_today)) +
-      tile("All-time (BTC)", sgn(s.pnl_all), (s.settled_count || 0) + " settled BTC markets", cls(s.pnl_all)) +
-      tile("Record", (s.wins || 0) + "–" + (s.losses || 0), s.wins + s.losses ? Math.round(100 * s.wins / (s.wins + s.losses)) + "% wins" : "no settled bets yet") + "</div>";
+      tile("Since live start", bot.since != null ? sgn(bot.since) : "—", LIVE_START_LABEL, cls(bot.since)) +
+      tile("Today", sgn(bot.today.pnl), bot.today.wins + "W–" + bot.today.losses + "L settled today", cls(bot.today.pnl)) +
+      tile("Record", bot.all.wins + "–" + bot.all.losses, bot.all.n ? Math.round(100 * bot.all.wins / bot.all.n) + "% wins" : "no live-bot trades yet", "") + "</div>";
     html += '<article class="card"><div class="card-head"><div><div class="card-kicker">Daily loss stop · PT day</div><div class="card-title">' +
       (ds.hit ? "STOPPED for today" : usd(stopUsed) + " of $" + (ds.limit || 10).toFixed(0) + " used") + '</div><div class="card-range">Bot bankroll ' + usd(tt.bankroll) +
       " ($50 start " + sgn(tt.realized) + ") · bot record " + (tt.wins || 0) + "–" + (tt.losses || 0) + " · open at risk " + usd(tt.open_risk) + '</div></div><div class="pill ' + (ds.hit || !auth.ok ? "CUT_LOSS" : "LIVE") + '">' + (ds.hit ? "Stopped" : !auth.ok ? "Not connected" : on ? "Trading allowed" : "Off") + "</div></div>" +
       '<div class="acct-bar"><span style="width:' + Math.min(100, stopUsed * 10) + '%"></span></div>' +
       '<p class="note">Flat $3–$6 per trade (no doubling), one entry per 15-minute window, limit orders only. After $10 of BTC losses in a PT day no more bot trades until midnight PT.</p></article>';
-    var op = a.open || [];
-    html += '<article class="card"><div class="card-kicker">Open BTC positions</div>' + (op.length ? '<div class="tw"><table class="acct-t"><thead><tr><th>Market</th><th>Side</th><th>Qty</th><th>Cost</th><th>Value now</th></tr></thead><tbody>' +
-      op.map(function (p) { return "<tr><td>" + esc(win(p.ticker)) + (p.bot ? ' <span class="pill V2 mini">bot</span>' : "") + "</td><td>" + esc((p.side || "").toUpperCase()) + "</td><td>" + p.contracts + "</td><td>" + usd(p.cost) + "</td><td>" + usd(p.value) + "</td></tr>"; }).join("") +
-      "</tbody></table></div>" : '<p class="note">No open Bitcoin positions.</p>') + "</article>";
-    var sets = Object.keys(a.settlements || {}).map(function (k) { return a.settlements[k]; }).sort(function (x, y) { return (y.settled_time || "").localeCompare(x.settled_time || ""); });
-    var fills = Object.keys(a.fills || {}).map(function (k) { return a.fills[k]; }).sort(function (x, y) { return (y.time || "").localeCompare(x.time || ""); });
-    html += '<article class="card"><div class="card-kicker">Settled BTC bets</div>' + (sets.length ? '<div class="tw"><table class="acct-t"><thead><tr><th>Settled</th><th>Market</th><th>Result</th><th>P&amp;L</th></tr></thead><tbody>' +
-      sets.map(function (x, i) { return "<tr" + (i >= 25 ? ' class="more" hidden' : "") + "><td>" + pt(x.settled_time) + "</td><td>" + esc(win(x.ticker)) + "</td><td>" + esc((x.result || "").toUpperCase()) + '</td><td class="' + cls(x.pnl) + '">' + sgn(x.pnl) + "</td></tr>"; }).join("") +
-      "</tbody></table></div>" + (sets.length > 25 ? '<button class="view-all acct-more" type="button">Show all ' + sets.length + "</button>" : "") : '<p class="note">No settled Bitcoin bets yet.</p>') + "</article>";
-    html += '<article class="card"><div class="card-kicker">Full BTC trade log (fills)</div>' + (fills.length ? '<div class="tw"><table class="acct-t"><thead><tr><th>Time</th><th>Market</th><th>Trade</th><th>Price</th><th>Fee</th></tr></thead><tbody>' +
-      fills.map(function (f, i) { return "<tr" + (i >= 25 ? ' class="more" hidden' : "") + "><td>" + pt(f.time) + "</td><td>" + esc(win(f.ticker)) + (f.bot ? ' <span class="pill V2 mini">bot</span>' : "") + "</td><td>" + esc((f.action || "buy").toUpperCase() + " " + (f.side || "").toUpperCase() + " × " + f.count) + "</td><td>" + (f.price != null ? Math.round(f.price * 100) + "¢" : "—") + "</td><td>" + usd(f.fee) + "</td></tr>"; }).join("") +
-      "</tbody></table></div>" + (fills.length > 25 ? '<button class="view-all acct-more" type="button">Show all ' + fills.length + "</button>" : "") : '<p class="note">No Bitcoin fills yet.</p>') + "</article>";
+    var op = (a.open || []).filter(function (p) { return p.bot; });
+    if (!op.length) {
+      op = (d.trades || []).filter(function (t) { return t.status === "filled" || t.status === "partial" || t.status === "sent"; }).map(function (t) {
+        return { ticker: t.ticker, side: t.side, contracts: t.fill_count || t.contracts, cost: t.total, value: null, bot: true };
+      });
+    }
+    html += '<article class="card"><div class="card-kicker">Open live-bot positions</div>' + (op.length ? '<div class="tw"><table class="acct-t"><thead><tr><th>Market</th><th>Side</th><th>Qty</th><th>Cost</th><th>Value now</th></tr></thead><tbody>' +
+      op.map(function (p) { return "<tr><td>" + esc(win(p.ticker)) + "</td><td>" + esc((p.side || "").toUpperCase()) + "</td><td>" + p.contracts + "</td><td>" + usd(p.cost) + "</td><td>" + usd(p.value) + "</td></tr>"; }).join("") +
+      "</tbody></table></div>" : '<p class="note">No open live-bot positions.</p>') + "</article>";
+    var liveTrades = (d.trades || []).slice().sort(function (x, y) { return (y.placed_at || y.settled_at || "").localeCompare(x.placed_at || x.settled_at || ""); });
+    html += '<article class="card"><div class="card-kicker">Live bot trades</div>' + (liveTrades.length ? '<div class="tw"><table class="acct-t"><thead><tr><th>Time</th><th>Market</th><th>Trade</th><th>Status</th><th>P&amp;L</th></tr></thead><tbody>' +
+      liveTrades.map(function (t, i) { return "<tr" + (i >= 25 ? ' class="more" hidden' : "") + "><td>" + pt(t.placed_at || t.settled_at) + "</td><td>" + esc(win(t.ticker)) + "</td><td>" + esc((t.side || "").toUpperCase()) + " × " + (t.fill_count || t.contracts || "") + " @ " + (t.signal_price != null ? Math.round(t.signal_price * 100) + "¢" : "—") + "</td><td>" + esc(t.status || "") + '</td><td class="' + cls(t.pnl) + '">' + (t.status === "settled" ? sgn(t.pnl) : "—") + "</td></tr>"; }).join("") +
+      "</tbody></table></div>" + (liveTrades.length > 25 ? '<button class="view-all acct-more" type="button">Show all ' + liveTrades.length + "</button>" : "") : '<p class="note">No live-bot trades yet. This list only includes orders the bot placed after live trading was turned on.</p>') + "</article>";
     var ch = (d.checks || []).slice(-12).reverse();
     html += '<article class="card"><div class="card-kicker">Version 2 live checks</div><ul class="acct-checks">' +
       ch.map(function (c) { return "<li><b>" + esc(c.action) + "</b> · " + esc(c.at_pt) + " · " + esc(c.reason) + (c.total ? " (ticket $" + c.total.toFixed(2) + ")" : "") + "</li>"; }).join("") + "</ul>" +
-      '<p class="note">Updated ' + esc(d.updated_at_pt || "—") + ". Read-only view; balances and trades come from your Kalshi API key.</p></article>";
+      '<p class="note">Updated ' + esc(d.updated_at_pt || "—") + ". The tiles above are the live bot only, measured from the $50.04 Kalshi balance at Dec 3, 11:43 AM PT. Earlier account history is not shown.</p></article>";
     el.innerHTML = html;
     el.querySelectorAll(".acct-more").forEach(function (b) { b.addEventListener("click", function () { b.previousElementSibling.querySelectorAll("tr.more").forEach(function (r) { r.hidden = false; }); b.remove(); }); });
   }
