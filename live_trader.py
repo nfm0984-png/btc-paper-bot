@@ -13,7 +13,7 @@ Safety (all hard-coded here; the hourly learner never reads or writes these):
 Secrets (KALSHI_API_KEY_ID, KALSHI_PRIVATE_KEY, KALSHI_SCANNER_PASSCODE) are read from env and never printed.
 The full ledger is AES-GCM encrypted in data/live_private.json; a stripped copy for the dashboard is encrypted in docs/live.json
 (same passcode gate as Noel's other dashboards).
-Fill tolerance: the limit is the V2 signal price + 2c (cap 99c); contracts are sized at that limit so the worst-case cost never exceeds the $3/$6 stake.
+Fill tolerance: the limit is the V2 signal price + 2c (cap 99c); contracts are sized at that limit and rounded up so the worst-case cost is at least the $3/$6 stake.
 """
 from __future__ import annotations
 
@@ -277,17 +277,17 @@ def size(price, target):
 
 
 def size_at_limit(limit_px, target):
-    """Largest whole-contract ticket whose WORST-case total (cost + taker fee, all filled at the limit) is <= the stake.
-    Never rounds up past the stake (Dec 3 fill-tolerance change). None = skip."""
+    """Smallest whole-contract ticket whose WORST-case total (cost + taker fee, all filled at the limit) is at least the stake.
+
+    Restores the old round-up: tickets cost at least $3 or $6 at the limit (may run a few cents over
+    because contracts are whole). None = skip if even 399 contracts cannot reach the stake.
+    """
     target = min(max(target, STAKE_MIN), STAKE_MAX)
-    best = None
     for n in range(1, 400):
         tot = round(n * limit_px + taker_fee(n, limit_px), 2)
-        if tot <= target + 1e-9:
-            best = (n, tot)
-        else:
-            break
-    return best
+        if tot >= target - 1e-9:
+            return n, tot
+    return None
 
 
 def limit_price(signal):

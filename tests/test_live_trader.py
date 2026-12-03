@@ -75,7 +75,8 @@ class TestLive(Base):
         self.assertEqual(c["action"], "WOULD_BUY")
         self.assertEqual(c["order"]["side"], "bid")
         self.assertEqual(c["order"]["time_in_force"], "immediate_or_cancel")
-        self.assertTrue(2.0 <= c["total"] <= 6.0 + 1e-9)   # worst case <= stake; whole-contract granularity may land a bit under it
+        self.assertGreaterEqual(c["total"], 3.0 - 1e-9)   # rounded up to at least the $3 stake
+        self.assertLess(c["total"], 3.0 + 1.0)            # at most one extra contract past the stake
 
     def test_ledger_is_encrypted(self):
         with self.fake():
@@ -96,8 +97,8 @@ class TestLive(Base):
         st, _ = L.load_state()
         self.assertEqual(st["checks"][-1]["action"], "SKIP")
         t = st["trades"][0]
-        self.assertLessEqual(t["planned_total"], 6.0 + 1e-9)
-        self.assertGreaterEqual(t["planned_total"], 3.0 - 1e-9)
+        self.assertGreaterEqual(t["planned_total"], 6.0 - 1e-9)  # $6 tier, rounded up to at least the stake
+        self.assertLess(t["planned_total"], 6.0 + 1.0)
 
     def test_dry_run_never_sends_even_when_on(self):
         os.environ["LIVE_TRADING"] = "on"
@@ -212,7 +213,7 @@ class TestLive(Base):
 
 
 class TestFillsAndLedger(Base):
-    def test_limit_is_signal_plus_2c_and_stays_in_stake(self):
+    def test_limit_is_signal_plus_2c_and_rounds_up_to_stake(self):
         os.environ["LIVE_TRADING"] = "on"
         with self.fake(fill=0):
             L.step(v2(price=0.62, stake=4.0), NOW)
@@ -221,10 +222,12 @@ class TestFillsAndLedger(Base):
         self.assertEqual(o["price"], "0.6400")                    # 62c + 2c
         self.assertEqual(o["time_in_force"], "immediate_or_cancel")
         n = int(o["count"])
-        worst = n * 0.64 + L.taker_fee(n, 0.64)
-        self.assertLessEqual(worst, 3.0 + 1e-9)                   # never above the $3 stake at the NEW limit
+        worst = round(n * 0.64 + L.taker_fee(n, 0.64), 2)
+        self.assertGreaterEqual(worst, 3.0 - 1e-9)                # rounded up to at least the $3 stake at the NEW limit
         self.assertEqual(L.size_at_limit(0.64, 3.0)[0], n)
-        self.assertEqual(n, 4)                                    # 5 would cost $3.28 at the limit -> over the stake
+        self.assertEqual(n, 5)                                    # 4 would cost $2.63 at the limit -> under the stake
+        # one fewer contract must still be under the stake
+        self.assertLess(round(4 * 0.64 + L.taker_fee(4, 0.64), 2), 3.0)
 
     def test_limit_cap_99c_and_big_tier(self):
         self.assertEqual(L.limit_price(0.95), 0.97)
@@ -235,7 +238,11 @@ class TestFillsAndLedger(Base):
             for tier in (3.0, 6.0):
                 s = L.size_at_limit(lp, tier)
                 if s:
-                    self.assertLessEqual(s[1], tier + 1e-9)
+                    self.assertGreaterEqual(s[1], tier - 1e-9)    # at least the stake
+                    self.assertLess(s[1], tier + 1.0)             # at most one extra contract past it
+                    if s[0] > 1:
+                        prev = round((s[0] - 1) * lp + L.taker_fee(s[0] - 1, lp), 2)
+                        self.assertLess(prev, tier)
 
     def test_no_side_limit(self):
         os.environ["LIVE_TRADING"] = "on"
@@ -244,7 +251,10 @@ class TestFillsAndLedger(Base):
         o = self.sent[0]
         self.assertEqual(o["side"], "ask")
         self.assertEqual(o["price"], "0.5300")                    # NO cost 47c -> YES leg 53c
-        self.assertLessEqual(int(o["count"]) * 0.47 + L.taker_fee(int(o["count"]), 0.47), 6.0 + 1e-9)
+        n = int(o["count"])
+        tot = round(n * 0.47 + L.taker_fee(n, 0.47), 2)
+        self.assertGreaterEqual(tot, 6.0 - 1e-9)                 # $6 tier, rounded up at the 47c NO limit
+        self.assertLess(round((n - 1) * 0.47 + L.taker_fee(n - 1, 0.47), 2), 6.0)
 
     def test_unfilled_recorded_and_not_counted(self):
         os.environ["LIVE_TRADING"] = "on"
@@ -268,7 +278,8 @@ class TestFillsAndLedger(Base):
         self.assertEqual(t["status"], "sent")
         self.assertGreater(t["fill_count"], 0)
         self.assertEqual(st["checks"][-1]["action"], "BUY")
-        self.assertLessEqual(t["planned_total"], 3.0 + 1e-9)
+        self.assertGreaterEqual(t["planned_total"], 3.0 - 1e-9)  # rounded up to at least the $3 stake
+        self.assertLess(t["planned_total"], 3.0 + 1.0)
 
     def test_stripped_ledger_reload_does_not_break_sync(self):
         """Regression: a stripped ledger (no settlements/fills) used to raise KeyError in sync_account every tick."""
