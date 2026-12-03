@@ -72,6 +72,7 @@
     if (!auth.ok) {
       html += '<div class="acct-banner bad">Not connected to Kalshi: ' + esc(auth.error || "waiting for first check") + ". Nothing is traded while this shows.</div>";
     }
+    html += '<div class="acct-head"><div class="card-kicker">Live trading</div><h1 class="acct-title">Kalshi BTC Account</h1></div>';
     html += '<div class="acct-mode ' + (on ? "on" : "off") + '"><b>' + (on ? "LIVE TRADING ON" : "LIVE TRADING OFF") + "</b> · " +
       (on ? "Version 2 places real $3–$6 limit orders on its signals." : "Version 2 signals are checked and orders are built, but nothing is sent.") + "</div>";
     html += '<div class="stats">' +
@@ -97,10 +98,7 @@
     html += '<article class="card"><div class="card-kicker">Live bot trades</div>' + (liveTrades.length ? '<div class="tw"><table class="acct-t"><thead><tr><th>Time</th><th>Market</th><th>Trade</th><th>Status</th><th>P&amp;L</th></tr></thead><tbody>' +
       liveTrades.map(function (t, i) { return "<tr" + (i >= 25 ? ' class="more" hidden' : "") + "><td>" + pt(t.placed_at || t.settled_at) + "</td><td>" + esc(win(t.ticker)) + "</td><td>" + esc((t.side || "").toUpperCase()) + " × " + (t.fill_count || t.contracts || "") + " @ " + (t.signal_price != null ? Math.round(t.signal_price * 100) + "¢" : "—") + "</td><td>" + esc(t.status || "") + '</td><td class="' + cls(t.pnl) + '">' + (t.status === "settled" ? sgn(t.pnl) : "—") + "</td></tr>"; }).join("") +
       "</tbody></table></div>" + (liveTrades.length > 25 ? '<button class="view-all acct-more" type="button">Show all ' + liveTrades.length + "</button>" : "") : '<p class="note">No live-bot trades yet. This list only includes orders the bot placed after live trading was turned on.</p>') + "</article>";
-    var ch = (d.checks || []).slice(-12).reverse();
-    html += '<article class="card"><div class="card-kicker">Version 2 live checks</div><ul class="acct-checks">' +
-      ch.map(function (c) { return "<li><b>" + esc(c.action) + "</b> · " + esc(c.at_pt) + " · " + esc(c.reason) + (c.total ? " (ticket $" + c.total.toFixed(2) + ")" : "") + "</li>"; }).join("") + "</ul>" +
-      '<p class="note">Updated ' + esc(d.updated_at_pt || "—") + ". The tiles above are the live bot only, measured from the $50.04 Kalshi balance at Dec 3, 11:43 AM PT. Earlier account history is not shown.</p></article>";
+    html += '<p class="note">Updated ' + esc(d.updated_at_pt || "—") + ". This tab is the live bot only, measured from the $50.04 Kalshi balance at Dec 3, 11:43 AM PT.</p>";
     el.innerHTML = html;
     el.querySelectorAll(".acct-more").forEach(function (b) { b.addEventListener("click", function () { b.previousElementSibling.querySelectorAll("tr.more").forEach(function (r) { r.hidden = false; }); b.remove(); }); });
   }

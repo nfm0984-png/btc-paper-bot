@@ -104,13 +104,39 @@ def load_state():
         return None, False
 
 
+def public_state(st):
+    """Copy of the ledger that is safe to encrypt onto the dashboard.
+
+    Historic account-wide BTC settlements, fills, and all-time P&L/record are dropped
+    so a stale cached Account-tab script cannot render pre-live history (e.g. -$46.13, 1–8).
+    Today's account BTC P&L is kept only under risk.account_pnl_today for the daily stop.
+    Trading limits and order logic are unchanged.
+    """
+    out = json.loads(json.dumps(st))
+    acct = out.get("account") or {}
+    summary = acct.get("summary") or {}
+    day = (out.get("daily_stop") or {}).get("day")
+    today = summary.get("pnl_today")
+    if today is None:
+        risk = out.get("risk") or {}
+        if risk.get("day") == day:
+            today = risk.get("account_pnl_today")
+    out["risk"] = {"day": day, "account_pnl_today": today}
+    out["account"] = {
+        "ok": acct.get("ok"),
+        "at": acct.get("at"),
+        "open": [p for p in (acct.get("open") or []) if p.get("bot")],
+    }
+    return out
+
+
 def save_state(st):
     from cryptography.hazmat.primitives.ciphers.aead import AESGCM
     key = _aes_key(_gate())
     if not key:
         raise RuntimeError("live ledger passcode missing or wrong; refusing to write it unencrypted")
     iv = secrets.token_bytes(12)
-    packed = AESGCM(key).encrypt(iv, json.dumps(st, separators=(",", ":")).encode(), None)
+    packed = AESGCM(key).encrypt(iv, json.dumps(public_state(st), separators=(",", ":")).encode(), None)
     out = {"enc": 1, "v": 1, "iv": base64.b64encode(iv).decode(), "ct": base64.b64encode(packed[:-16]).decode(),
            "tag": base64.b64encode(packed[-16:]).decode()}
     tmp = LIVE_PATH.with_suffix(".tmp")
@@ -423,6 +449,10 @@ def step(v2_book, now=None):
     today = now.astimezone(PT).strftime("%Y-%m-%d")
     tt = totals(st, today)
     acct_today = ((st.get("account") or {}).get("summary") or {}).get("pnl_today")
+    if acct_today is None:
+        risk = st.get("risk") or {}
+        if risk.get("day") == today:
+            acct_today = risk.get("account_pnl_today")
     if acct_today is not None and acct_today < tt["realized_today"]:
         tt["realized_today"] = acct_today   # account-wide BTC P&L today counts toward the stop if it is worse
     st["totals"] = tt

@@ -470,3 +470,8 @@ table.acct-t td.pos, .val.pos { color: var(--green-ink); } table.acct-t td.neg, 
 .pill.mini { font-size: 10px; padding: 1px 6px; }
 .acct-checks { list-style: none; padding: 0; margin: 6px 0; font-size: 13px; } .acct-checks li { padding: 5px 0; border-bottom: 1px solid #F3E9DC; }
 .acct-lock { display: flex; gap: 8px; margin-top: 8px; } .acct-lock input { flex: 1; min-height: 44px; border-radius: 12px; border: 1.5px solid #E7D9C8; padding: 0 12px; font-size: 16px; }
+
+/* Live tab (first): no paper chrome */
+.acct-head { margin: 4px 0 12px; }
+.acct-title { margin: 0; font-size: 28px; font-weight: 900; letter-spacing: -0.03em; }
+body.v1-retired #panel-live .paper-stats { display: grid !important; }

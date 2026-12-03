@@ -199,11 +199,11 @@ class TestLive(Base):
             L.step(v2(), NOW)
         st, _ = L.load_state()
         a = st["account"]
-        self.assertEqual(a["summary"]["pnl_all"], -11.40)
-        self.assertEqual(a["summary"]["losses"], 1)
-        self.assertEqual(len(a["fills"]), 1)
-        self.assertEqual(a["open"][0]["side"], "no")
-        self.assertEqual(a["open"][0]["value"], 3.0)
+        # Historic all-time account BTC fields must not be persisted (stale JS used to render them).
+        self.assertNotIn("summary", a)
+        self.assertNotIn("fills", a)
+        self.assertNotIn("settlements", a)
+        self.assertEqual(st["risk"]["account_pnl_today"], -11.40)
         self.assertEqual(self.sent, [])                       # account lost $11.40 today -> stop
         self.assertTrue(st["daily_stop"]["hit"])
 
