@@ -60,7 +60,7 @@
       tile("Record", (s.wins || 0) + "–" + (s.losses || 0), s.wins + s.losses ? Math.round(100 * s.wins / (s.wins + s.losses)) + "% wins" : "no settled bets yet") + "</div>";
     html += '<article class="card"><div class="card-head"><div><div class="card-kicker">Daily loss stop · PT day</div><div class="card-title">' +
       (ds.hit ? "STOPPED for today" : usd(stopUsed) + " of $" + (ds.limit || 10).toFixed(0) + " used") + '</div><div class="card-range">Bot bankroll ' + usd(tt.bankroll) +
-      " ($50 start " + sgn(tt.realized) + ") · bot record " + (tt.wins || 0) + "–" + (tt.losses || 0) + " · open at risk " + usd(tt.open_risk) + '</div></div><div class="pill ' + (ds.hit ? "CUT_LOSS" : "LIVE") + '">' + (ds.hit ? "Stopped" : "Trading allowed") + "</div></div>" +
+      " ($50 start " + sgn(tt.realized) + ") · bot record " + (tt.wins || 0) + "–" + (tt.losses || 0) + " · open at risk " + usd(tt.open_risk) + '</div></div><div class="pill ' + (ds.hit || !auth.ok ? "CUT_LOSS" : "LIVE") + '">' + (ds.hit ? "Stopped" : !auth.ok ? "Not connected" : on ? "Trading allowed" : "Off") + "</div></div>" +
       '<div class="acct-bar"><span style="width:' + Math.min(100, stopUsed * 10) + '%"></span></div>' +
       '<p class="note">Flat $3–$6 per trade (no doubling), one entry per 15-minute window, limit orders only. After $10 of BTC losses in a PT day no more bot trades until midnight PT.</p></article>';
     var op = a.open || [];
