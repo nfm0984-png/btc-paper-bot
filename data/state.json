@@ -8889,11 +8889,16 @@
       "t": 1796282640,
       "t_pt": "Dec 2, 2026, 11:24 PM PT",
       "equity": 129.35
+    },
+    {
+      "t": 1796289307,
+      "t_pt": "Dec 3, 2026, 1:15 AM PT",
+      "equity": 129.35
     }
   ],
   "created_at": "2026-11-26T18:33:31Z",
-  "updated_at": "2026-12-03T07:24:00Z",
-  "updated_at_pt": "Dec 2, 2026, 11:24 PM PT",
+  "updated_at": "2026-12-03T09:15:07Z",
+  "updated_at_pt": "Dec 3, 2026, 1:15 AM PT",
   "session": {
     "starting_balance": 40.0,
     "stake": 5.0,
@@ -9039,7 +9044,7 @@
         "label": "Version 1.2 \u00b7 Chart-Confirmed Active",
         "entry": [
           "1m + 5m chart score",
-          "$20+ strike gap",
+          "$25+ strike gap",
           "35\u201368\u00a2 ask",
           "5m confirm",
           "1h not against",
@@ -9047,11 +9052,11 @@
           "no opposite-side buys"
         ],
         "exit": "hold to settlement",
-        "rules": "Buys the side BTC is on (Yes above the strike, No below) when BTC is at least $20 from the strike, the ask is 35\u201368\u00a2, and 2+ minutes remain. Scores the 1m EMA 9/21/50, MACD, RSI and the 5-minute trend to pick its conviction. The 5-minute trend must confirm. The 1-hour trend must not point against the side. At least 4 of 6 chart checks must line up. At most 1 ticket per 15-minute window and never the opposite side of a held ticket. Holds every ticket to official Kalshi settlement (no early exits).",
+        "rules": "Buys the side BTC is on (Yes above the strike, No below) when BTC is at least $25 from the strike, the ask is 35\u201368\u00a2, and 2+ minutes remain. Scores the 1m EMA 9/21/50, MACD, RSI and the 5-minute trend to pick its conviction. The 5-minute trend must confirm. The 1-hour trend must not point against the side. At least 4 of 6 chart checks must line up. At most 1 ticket per 15-minute window and never the opposite side of a held ticket. Holds every ticket to official Kalshi settlement (no early exits).",
         "params": {
           "min_ask_cents": 35,
           "max_ask_cents": 68,
-          "min_strike_gap_usd": 20.0,
+          "min_strike_gap_usd": 25.0,
           "min_mins_left": 2,
           "max_entries_per_window": 1,
           "allow_flip": false,
@@ -9072,14 +9077,13 @@
         "entry": [
           "1m EMA 9/21 + EMA 50 + MACD + RSI band",
           "multi-TF consensus",
-          "HTF gate 1h not against",
           "$30+ strike gap",
           "35\u201375\u00a2 ask",
           "fair edge \u2265 3\u00a2",
           "max 1/window"
         ],
         "exit": "reversal exit (strike break + 1m EMA/MACD flip) at live bid",
-        "rules": "Buys Yes/No when the 1-minute trend is clean, BTC is at least $30 from the strike, the ask is 35\u201375\u00a2, and 2\u201315 minutes remain in the window. Requires the 50-period EMA to agree. Requires a multi-timeframe consensus (at least two of the 5-minute, 15-minute, and 1-hour charts agreeing). Only buys when the spot-derived fair probability beats the ask by at least 3\u00a2 of edge. The 1-hour trend must not point against the side. No extra chop filter. Sells early at the live Kalshi bid only when BTC breaks back through the strike and the 1m EMA 9/21 plus MACD both flip against the ticket. Otherwise holds to official settlement.",
+        "rules": "Buys Yes/No when the 1-minute trend is clean, BTC is at least $30 from the strike, the ask is 35\u201375\u00a2, and 2\u201315 minutes remain in the window. Requires the 50-period EMA to agree. Requires a multi-timeframe consensus (at least two of the 5-minute, 15-minute, and 1-hour charts agreeing). Only buys when the spot-derived fair probability beats the ask by at least 3\u00a2 of edge. No extra chop filter. Sells early at the live Kalshi bid only when BTC breaks back through the strike and the 1m EMA 9/21 plus MACD both flip against the ticket. Otherwise holds to official settlement.",
         "params": {
           "min_entry_cents": 35,
           "max_entry_cents": 75,
@@ -9108,7 +9112,7 @@
           "sl_require_reversal": false,
           "fair_giveback": false,
           "exit_mode": "reversal",
-          "htf_gate": "1h",
+          "htf_gate": "off",
           "require_vwap_side": false
         }
       }
@@ -10536,30 +10540,6 @@
         }
       ],
       "checks": [
-        {
-          "t": "2026-12-02T21:46:06Z",
-          "t_pt": "Dec 2, 2026, 1:46 PM PT",
-          "ticker": "KXBTC15M-26DEC021700-00",
-          "close_time": "2026-12-02T22:00:00Z",
-          "close_time_pt": "Dec 2, 2026, 2:00 PM PT",
-          "window_label": "1:45 PM \u2013 2:00 PM PT",
-          "action": "WAIT",
-          "label": "WAIT \u2014 No tradable ask",
-          "reason": "Neither Yes nor No is in Version 1\u2019s 35\u00a2\u201368\u00a2 buy band, so it stands aside.",
-          "reason_full": "Neither Yes nor No is in Version 1\u2019s 35\u00a2\u201368\u00a2 buy band, so it stands aside.",
-          "btc_price": 58959.86,
-          "strike": 59123.99,
-          "yes_ask": 0.22,
-          "no_ask": 0.79,
-          "side": null,
-          "ask": null,
-          "contracts": null,
-          "entry_price": null,
-          "cash": 73.17,
-          "book_id": "v1",
-          "book_label": "Version 1.2",
-          "open_count": 0
-        },
         {
           "t": "2026-12-02T21:51:04Z",
           "t_pt": "Dec 2, 2026, 1:51 PM PT",
@@ -12455,6 +12435,30 @@
           "book_id": "v1",
           "book_label": "Version 1.2",
           "open_count": 0
+        },
+        {
+          "t": "2026-12-03T09:15:07Z",
+          "t_pt": "Dec 3, 2026, 1:15 AM PT",
+          "ticker": null,
+          "close_time": null,
+          "close_time_pt": null,
+          "window_label": null,
+          "action": "WAIT",
+          "label": "WAIT \u2014 No tradable ask",
+          "reason": "Neither Yes nor No is in Version 1\u2019s 35\u00a2\u201368\u00a2 buy band, so it stands aside.",
+          "reason_full": "Neither Yes nor No is in Version 1\u2019s 35\u00a2\u201368\u00a2 buy band, so it stands aside.",
+          "btc_price": 55820.17,
+          "strike": null,
+          "yes_ask": null,
+          "no_ask": null,
+          "side": null,
+          "ask": null,
+          "contracts": null,
+          "entry_price": null,
+          "cash": 79.95,
+          "book_id": "v1",
+          "book_label": "Version 1.2",
+          "open_count": 0
         }
       ],
       "equity": 79.95,
@@ -12491,14 +12495,14 @@
         "Settled NO on KXBTC15M-26DEC021845-45: Settled YES at BTC 58947.75 vs strike 58946.98. PnL -5.61"
       ],
       "net_pnl": -20.05,
-      "updated_at": "2026-12-03T07:24:00Z",
-      "updated_at_pt": "Dec 2, 2026, 11:24 PM PT"
+      "updated_at": "2026-12-03T09:15:07Z",
+      "updated_at_pt": "Dec 3, 2026, 1:15 AM PT"
     },
     "v2": {
       "id": "v2",
       "name": "Strict + Fair-Value Edge",
       "short_name": "Version 2.2",
-      "badge": "STRICT + FAIR VALUE \u00b7 v17",
+      "badge": "STRICT + FAIR VALUE \u00b7 v18",
       "starting_balance": 100.0,
       "cash": 135.25,
       "stake": 4.0,
@@ -13501,30 +13505,6 @@
         }
       ],
       "checks": [
-        {
-          "t": "2026-12-02T21:46:06Z",
-          "t_pt": "Dec 2, 2026, 1:46 PM PT",
-          "ticker": "KXBTC15M-26DEC021700-00",
-          "close_time": "2026-12-02T22:00:00Z",
-          "close_time_pt": "Dec 2, 2026, 2:00 PM PT",
-          "window_label": "1:45 PM \u2013 2:00 PM PT",
-          "action": "WAIT",
-          "label": "WAIT \u2014 No Trade",
-          "reason": "Choppy / no clean edge: price is below the strike, but the 1-minute trend/momentum is not cleanly bearish (RSI 24 is oversold / stretched); Yes ask 22\u00a2.",
-          "reason_full": "Choppy / no clean edge: price is below the strike, but the 1-minute trend/momentum is not cleanly bearish (RSI 24 is oversold / stretched); Yes ask 22\u00a2.",
-          "btc_price": 58959.86,
-          "strike": 59123.99,
-          "yes_ask": 0.22,
-          "no_ask": 0.79,
-          "side": null,
-          "ask": null,
-          "contracts": null,
-          "entry_price": null,
-          "cash": 127.63,
-          "book_id": "v2",
-          "book_label": "Version 2.2",
-          "open_count": 0
-        },
         {
           "t": "2026-12-02T21:51:04Z",
           "t_pt": "Dec 2, 2026, 1:51 PM PT",
@@ -15420,6 +15400,30 @@
           "book_id": "v2",
           "book_label": "Version 2.2",
           "open_count": 0
+        },
+        {
+          "t": "2026-12-03T09:15:07Z",
+          "t_pt": "Dec 3, 2026, 1:15 AM PT",
+          "ticker": null,
+          "close_time": null,
+          "close_time_pt": null,
+          "window_label": null,
+          "action": "WAIT",
+          "label": "WAIT \u2014 No Trade",
+          "reason": "The contract strike is not posted yet.",
+          "reason_full": "The contract strike is not posted yet.",
+          "btc_price": 55820.17,
+          "strike": null,
+          "yes_ask": null,
+          "no_ask": null,
+          "side": null,
+          "ask": null,
+          "contracts": null,
+          "entry_price": null,
+          "cash": 135.25,
+          "book_id": "v2",
+          "book_label": "Version 2.2",
+          "open_count": 0
         }
       ],
       "equity": 135.25,
@@ -15435,8 +15439,8 @@
       "created_at": "2026-11-29T11:35:26Z",
       "events": [],
       "net_pnl": 35.25,
-      "updated_at": "2026-12-03T07:24:00Z",
-      "updated_at_pt": "Dec 2, 2026, 11:24 PM PT"
+      "updated_at": "2026-12-03T09:15:07Z",
+      "updated_at_pt": "Dec 3, 2026, 1:15 AM PT"
     },
     "leader": "v2",
     "leader_label": "Version 2 ahead",
@@ -15455,15 +15459,15 @@
       "v2": {
         "action": "WAIT",
         "label": "WAIT \u2014 No Trade",
-        "reason": "Choppy / no clean edge: price is below the strike, but the 1-minute trend/momentum is not cleanly bearish (MACD histogram is still positive); Yes ask 3\u00a2.",
+        "reason": "The contract strike is not posted yet.",
         "side": null,
         "ask": null,
         "strength": null,
         "base_stake": null
       }
     },
-    "updated_at": "2026-12-03T07:24:00Z",
-    "updated_at_pt": "Dec 2, 2026, 11:24 PM PT"
+    "updated_at": "2026-12-03T09:15:07Z",
+    "updated_at_pt": "Dec 3, 2026, 1:15 AM PT"
   },
   "race_archive": [
     {
