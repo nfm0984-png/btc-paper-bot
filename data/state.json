@@ -9574,11 +9574,16 @@
       "t": 1796332537,
       "t_pt": "Dec 3, 2026, 1:15 PM PT",
       "equity": 155.39
+    },
+    {
+      "t": 1796332836,
+      "t_pt": "Dec 3, 2026, 1:20 PM PT",
+      "equity": 155.39
     }
   ],
   "created_at": "2026-11-26T18:33:31Z",
-  "updated_at": "2026-12-03T21:15:37Z",
-  "updated_at_pt": "Dec 3, 2026, 1:15 PM PT",
+  "updated_at": "2026-12-03T21:20:36Z",
+  "updated_at_pt": "Dec 3, 2026, 1:20 PM PT",
   "session": {
     "starting_balance": 40.0,
     "stake": 5.0,
@@ -14619,30 +14624,6 @@
       ],
       "checks": [
         {
-          "t": "2026-12-03T12:02:32Z",
-          "t_pt": "Dec 3, 2026, 4:02 AM PT",
-          "ticker": "KXBTC15M-26DEC030715-15",
-          "close_time": "2026-12-03T12:15:00Z",
-          "close_time_pt": "Dec 3, 2026, 4:15 AM PT",
-          "window_label": "4:00 AM \u2013 4:15 AM PT",
-          "action": "WAIT",
-          "label": "WAIT \u2014 Too close to strike",
-          "reason": "BTC $-17.90 vs the $52,394.58 strike. That\u2019s inside a $30 band, so settlement could still flip either way.",
-          "reason_full": "BTC $-17.90 vs the $52,394.58 strike. That\u2019s inside a $30 band, so settlement could still flip either way.",
-          "btc_price": 52376.68,
-          "strike": 52394.58,
-          "yes_ask": 0.39,
-          "no_ask": 0.62,
-          "side": null,
-          "ask": null,
-          "contracts": null,
-          "entry_price": null,
-          "cash": 135.25,
-          "book_id": "v2",
-          "book_label": "Version 2.2",
-          "open_count": 0
-        },
-        {
           "t": "2026-12-03T12:07:32Z",
           "t_pt": "Dec 3, 2026, 4:07 AM PT",
           "ticker": "KXBTC15M-26DEC030715-15",
@@ -16537,6 +16518,30 @@
           "book_id": "v2",
           "book_label": "Version 2.2",
           "open_count": 0
+        },
+        {
+          "t": "2026-12-03T21:20:36Z",
+          "t_pt": "Dec 3, 2026, 1:20 PM PT",
+          "ticker": "KXBTC15M-26DEC031630-30",
+          "close_time": "2026-12-03T21:30:00Z",
+          "close_time_pt": "Dec 3, 2026, 1:30 PM PT",
+          "window_label": "1:15 PM \u2013 1:30 PM PT",
+          "action": "WAIT",
+          "label": "WAIT \u2014 No Trade",
+          "reason": "Choppy / no clean edge: price is above the strike, but the 1-minute trend/momentum is not cleanly bullish (RSI 77 looks overheated); Yes ask 97\u00a2.",
+          "reason_full": "Choppy / no clean edge: price is above the strike, but the 1-minute trend/momentum is not cleanly bullish (RSI 77 looks overheated); Yes ask 97\u00a2.",
+          "btc_price": 53735.77,
+          "strike": 52025.67,
+          "yes_ask": 0.971,
+          "no_ask": 0.03,
+          "side": null,
+          "ask": null,
+          "contracts": null,
+          "entry_price": null,
+          "cash": 161.29,
+          "book_id": "v2",
+          "book_label": "Version 2.2",
+          "open_count": 0
         }
       ],
       "equity": 161.29,
@@ -16552,8 +16557,8 @@
       "created_at": "2026-11-29T11:35:26Z",
       "events": [],
       "net_pnl": 61.29,
-      "updated_at": "2026-12-03T21:15:37Z",
-      "updated_at_pt": "Dec 3, 2026, 1:15 PM PT"
+      "updated_at": "2026-12-03T21:20:36Z",
+      "updated_at_pt": "Dec 3, 2026, 1:20 PM PT"
     },
     "leader": "v2",
     "leader_label": "Version 2 ahead",
@@ -16572,16 +16577,16 @@
       },
       "v2": {
         "action": "WAIT",
-        "label": "WAIT \u2014 Too close to strike",
-        "reason": "BTC +$17.85 vs the $52,025.67 strike. That\u2019s inside a $30 band, so settlement could still flip either way.",
+        "label": "WAIT \u2014 No Trade",
+        "reason": "Choppy / no clean edge: price is above the strike, but the 1-minute trend/momentum is not cleanly bullish (RSI 77 looks overheated); Yes ask 97\u00a2.",
         "side": null,
         "ask": null,
         "strength": null,
         "base_stake": null
       }
     },
-    "updated_at": "2026-12-03T21:15:37Z",
-    "updated_at_pt": "Dec 3, 2026, 1:15 PM PT"
+    "updated_at": "2026-12-03T21:20:36Z",
+    "updated_at_pt": "Dec 3, 2026, 1:20 PM PT"
   },
   "race_archive": [
     {
