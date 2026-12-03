@@ -9509,11 +9509,16 @@
       "t": 1796328880,
       "t_pt": "Dec 3, 2026, 12:14 PM PT",
       "equity": 155.39
+    },
+    {
+      "t": 1796329180,
+      "t_pt": "Dec 3, 2026, 12:19 PM PT",
+      "equity": 155.39
     }
   ],
   "created_at": "2026-11-26T18:33:31Z",
-  "updated_at": "2026-12-03T20:14:40Z",
-  "updated_at_pt": "Dec 3, 2026, 12:14 PM PT",
+  "updated_at": "2026-12-03T20:19:40Z",
+  "updated_at_pt": "Dec 3, 2026, 12:19 PM PT",
   "session": {
     "starting_balance": 40.0,
     "stake": 5.0,
@@ -14554,30 +14559,6 @@
       ],
       "checks": [
         {
-          "t": "2026-12-03T09:55:07Z",
-          "t_pt": "Dec 3, 2026, 1:55 AM PT",
-          "ticker": null,
-          "close_time": null,
-          "close_time_pt": null,
-          "window_label": null,
-          "action": "WAIT",
-          "label": "WAIT \u2014 No Trade",
-          "reason": "The contract strike is not posted yet.",
-          "reason_full": "The contract strike is not posted yet.",
-          "btc_price": 52702.63,
-          "strike": null,
-          "yes_ask": null,
-          "no_ask": null,
-          "side": null,
-          "ask": null,
-          "contracts": null,
-          "entry_price": null,
-          "cash": 135.25,
-          "book_id": "v2",
-          "book_label": "Version 2.2",
-          "open_count": 0
-        },
-        {
           "t": "2026-12-03T10:00:06Z",
           "t_pt": "Dec 3, 2026, 2:00 AM PT",
           "ticker": null,
@@ -16472,6 +16453,30 @@
           "book_id": "v2",
           "book_label": "Version 2.2",
           "open_count": 0
+        },
+        {
+          "t": "2026-12-03T20:19:40Z",
+          "t_pt": "Dec 3, 2026, 12:19 PM PT",
+          "ticker": "KXBTC15M-26DEC031530-30",
+          "close_time": "2026-12-03T20:30:00Z",
+          "close_time_pt": "Dec 3, 2026, 12:30 PM PT",
+          "window_label": "12:15 PM \u2013 12:30 PM PT",
+          "action": "WAIT",
+          "label": "WAIT \u2014 No Trade",
+          "reason": "Choppy / no clean edge: price is below the strike, but the 1-minute trend/momentum is not cleanly bearish (EMA 9 is still above EMA 21; price is still above the 50-period EMA; M\u2026",
+          "reason_full": "Choppy / no clean edge: price is below the strike, but the 1-minute trend/momentum is not cleanly bearish (EMA 9 is still above EMA 21; price is still above the 50-period EMA; M\u2026",
+          "btc_price": 52415.01,
+          "strike": 53030.17,
+          "yes_ask": 0.21,
+          "no_ask": 0.8,
+          "side": null,
+          "ask": null,
+          "contracts": null,
+          "entry_price": null,
+          "cash": 161.29,
+          "book_id": "v2",
+          "book_label": "Version 2.2",
+          "open_count": 0
         }
       ],
       "equity": 161.29,
@@ -16487,8 +16492,8 @@
       "created_at": "2026-11-29T11:35:26Z",
       "events": [],
       "net_pnl": 61.29,
-      "updated_at": "2026-12-03T20:14:40Z",
-      "updated_at_pt": "Dec 3, 2026, 12:14 PM PT"
+      "updated_at": "2026-12-03T20:19:40Z",
+      "updated_at_pt": "Dec 3, 2026, 12:19 PM PT"
     },
     "leader": "v2",
     "leader_label": "Version 2 ahead",
@@ -16507,16 +16512,16 @@
       },
       "v2": {
         "action": "WAIT",
-        "label": "WAIT \u2014 Too close to expiry",
-        "reason": "Only 0:20 left in this window. The bot stands aside under 2 minutes.",
+        "label": "WAIT \u2014 No Trade",
+        "reason": "Choppy / no clean edge: price is below the strike, but the 1-minute trend/momentum is not cleanly bearish (EMA 9 is still above EMA 21; price is still above the 50-period EMA; M\u2026",
         "side": null,
         "ask": null,
         "strength": null,
         "base_stake": null
       }
     },
-    "updated_at": "2026-12-03T20:14:40Z",
-    "updated_at_pt": "Dec 3, 2026, 12:14 PM PT"
+    "updated_at": "2026-12-03T20:19:40Z",
+    "updated_at_pt": "Dec 3, 2026, 12:19 PM PT"
   },
   "race_archive": [
     {
