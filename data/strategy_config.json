@@ -70,8 +70,8 @@
     "val_windows": 399,
     "promoted_from": 23,
     "candidate": "max_chop_0.80",
-    "metrics_updated_at": "2026-12-04T22:54:02Z",
-    "metrics_updated_at_pt": "Dec 4, 2026, 2:54 PM PT"
+    "metrics_updated_at": "2026-12-04T23:54:30Z",
+    "metrics_updated_at_pt": "Dec 4, 2026, 3:54 PM PT"
   },
   "plain_english": "Buys Yes/No when the 1-minute trend is clean, BTC is at least $30 from the strike, the ask is 35\u201365\u00a2, and 2\u201315 minutes remain in the window. Requires the 50-period EMA to agree. Requires the 15-minute trend to agree. Also skips choppy tapes (chop ratio above 0.80). Holds every ticket to official Kalshi settlement (no early exits).",
   "last_promoted_at": "2026-12-04T16:06:31Z",
@@ -721,14 +721,14 @@
     },
     "metrics": {
       "overall": {
-        "trade_count": 154,
-        "wins": 114,
+        "trade_count": 155,
+        "wins": 115,
         "losses": 40,
-        "win_rate": 74.0,
-        "net_pnl": 231.67,
-        "profit_factor": 1.837,
+        "win_rate": 74.2,
+        "net_pnl": 236.26,
+        "profit_factor": 1.854,
         "max_drawdown_pct": 22.13,
-        "ending_equity": 331.67
+        "ending_equity": 336.26
       },
       "train": {
         "trade_count": 91,
@@ -741,14 +741,14 @@
         "ending_equity": 175.78
       },
       "val": {
-        "trade_count": 63,
-        "wins": 51,
+        "trade_count": 64,
+        "wins": 52,
         "losses": 12,
-        "win_rate": 81.0,
-        "net_pnl": 155.89,
-        "profit_factor": 2.879,
+        "win_rate": 81.2,
+        "net_pnl": 160.48,
+        "profit_factor": 2.934,
         "max_drawdown_pct": 7.68,
-        "ending_equity": 255.89
+        "ending_equity": 260.48
       },
       "train_windows": 929,
       "val_windows": 399
@@ -757,7 +757,7 @@
     "rules": "Buys the side BTC is on (Yes above the strike, No below) when BTC is at least $25 from the strike, the ask is 35\u201365\u00a2, and 2+ minutes remain. Scores the 1m EMA 9/21/50, MACD, RSI and the 5-minute trend to pick its conviction. The 5-minute trend must confirm. The 1-hour trend must not point against the side. At most 1 ticket per 15-minute window and never the opposite side of a held ticket. Holds every ticket to official Kalshi settlement (no early exits).",
     "last_promoted_at": "2026-12-04T17:08:21Z",
     "last_promoted_at_pt": "Dec 4, 2026, 9:08 AM PT",
-    "metrics_updated_at": "2026-12-04T22:54:02Z",
-    "metrics_updated_at_pt": "Dec 4, 2026, 2:54 PM PT"
+    "metrics_updated_at": "2026-12-04T23:54:30Z",
+    "metrics_updated_at_pt": "Dec 4, 2026, 3:54 PM PT"
   }
 }
