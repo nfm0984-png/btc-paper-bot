@@ -9869,11 +9869,16 @@
       "t": 1796353804,
       "t_pt": "Dec 3, 2026, 7:10 PM PT",
       "equity": 166.65
+    },
+    {
+      "t": 1796356606,
+      "t_pt": "Dec 3, 2026, 7:56 PM PT",
+      "equity": 166.65
     }
   ],
   "created_at": "2026-11-26T18:33:31Z",
-  "updated_at": "2026-12-04T03:10:04Z",
-  "updated_at_pt": "Dec 3, 2026, 7:10 PM PT",
+  "updated_at": "2026-12-04T03:56:46Z",
+  "updated_at_pt": "Dec 3, 2026, 7:56 PM PT",
   "session": {
     "starting_balance": 40.0,
     "stake": 5.0,
@@ -10027,7 +10032,7 @@
           "no opposite-side buys"
         ],
         "exit": "hold to settlement",
-        "rules": "Buys the side BTC is on (Yes above the strike, No below) when BTC is at least $25 from the strike, the ask is 35\u201365\u00a2, and 2+ minutes remain. Scores the 1m EMA 9/21/50, MACD, RSI and the 5-minute trend to pick its conviction. The 5-minute trend must confirm. The 1-hour trend must not point against the side. At most 1 ticket per 15-minute window and never the opposite side of a held ticket. Holds every ticket to official Kalshi settlement (no early exits).",
+        "rules": "Buys the side BTC is on (Yes above the strike, No below) when BTC is at least $25 from the strike, the ask is 35\u201365\u00a2, and 2+ minutes remain. Scores the 1m EMA 9/21/50, MACD, RSI and the 5-minute trend to pick its conviction. The 5-minute trend must confirm. The 1-hour trend must not point against the side. At least 3 of 6 chart checks must line up. At most 1 ticket per 15-minute window and never the opposite side of a held ticket. Holds every ticket to official Kalshi settlement (no early exits).",
         "params": {
           "min_ask_cents": 35,
           "max_ask_cents": 65,
@@ -10041,7 +10046,7 @@
           "max_chop_ratio": 1.0,
           "min_volatility_usd": 0.0,
           "require_vwap_side": false,
-          "min_aligns": 0,
+          "min_aligns": 3,
           "skip_lo_cents": 0,
           "skip_hi_cents": 0,
           "exit_mode": "hold"
@@ -10054,11 +10059,10 @@
           "multi-TF consensus",
           "$30+ strike gap",
           "35\u201365\u00a2 ask",
-          "fair edge \u2265 1\u00a2",
           "max 1/window"
         ],
         "exit": "hold to settlement",
-        "rules": "Buys Yes/No when the 1-minute trend is clean, BTC is at least $30 from the strike, the ask is 35\u201365\u00a2, and 2\u201315 minutes remain in the window. Requires the 50-period EMA to agree. Requires a multi-timeframe consensus (at least two of the 5-minute, 15-minute, and 1-hour charts agreeing). Only buys when the spot-derived fair probability beats the ask by at least 1\u00a2 of edge. No extra chop filter. Holds every ticket to official Kalshi settlement (no early exits).",
+        "rules": "Buys Yes/No when the 1-minute trend is clean, BTC is at least $30 from the strike, the ask is 35\u201365\u00a2, and 2\u201315 minutes remain in the window. Requires the 50-period EMA to agree. Requires a multi-timeframe consensus (at least two of the 5-minute, 15-minute, and 1-hour charts agreeing). No extra chop filter. Holds every ticket to official Kalshi settlement (no early exits).",
         "params": {
           "min_entry_cents": 35,
           "max_entry_cents": 65,
@@ -10077,7 +10081,7 @@
           "chart_mode": "mtf",
           "require_15m_align": false,
           "require_1h_align": false,
-          "min_fair_edge": 0.01,
+          "min_fair_edge": 0.0,
           "max_spread_cents": 20.0,
           "enable_early_exits": false,
           "tp_bid": 0.8,
@@ -13718,7 +13722,7 @@
       "id": "v2",
       "name": "Strict + Fair-Value Edge",
       "short_name": "Version 2.2",
-      "badge": "STRICT + FAIR VALUE \u00b7 v21",
+      "badge": "STRICT + FAIR VALUE \u00b7 v22",
       "starting_balance": 100.0,
       "cash": 172.55,
       "stake": 4.0,
@@ -15009,30 +15013,6 @@
         }
       ],
       "checks": [
-        {
-          "t": "2026-12-03T17:44:31Z",
-          "t_pt": "Dec 3, 2026, 9:44 AM PT",
-          "ticker": "KXBTC15M-26DEC031245-45",
-          "close_time": "2026-12-03T17:45:00Z",
-          "close_time_pt": "Dec 3, 2026, 9:45 AM PT",
-          "window_label": "9:30 AM \u2013 9:45 AM PT",
-          "action": "HOLD",
-          "label": "HOLD NO",
-          "reason": "Holding NO from 57\u00a2; live bid 100\u00a2. No exit trigger yet \u2014 still watching until settlement or a flip.",
-          "reason_full": "Holding NO from 57\u00a2; live bid 100\u00a2. No exit trigger yet \u2014 still watching until settlement or a flip.",
-          "btc_price": 53141.21,
-          "strike": 53412.28,
-          "yes_ask": 0.001,
-          "no_ask": 1.0,
-          "side": "no",
-          "ask": null,
-          "contracts": 7,
-          "entry_price": 0.57,
-          "cash": 143.21,
-          "book_id": "v2",
-          "book_label": "Version 2.2",
-          "open_count": 1
-        },
         {
           "t": "2026-12-03T17:49:31Z",
           "t_pt": "Dec 3, 2026, 9:49 AM PT",
@@ -16928,6 +16908,30 @@
           "book_id": "v2",
           "book_label": "Version 2.2",
           "open_count": 0
+        },
+        {
+          "t": "2026-12-04T03:56:46Z",
+          "t_pt": "Dec 3, 2026, 7:56 PM PT",
+          "ticker": "KXBTC15M-26DEC032300-00",
+          "close_time": "2026-12-04T04:00:00Z",
+          "close_time_pt": "Dec 3, 2026, 8:00 PM PT",
+          "window_label": "7:45 PM \u2013 8:00 PM PT",
+          "action": "WAIT",
+          "label": "WAIT \u2014 No Edge",
+          "reason": "79 strike, but No is already 99\u00a2 \u2014 too expensive (bot only buys 35\u00a2\u201365\u00a2).",
+          "reason_full": "79 strike, but No is already 99\u00a2 \u2014 too expensive (bot only buys 35\u00a2\u201365\u00a2).",
+          "btc_price": 52086.72,
+          "strike": 52383.79,
+          "yes_ask": 0.008,
+          "no_ask": 0.993,
+          "side": null,
+          "ask": null,
+          "contracts": null,
+          "entry_price": null,
+          "cash": 172.55,
+          "book_id": "v2",
+          "book_label": "Version 2.2",
+          "open_count": 0
         }
       ],
       "equity": 172.55,
@@ -16943,8 +16947,8 @@
       "created_at": "2026-11-29T11:35:26Z",
       "events": [],
       "net_pnl": 72.55,
-      "updated_at": "2026-12-04T03:10:04Z",
-      "updated_at_pt": "Dec 3, 2026, 7:10 PM PT"
+      "updated_at": "2026-12-04T03:56:46Z",
+      "updated_at_pt": "Dec 3, 2026, 7:56 PM PT"
     },
     "leader": "v2",
     "leader_label": "Version 2 ahead",
@@ -16963,16 +16967,16 @@
       },
       "v2": {
         "action": "WAIT",
-        "label": "WAIT \u2014 No Trade",
-        "reason": "Choppy / no clean edge: price is above the strike, but the 1-minute trend/momentum is not cleanly bullish (RSI 55 is short of the 55 momentum mark); Yes ask 89\u00a2.",
+        "label": "WAIT \u2014 No Edge",
+        "reason": "79 strike, but No is already 99\u00a2 \u2014 too expensive (bot only buys 35\u00a2\u201365\u00a2).",
         "side": null,
         "ask": null,
         "strength": null,
         "base_stake": null
       }
     },
-    "updated_at": "2026-12-04T03:10:04Z",
-    "updated_at_pt": "Dec 3, 2026, 7:10 PM PT"
+    "updated_at": "2026-12-04T03:56:46Z",
+    "updated_at_pt": "Dec 3, 2026, 7:56 PM PT"
   },
   "race_archive": [
     {
