@@ -11189,11 +11189,16 @@
       "t": 1796417052,
       "t_pt": "Dec 4, 2026, 12:44 PM PT",
       "equity": 191.04
+    },
+    {
+      "t": 1796417352,
+      "t_pt": "Dec 4, 2026, 12:49 PM PT",
+      "equity": 191.04
     }
   ],
   "created_at": "2026-11-26T18:33:31Z",
-  "updated_at": "2026-12-04T20:44:12Z",
-  "updated_at_pt": "Dec 4, 2026, 12:44 PM PT",
+  "updated_at": "2026-12-04T20:49:12Z",
+  "updated_at_pt": "Dec 4, 2026, 12:49 PM PT",
   "session": {
     "starting_balance": 40.0,
     "stake": 5.0,
@@ -16682,30 +16687,6 @@
       ],
       "checks": [
         {
-          "t": "2026-12-04T14:25:06Z",
-          "t_pt": "Dec 4, 2026, 6:25 AM PT",
-          "ticker": "KXBTC15M-26DEC040930-30",
-          "close_time": "2026-12-04T14:30:00Z",
-          "close_time_pt": "Dec 4, 2026, 6:30 AM PT",
-          "window_label": "6:15 AM \u2013 6:30 AM PT",
-          "action": "WAIT",
-          "label": "WAIT \u2014 No Trade",
-          "reason": "Choppy / no clean edge: price is below the strike, but the 1-minute trend/momentum is not cleanly bearish (MACD histogram is still positive; RSI 48 is not in the bearish 25\u201348 b\u2026",
-          "reason_full": "Choppy / no clean edge: price is below the strike, but the 1-minute trend/momentum is not cleanly bearish (MACD histogram is still positive; RSI 48 is not in the bearish 25\u201348 b\u2026",
-          "btc_price": 51823.41,
-          "strike": 51883.83,
-          "yes_ask": 0.55,
-          "no_ask": 0.46,
-          "side": null,
-          "ask": null,
-          "contracts": null,
-          "entry_price": null,
-          "cash": 180.96,
-          "book_id": "v2",
-          "book_label": "Version 2.2",
-          "open_count": 0
-        },
-        {
           "t": "2026-12-04T14:30:06Z",
           "t_pt": "Dec 4, 2026, 6:30 AM PT",
           "ticker": null,
@@ -18600,6 +18581,30 @@
           "book_id": "v2",
           "book_label": "Version 2.2",
           "open_count": 0
+        },
+        {
+          "t": "2026-12-04T20:49:12Z",
+          "t_pt": "Dec 4, 2026, 12:49 PM PT",
+          "ticker": "KXBTC15M-26DEC041600-00",
+          "close_time": "2026-12-04T21:00:00Z",
+          "close_time_pt": "Dec 4, 2026, 1:00 PM PT",
+          "window_label": "12:45 PM \u2013 1:00 PM PT",
+          "action": "WAIT",
+          "label": "WAIT \u2014 Too choppy",
+          "reason": "The last 15 minutes were choppy (chop 1.00 vs a 0.80 cap) \u2014 the bot stands aside.",
+          "reason_full": "The last 15 minutes were choppy (chop 1.00 vs a 0.80 cap) \u2014 the bot stands aside.",
+          "btc_price": 48253.67,
+          "strike": 48105.8,
+          "yes_ask": 0.58,
+          "no_ask": 0.43,
+          "side": null,
+          "ask": null,
+          "contracts": null,
+          "entry_price": null,
+          "cash": 196.94,
+          "book_id": "v2",
+          "book_label": "Version 2.2",
+          "open_count": 0
         }
       ],
       "equity": 196.94,
@@ -18615,8 +18620,8 @@
       "created_at": "2026-11-29T11:35:26Z",
       "events": [],
       "net_pnl": 96.94,
-      "updated_at": "2026-12-04T20:44:12Z",
-      "updated_at_pt": "Dec 4, 2026, 12:44 PM PT"
+      "updated_at": "2026-12-04T20:49:12Z",
+      "updated_at_pt": "Dec 4, 2026, 12:49 PM PT"
     },
     "leader": "v2",
     "leader_label": "Version 2 ahead",
@@ -18635,16 +18640,16 @@
       },
       "v2": {
         "action": "WAIT",
-        "label": "WAIT \u2014 Too close to expiry",
-        "reason": "Only 0:48 left in this window. The bot stands aside under 2 minutes.",
+        "label": "WAIT \u2014 Too choppy",
+        "reason": "The last 15 minutes were choppy (chop 1.00 vs a 0.80 cap) \u2014 the bot stands aside.",
         "side": null,
         "ask": null,
         "strength": null,
         "base_stake": null
       }
     },
-    "updated_at": "2026-12-04T20:44:12Z",
-    "updated_at_pt": "Dec 4, 2026, 12:44 PM PT"
+    "updated_at": "2026-12-04T20:49:12Z",
+    "updated_at_pt": "Dec 4, 2026, 12:49 PM PT"
   },
   "race_archive": [
     {
