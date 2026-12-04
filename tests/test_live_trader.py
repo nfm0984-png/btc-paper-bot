@@ -75,8 +75,8 @@ class TestLive(Base):
         self.assertEqual(c["action"], "WOULD_BUY")
         self.assertEqual(c["order"]["side"], "bid")
         self.assertEqual(c["order"]["time_in_force"], "immediate_or_cancel")
-        self.assertGreaterEqual(c["total"], 3.0 - 1e-9)   # rounded up to at least the $3 stake
-        self.assertLess(c["total"], 3.0 + 1.0)            # at most one extra contract past the stake
+        self.assertGreaterEqual(c["total"], 4.0 - 1e-9)   # rounded up to at least the $4 stake
+        self.assertLess(c["total"], 4.0 + 1.0)            # at most one extra contract past the stake
 
     def test_ledger_is_encrypted(self):
         with self.fake():
@@ -172,7 +172,7 @@ class TestLive(Base):
 
     def test_sizing_bounds(self):
         for p in (0.06, 0.2, 0.35, 0.5, 0.72, 0.9):
-            for tier in (3.0, 6.0):
+            for tier in (4.0, 6.0):
                 s = L.size(p, tier)
                 if s:
                     self.assertGreaterEqual(s[1], 3.0 - 1e-9)
@@ -223,11 +223,11 @@ class TestFillsAndLedger(Base):
         self.assertEqual(o["time_in_force"], "immediate_or_cancel")
         n = int(o["count"])
         worst = round(n * 0.64 + L.taker_fee(n, 0.64), 2)
-        self.assertGreaterEqual(worst, 3.0 - 1e-9)                # rounded up to at least the $3 stake at the NEW limit
-        self.assertEqual(L.size_at_limit(0.64, 3.0)[0], n)
-        self.assertEqual(n, 5)                                    # 4 would cost $2.63 at the limit -> under the stake
+        self.assertGreaterEqual(worst, 4.0 - 1e-9)                # rounded up to at least the $4 stake at the NEW limit
+        self.assertEqual(L.size_at_limit(0.64, 4.0)[0], n)
+        self.assertEqual(n, 7)                                    # 6 would cost under $4 at the limit -> under the stake
         # one fewer contract must still be under the stake
-        self.assertLess(round(4 * 0.64 + L.taker_fee(4, 0.64), 2), 3.0)
+        self.assertLess(round(6 * 0.64 + L.taker_fee(6, 0.64), 2), 4.0)
 
     def test_limit_cap_99c_and_big_tier(self):
         self.assertEqual(L.limit_price(0.95), 0.97)
@@ -235,7 +235,7 @@ class TestFillsAndLedger(Base):
         self.assertEqual(L.limit_price(0.99), 0.99)
         for px in (0.35, 0.5, 0.62, 0.75, 0.93):
             lp = L.limit_price(px)
-            for tier in (3.0, 6.0):
+            for tier in (4.0, 6.0):
                 s = L.size_at_limit(lp, tier)
                 if s:
                     self.assertGreaterEqual(s[1], tier - 1e-9)    # at least the stake
@@ -278,8 +278,8 @@ class TestFillsAndLedger(Base):
         self.assertEqual(t["status"], "sent")
         self.assertGreater(t["fill_count"], 0)
         self.assertEqual(st["checks"][-1]["action"], "BUY")
-        self.assertGreaterEqual(t["planned_total"], 3.0 - 1e-9)  # rounded up to at least the $3 stake
-        self.assertLess(t["planned_total"], 3.0 + 1.0)
+        self.assertGreaterEqual(t["planned_total"], 4.0 - 1e-9)  # rounded up to at least the $4 stake
+        self.assertLess(t["planned_total"], 4.0 + 1.0)
 
     def test_stripped_ledger_reload_does_not_break_sync(self):
         """Regression: a stripped ledger (no settlements/fills) used to raise KeyError in sync_account every tick."""
@@ -329,7 +329,7 @@ class TestFillsAndLedger(Base):
         self.assertNotIn("live_trader", src)
         self.assertNotIn("FILL_TOLERANCE", src)
         self.assertEqual(L.FILL_TOLERANCE, 0.02)
-        self.assertEqual((L.BANKROLL_START, L.STAKE_SMALL, L.STAKE_BIG, L.DAILY_LOSS_STOP), (50.0, 3.0, 6.0, 10.0))
+        self.assertEqual((L.BANKROLL_START, L.STAKE_SMALL, L.STAKE_BIG, L.DAILY_LOSS_STOP), (50.0, 4.0, 6.0, 10.0))
 
     def test_display_baseline_does_not_change_trading_cap(self):
         """Reset of the 'Since live start' baseline is display-only; the $50 cap and other limits stay put."""
@@ -341,7 +341,7 @@ class TestFillsAndLedger(Base):
         self.assertEqual(st["totals"]["bankroll"], 50.0)          # trading cap equals the $50 display baseline at $0 bot P&L
         self.assertEqual(st["limits"]["bankroll_start"], 50.0)
         self.assertEqual(st["limits"]["daily_loss_stop"], 10.0)
-        self.assertEqual(st["limits"]["stake_small"], 3.0)
+        self.assertEqual(st["limits"]["stake_small"], 4.0)
         self.assertEqual(st["limits"]["stake_big"], 6.0)
         self.assertEqual(st["limits"]["fill_tolerance"], 0.02)
         pub = L._read_enc(L.LIVE_PATH)

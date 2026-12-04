@@ -80,7 +80,7 @@
     }
     html += '<div class="acct-head"><div class="card-kicker">Live trading</div><h1 class="acct-title">Kalshi BTC Account</h1></div>';
     html += '<div class="acct-mode ' + (on ? "on" : "off") + '"><b>' + (on ? "LIVE TRADING ON" : "LIVE TRADING OFF") + "</b> · " +
-      (on ? "Version 2 places real $3–$6 limit orders on its signals." : "Version 2 signals are checked and orders are built, but nothing is sent.") + "</div>";
+      (on ? "Version 2 places real $4–$6 limit orders on its signals." : "Version 2 signals are checked and orders are built, but nothing is sent.") + "</div>";
     var pot = d.crypto_pot;
     html += '<div class="stats">' +
       tile("Bot bankroll", usd(bot.bank), "bot P&amp;L " + sgn(bot.realized) + " · from $" + startBal(d).toFixed(2) + " start, " + (d.start_at_pt || LIVE_START_AT_PT_FALLBACK), cls(bot.realized)) +
@@ -91,7 +91,7 @@
       (ds.hit ? "STOPPED for today" : usd(stopUsed) + " of $" + (ds.limit || 10).toFixed(0) + " used") + '</div><div class="card-range">Bankroll ' + usd(startBal(d) + (tt.realized || 0)) +
       " · bot P&L " + sgn(tt.realized) + " · bot record " + (tt.wins || 0) + "–" + (tt.losses || 0) + " · open at risk " + usd(tt.open_risk) + '</div></div><div class="pill ' + (ds.hit || !auth.ok ? "CUT_LOSS" : "LIVE") + '">' + (ds.hit ? "Stopped" : !auth.ok ? "Not connected" : on ? "Trading allowed" : "Off") + "</div></div>" +
       '<div class="acct-bar"><span style="width:' + Math.min(100, stopUsed * 10) + '%"></span></div>' +
-      '<p class="note">Flat $3–$6 per trade (no doubling), one entry per 15-minute window, limit orders only. After $10 of BTC losses in a PT day no more bot trades until midnight PT.</p></article>';
+      '<p class="note">Flat $4–$6 per trade (no doubling), one entry per 15-minute window, limit orders only. After $10 of BTC losses in a PT day no more bot trades until midnight PT.</p></article>';
     var op = (a.open || []).filter(function (p) { return p.bot; });
     if (!op.length) {
       op = (d.trades || []).filter(function (t) { return t.status === "filled" || t.status === "partial" || t.status === "sent"; }).map(function (t) {
