@@ -418,5 +418,79 @@ class TestFillsAndLedger(Base):
         self.assertEqual(L.CRYPTO_EXCHANGE_INDEX, 2)
 
 
+    def test_early_sell_pnl(self):
+        """A manual early sale is booked at the real sale P&L, not held-to-expiry settlement."""
+        ticker = "KXBTC15M-26DEC041400-00"
+        t = {"ticker": ticker, "side": "no", "status": "filled", "signal_price": 0.53,
+             "fill_count": 8.0, "cost": 4.4, "fee": 0.14, "total": 4.54, "order_id": "bot-order",
+             "placed_at": "2026-12-04T18:47:20Z", "pt_day": "2026-12-04", "contracts": 8}
+        fills = [
+            {"ticker": ticker, "side": "no", "action": "sell", "count": 8.0, "price": 0.55,
+             "fee": 0.1386, "time": "2026-12-04T18:47:57Z", "order_id": "bot-order"},
+            {"ticker": ticker, "side": "yes", "action": "sell", "count": 8.0, "price": 0.01,
+             "fee": 0.0056, "time": "2026-12-04T18:55:46Z", "order_id": "manual-sell"},
+        ]
+        # Effective sale: 8 NO at 99¢, minus sale fee, minus bot cost 8*0.55+0.1386.
+        expected = round(8 * 0.99 - 0.0056 - (8 * 0.55 + 0.1386), 2)
+        self.assertAlmostEqual(expected, 3.38, places=2)
+        # Held to expiry on the winning side would have been $3.46; the sale is a few cents less.
+        held = round(8.0 - 4.54, 2)
+        self.assertAlmostEqual(held, 3.46, places=2)
+        L.grade_trade(t, "no", fills, NOW)
+        self.assertEqual(t["status"], "settled")
+        self.assertTrue(t["closed_early"])
+        self.assertAlmostEqual(t["pnl"], expected, places=2)
+        self.assertAlmostEqual(t["sold_price"], 0.99, places=4)
+        self.assertEqual(t["sold_count"], 8.0)
+        self.assertEqual(t["held_count"], 0.0)
+        self.assertTrue(t["won"])
+        # Real P&L still counts as a win if the market later settles against the bot's side.
+        t2 = dict(t)
+        t2.update({"status": "filled", "pnl": None, "won": None, "closed_early": None, "result": None})
+        L.grade_trade(t2, "yes", fills, NOW)
+        self.assertTrue(t2["closed_early"])
+        self.assertAlmostEqual(t2["pnl"], expected, places=2)
+        self.assertTrue(t2["won"])
+        st = {"trades": [t]}
+        tt = L.totals(st, "2026-12-04")
+        self.assertAlmostEqual(tt["realized_today"], expected, places=2)
+        self.assertEqual(tt["wins"], 1)
+        self.assertEqual(tt["losses"], 0)
+        self.assertFalse(L.daily_stopped(tt))
+        # Repair path: a trade already graded as a full hold is corrected on the next reconcile.
+        wrong = {"ticker": ticker, "side": "no", "status": "settled", "signal_price": 0.53,
+                 "fill_count": 8.0, "cost": 4.4, "fee": 0.14, "total": 4.54, "pnl": 3.46,
+                 "won": True, "result": "no", "payout": 8.0, "order_id": "bot-order",
+                 "placed_at": "2026-12-04T18:47:20Z", "pt_day": "2026-12-04",
+                 "settled_at": "2026-12-04T19:02:21Z", "contracts": 8}
+        st2 = L.new_state()
+        st2["trades"] = [wrong]
+        st2["account"] = {"fills": {"open": fills[0], "close": fills[1]}}
+        with mock.patch.object(L, "kreq", return_value=(404, None, "not_found")):
+            L.reconcile(st2, NOW)
+        fixed = st2["trades"][0]
+        self.assertTrue(fixed["closed_early"])
+        self.assertAlmostEqual(fixed["pnl"], expected, places=2)
+        self.assertEqual(fixed["settled_at"], "2026-12-04T19:02:21Z")
+
+    def test_settle_pnl_credits_matched_pairs(self):
+        """Both-side (early-close) settlements with revenue 0 still get the $1/pair payout."""
+        x = {"ticker": "KXBTC15M-26DEC041400-00", "market_result": "no",
+             "yes_count_fp": "8.00", "no_count_fp": "8.00",
+             "yes_total_cost_dollars": "0.08", "no_total_cost_dollars": "4.40",
+             "revenue_dollars": "0", "fee_cost": "0.1442"}
+        pnl, rev, cost = L.settle_pnl(x)
+        self.assertAlmostEqual(rev, 8.0, places=2)
+        self.assertAlmostEqual(cost, 4.48, places=2)
+        self.assertAlmostEqual(pnl, 3.38, places=2)
+        # One-sided loss is unchanged (no implied extra revenue).
+        loss = {"market_result": "yes", "yes_count_fp": "0", "no_count_fp": "7.00",
+                "yes_total_cost_dollars": "0", "no_total_cost_dollars": "4.13",
+                "revenue_dollars": "0", "fee_cost": "0.1186"}
+        pnl2, rev2, _ = L.settle_pnl(loss)
+        self.assertEqual(rev2, 0)
+        self.assertAlmostEqual(pnl2, -4.25, places=2)
+
+
 if __name__ == "__main__":
     unittest.main()

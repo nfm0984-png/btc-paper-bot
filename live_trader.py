@@ -344,6 +344,167 @@ def check(st, now, action, reason, extra=None):
 
 
 # ------------------------------------------------------------------ reconcile with Kalshi
+def _parse_fill(x, st=None):
+    """Normalize one Kalshi fill the same way sync_account stores it."""
+    tk = x.get("ticker") or x.get("market_ticker") or ""
+    side = (x.get("outcome_side") or x.get("side") or "").lower()
+    if side == "yes":
+        px = _f(x.get("yes_price_dollars"))
+        if px is None and x.get("yes_price") is not None:
+            cents = _f(x.get("yes_price"), 0) or 0
+            px = cents / 100.0 if cents > 1 else cents
+    else:
+        px = _f(x.get("no_price_dollars"))
+        if px is None and x.get("no_price") is not None:
+            cents = _f(x.get("no_price"), 0) or 0
+            px = cents / 100.0 if cents > 1 else cents
+    fid = x.get("fill_id") or x.get("trade_id")
+    rec = {"ticker": tk, "side": side, "action": (x.get("action") or "").lower(),
+           "count": _f(x.get("count_fp") if x.get("count_fp") is not None else x.get("count"), 0) or 0,
+           "price": px, "fee": _f(x.get("fee_cost"), 0) or 0,
+           "time": x.get("created_time") or x.get("time"), "order_id": x.get("order_id")}
+    if st is not None:
+        rec["bot"] = any(t.get("order_id") and t.get("order_id") == rec.get("order_id") for t in st.get("trades") or [])
+    return fid, rec
+
+
+def ticker_fills(st, ticker):
+    """Fills for one ticker: cached account fills, plus a read-only GET when Kalshi answers."""
+    out = {}
+    for fid, f in ((st.get("account") or {}).get("fills") or {}).items():
+        if (f.get("ticker") or "") == ticker:
+            out[str(fid)] = dict(f)
+    try:
+        raw, ok = _pages("/portfolio/fills", "fills", {"limit": 200, "ticker": ticker}, 3)
+        if ok:
+            for x in raw:
+                tk = x.get("ticker") or x.get("market_ticker") or ""
+                if tk != ticker:
+                    continue
+                fid, rec = _parse_fill(x, st)
+                if fid:
+                    out[str(fid)] = rec
+    except Exception:
+        pass
+    return list(out.values())
+
+
+def opening_cost(t, fills):
+    """Cost + fee of the bot's opening fills; falls back to the trade's recorded total."""
+    oid = t.get("order_id")
+    total = 0.0
+    n = 0.0
+    if oid:
+        for f in fills:
+            if f.get("order_id") == oid:
+                c = f.get("count") or 0
+                px = f.get("price")
+                if px is None or c <= 0:
+                    continue
+                total += c * px + (f.get("fee") or 0)
+                n += c
+    if n > 0:
+        return total
+    if t.get("cost") is not None:
+        return (t.get("cost") or 0) + (t.get("fee") or 0)
+    return t.get("total") or 0
+
+
+def early_sale(t, fills):
+    """Detect contracts sold (or locked by trading the other side) after the bot's buy.
+
+    Kalshi records a bot buy of NO as action=sell / side=no (an ask on the YES book),
+    so the opening fill is excluded by order_id. A later fill on the opposite side
+    (buy or sell) is treated as a close: selling NO at 99¢ is stored as a YES fill
+    at 1¢, and the effective sale price of the held side is 1 − that price.
+    Selling the held side on a later, different order is also a close.
+    Returns None when the position was held to expiry.
+    """
+    bot_side = (t.get("side") or "").lower()
+    if bot_side not in ("yes", "no"):
+        return None
+    opp = "no" if bot_side == "yes" else "yes"
+    n_bot = t.get("fill_count") or 0
+    if n_bot <= 0:
+        return None
+    oid = t.get("order_id")
+    placed = t.get("placed_at") or ""
+    sold = 0.0
+    proceeds = 0.0
+    sell_fees = 0.0
+    sales = []
+    for f in fills:
+        if (f.get("ticker") or "") != t.get("ticker"):
+            continue
+        if oid and f.get("order_id") == oid:
+            continue
+        if (f.get("time") or "") < placed:
+            continue
+        n = f.get("count") or 0
+        px = f.get("price")
+        if n <= 0 or px is None:
+            continue
+        action = (f.get("action") or "").lower()
+        fside = (f.get("side") or "").lower()
+        is_sell_held = fside == bot_side and action == "sell"
+        is_other_side = fside == opp
+        if not (is_sell_held or is_other_side):
+            continue
+        take = min(n, n_bot - sold)
+        if take <= 0:
+            continue
+        fee = (f.get("fee") or 0) * (take / n)
+        if is_sell_held:
+            sale_px = px
+        else:
+            sale_px = 1.0 - px
+        proceeds += take * sale_px
+        sell_fees += fee
+        sold += take
+        sales.append({"count": take, "price": sale_px, "fee": fee, "time": f.get("time"),
+                      "order_id": f.get("order_id"), "fill_side": fside, "action": action})
+    if sold <= 0:
+        return None
+    last_t = sales[-1].get("time")
+    return {"sold": sold, "held": round(n_bot - sold, 8), "proceeds": proceeds, "sell_fees": sell_fees,
+            "sold_price": proceeds / sold, "sold_at": last_t, "sales": sales}
+
+
+def grade_trade(t, result, fills, now):
+    """Settle a filled (or already-settled) trade, using early-sale P&L when contracts were sold."""
+    sale = early_sale(t, fills)
+    if sale:
+        held_payout = sale["held"] * (1.0 if result == t.get("side") else 0.0)
+        payout = sale["proceeds"] - sale["sell_fees"] + held_payout
+        cost = opening_cost(t, fills)
+        t["result"] = result
+        t["payout"] = round(payout, 2)
+        t["pnl"] = round(payout - cost, 2)
+        t["status"] = "settled"
+        t["settled_at"] = t.get("settled_at") or _iso(now)
+        t["won"] = (t["pnl"] or 0) > 0
+        t["closed_early"] = True
+        t["sold_count"] = sale["sold"]
+        t["sold_price"] = round(sale["sold_price"], 4)
+        t["sold_proceeds"] = round(sale["proceeds"], 2)
+        t["sold_fee"] = round(sale["sell_fees"], 4)
+        t["sold_at"] = sale["sold_at"]
+        if sale["sold_at"]:
+            try:
+                t["sold_at_pt"] = _pt(datetime.fromisoformat(str(sale["sold_at"]).replace("Z", "+00:00")))
+            except Exception:
+                pass
+        t["held_count"] = sale["held"]
+        return t
+    payout = (t.get("fill_count") or 0) * (1.0 if result == t.get("side") else 0.0)
+    t["result"], t["payout"] = result, round(payout, 2)
+    t["pnl"] = round(payout - (t.get("total") or 0), 2)
+    t["status"], t["settled_at"] = "settled", t.get("settled_at") or _iso(now)
+    t["won"] = result == t.get("side")
+    t.pop("closed_early", None)
+    return t
+
+
 def reconcile(st, now):
     for t in st["trades"]:
         if t.get("status") in ("sent", "partial") and t.get("order_id"):
@@ -357,16 +518,27 @@ def reconcile(st, now):
                     t["fill_count"], t["cost"], t["fee"] = fc, round(cost, 2), round(fee, 2)
                     t["total"] = round(cost + fee, 2)
                     t["status"] = "filled" if fc > 0 else "unfilled"
-        if t.get("status") == "filled":
+        filled = t.get("status") == "filled"
+        # Re-grade a settled trade that was booked as held-to-expiry if fills later show an early sale.
+        repair = t.get("status") == "settled" and not t.get("closed_early")
+        if not (filled or repair):
+            continue
+        fills = ticker_fills(st, t.get("ticker"))
+        if filled:
             m = public_market(t["ticker"])
             res = (m.get("result") or "").lower()
-            if m.get("status") in ("settled", "finalized", "determined") or res in ("yes", "no"):
-                if res in ("yes", "no"):
-                    payout = (t.get("fill_count") or 0) * (1.0 if res == t["side"] else 0.0)
-                    t["result"], t["payout"] = res, round(payout, 2)
-                    t["pnl"] = round(payout - (t.get("total") or 0), 2)
-                    t["status"], t["settled_at"] = "settled", _iso(now)
-                    t["won"] = res == t["side"]
+            if not (m.get("status") in ("settled", "finalized", "determined") or res in ("yes", "no")):
+                continue
+            if res in ("yes", "no"):
+                grade_trade(t, res, fills, now)
+        elif early_sale(t, fills):
+            res = (t.get("result") or "").lower()
+            if res not in ("yes", "no"):
+                m = public_market(t["ticker"])
+                res = (m.get("result") or "").lower()
+            if res in ("yes", "no"):
+                # Keep the original settled_at; only the P&L / early-sale fields change.
+                grade_trade(t, res, fills, now)
 
 
 def _crypto_pot_from_balance(b):
@@ -431,6 +603,17 @@ def settle_pnl(x):
     if rev is None:
         rev = (_f(x.get("revenue"), 0) or 0) / 100.0
     cost = (_f(x.get("yes_total_cost_dollars"), 0) or 0) + (_f(x.get("no_total_cost_dollars"), 0) or 0)
+    # A YES+NO pair always pays $1. Kalshi sometimes reports revenue 0 when a position
+    # was closed early by buying the other side (or selling the held side), which would
+    # otherwise book the full cost as a loss and tighten the $10 daily stop by mistake.
+    yes_n = _f(x.get("yes_count_fp"), 0) or 0
+    no_n = _f(x.get("no_count_fp"), 0) or 0
+    result = (x.get("market_result") or x.get("result") or "").lower()
+    matched = min(yes_n, no_n)
+    unmatched_win = max(0.0, (yes_n if result == "yes" else no_n if result == "no" else 0.0) - matched)
+    implied = matched + unmatched_win
+    if implied > (rev or 0) + 1e-9:
+        rev = implied
     return round(rev - cost - (_f(x.get("fee_cost"), 0) or 0), 2), round(rev, 2), round(cost, 2)
 
 

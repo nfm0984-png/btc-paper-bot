@@ -113,7 +113,7 @@
       var px = t.signal_price != null ? Math.round(t.signal_price * 100) + "¢" : "—";
       var lim = t.limit_price != null ? " (limit " + Math.round(t.limit_price * 100) + "¢)" : "";
       var what = nf ? esc((t.side || "").toUpperCase()) + " × 0 contracts @ " + px + lim : esc((t.side || "").toUpperCase()) + " × " + (t.fill_count || "") + " @ " + px + lim;
-      var status = nf ? "Not filled, $0 spent" : esc(t.status || "");
+      var status = nf ? "Not filled, $0 spent" : (t.closed_early ? "sold early" : esc(t.status || ""));
       if (t.label) status = esc(t.label) + " · " + status;
       return tr + "><td>" + pt(t.placed_at || t.settled_at) + "</td><td>" + esc(win(t.ticker)) + "</td><td>" + what + "</td><td>" + status + '</td><td class="' + (nf ? "" : cls(t.pnl)) + '">' + (t.status === "settled" ? sgn(t.pnl) : "—") + "</td></tr>";
     }
