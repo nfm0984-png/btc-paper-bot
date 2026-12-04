@@ -22,9 +22,15 @@ on:
         required: false
         type: string
         default: "10"
+      chain:
+        description: "Queue the next loop when this one ends so a dropped cron cannot leave a gap (ignored for single_shot)"
+        required: false
+        type: boolean
+        default: true
 
 permissions:
   contents: write
+  actions: write   # lets the loop queue its own next run (workflow_dispatch) and the watchdog start one
 
 concurrency:
   group: paper-trade
@@ -56,4 +62,8 @@ jobs:
           KALSHI_SCANNER_PASSCODE: ${{ secrets.KALSHI_SCANNER_PASSCODE }}
           SINGLE_SHOT: ${{ github.event_name == 'workflow_dispatch' && inputs.single_shot || 'false' }}
           TICKS: ${{ github.event_name == 'workflow_dispatch' && inputs.ticks || '10' }}
+          # Chain the next loop on scheduled runs and on manual runs unless chain=false.
+          CHAIN: ${{ github.event_name == 'schedule' || inputs.chain == true }}
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
         run: bash .github/scripts/trade_loop.sh

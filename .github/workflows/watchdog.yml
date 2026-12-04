@@ -1,0 +1,49 @@
+name: Trade Watchdog
+
+# Safety net for dropped :02/:32 crons. It never trades. It only starts a Paper Trade loop when
+# none is running or queued; the loop itself is still serialized by the paper-trade concurrency group,
+# so two loops can never run (or place orders) at the same time.
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Only report what it would do; never start a loop"
+        required: false
+        type: boolean
+        default: false
+
+permissions:
+  actions: write
+  contents: read
+
+concurrency:
+  group: trade-watchdog
+  cancel-in-progress: false
+
+jobs:
+  watchdog:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Start a trade loop only if none is running or queued
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run == true }}
+        run: |
+          set -euo pipefail
+          active="$(gh run list --workflow trade.yml --limit 50 --json status \
+            --jq '[.[] | select(.status=="in_progress" or .status=="queued" or .status=="pending" or .status=="waiting" or .status=="requested")] | length')"
+          echo "Paper Trade runs running or queued: ${active}"
+          if [[ "${active}" != "0" ]]; then
+            echo "A loop is already running or queued; not starting another."
+            exit 0
+          fi
+          if [[ "${DRY_RUN}" == "true" ]]; then
+            echo "Dry run: no loop is active, so a real run would start one now."
+            exit 0
+          fi
+          echo "No loop is running or queued; starting one."
+          gh workflow run trade.yml --ref main -f chain=true
