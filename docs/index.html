@@ -337,7 +337,7 @@
 
     <section id="panel-rules" class="panel" role="tabpanel" hidden>
       <article class="card">
-        <p class="note"><strong>Dec 3, 2026:</strong> Version 1 is retired (its paper book is frozen as history). Version 2 is the real-money trader on your Kalshi account: $50 bankroll, $3–$6 flat per trade, one entry per 15-minute window, limit orders only, $10 daily loss stop (PT). It only sends orders when the repo variable LIVE_TRADING is “on”. The hourly learner can tune Version 2’s signal but can never change these money limits.</p>
+        <p class="note"><strong>Dec 3, 2026:</strong> Version 1 is retired (its paper book is frozen as history). Version 2 is the real-money trader on your Kalshi account: $50 bankroll, $4–$15 per trade ($4 when fair-value edge is under 8¢, $15 when it is 8¢ or more), one entry per 15-minute window, limit orders only, $10 daily loss stop (PT). It only sends orders when the repo variable LIVE_TRADING is “on”. The hourly learner can tune Version 2’s signal but can never change these money limits.</p>
         <h2 style="text-transform:none;font-size:20px;letter-spacing:-0.03em;color:var(--ink)">How the bot trades</h2>
         <p class="note" style="margin-bottom:10px">This is a paper bot for Kalshi’s <strong>KXBTC15M</strong> market — “BTC price up in the next 15 mins?” It never places a real order. Yes wins if the CF Benchmarks BRTI average in the last 60 seconds of the window is at or above the strike. No wins if it finishes below.</p>
         <ol class="rules">
@@ -362,6 +362,6 @@
     </footer>
   </div>
   <script src="app.20261203t050.js?v=20261203-t050"></script>
-  <script src="account.20261203botonly.js?v=20261203-botonly"></script>
+  <script src="account.20261203botonly.js?v=20261204-max15"></script>
 </body>
 </html>
