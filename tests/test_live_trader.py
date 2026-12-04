@@ -347,6 +347,43 @@ class TestFillsAndLedger(Base):
         pub = L._read_enc(L.LIVE_PATH)
         self.assertEqual(pub["start_balance"], L.DISPLAY_START_BALANCE)
         self.assertEqual(L.DISPLAY_START_BALANCE, 50.00)
+        self.assertNotIn("balance", pub)  # whole-account Kalshi total is not published
+
+    def test_public_state_omits_whole_account_balance(self):
+        st = L.new_state()
+        st["balance"] = 53.01
+        st["balance_at"] = "2026-12-03T23:18:00Z"
+        st["crypto_pot"] = 1.00
+        st["crypto_pot_at"] = "2026-12-03T23:18:00Z"
+        st["start_balance"] = 50.00
+        st["totals"] = {"realized": 0.0, "bankroll": 50.0, "wins": 0, "losses": 0,
+                        "open_risk": 0.0, "realized_today": 0.0, "open_today": 0.0}
+        pub = L.public_state(st)
+        self.assertNotIn("balance", pub)
+        self.assertEqual(pub["crypto_pot"], 1.00)
+        self.assertEqual(pub["start_balance"], 50.00)
+        self.assertEqual(st["balance"], 53.01)  # private ledger unchanged
+
+    def test_crypto_pot_parsed_from_breakdown_display_only(self):
+        """Exchange index 2 is published for the Live tab; trading still uses the all-index balance."""
+        st = L.new_state()
+        def kreq(method, path, body=None, tries=4):
+            self.assertEqual(path, "/portfolio/balance")
+            return 200, {"balance": 5301, "balance_dollars": "53.01", "balance_breakdown": [
+                {"exchange_index": 0, "balance": "14.99"},
+                {"exchange_index": 1, "balance": "35.86"},
+                {"exchange_index": 2, "balance": "0.00"},
+                {"exchange_index": 3, "balance": "2.16"},
+            ]}, None
+        with mock.patch.object(L, "kreq", side_effect=kreq):
+            bal = L.refresh_balance(st, NOW)
+        self.assertEqual(bal, 53.01)
+        self.assertEqual(st["balance"], 53.01)
+        self.assertEqual(st["crypto_pot"], 0.00)
+        pub = L.public_state(st)
+        self.assertNotIn("balance", pub)
+        self.assertEqual(pub["crypto_pot"], 0.00)
+        self.assertEqual(L.CRYPTO_EXCHANGE_INDEX, 2)
 
 
 if __name__ == "__main__":

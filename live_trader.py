@@ -43,10 +43,12 @@ FILL_TOLERANCE = 0.02       # Dec 3, 2026 (Noel): limit = signal + 2c, capped at
 MAX_LIMIT = 0.99
 
 # Display-only tracker baseline. Dec 3, 3:11 PM PT reset; Noel then set the start to exactly $50.00.
+# The Live tab shows bot bankroll ($50 + the bot's own settled P&L) only — never the whole-account Kalshi total.
 # Does not change the $50 trading cap, $3/$6 stakes, $10 daily stop, +2c tolerance, or signal logic.
 DISPLAY_START_BALANCE = 50.00
 DISPLAY_START_AT = "2026-12-03T23:11:00Z"
 DISPLAY_START_AT_PT = "Dec 3, 3:11 PM PT"
+CRYPTO_EXCHANGE_INDEX = 2   # Kalshi "Crypto & Commodities" pot (display-only; trading still uses the all-index balance)
 
 API = os.environ.get("KALSHI_API_BASE", "https://api.elections.kalshi.com/trade-api/v2").rstrip("/")
 UA = "btc-paper-bot-live/1.0"
@@ -129,6 +131,9 @@ def public_state(st):
 
     Historic account-wide BTC settlements, fills, and all-time P&L/record are dropped
     so a stale cached Account-tab script cannot render pre-live history (e.g. -$46.13, 1–8).
+    The whole-account Kalshi cash total (st["balance"]) is also dropped so the Live tab
+    cannot show a figure like $53.01 that is not the bot's bankroll. The Crypto & Commodities
+    pot (crypto_pot, exchange index 2) is kept because that is the only money the bot can trade.
     Today's account BTC P&L is kept only under risk.account_pnl_today for the daily stop.
     Trading limits and order logic are unchanged.
     """
@@ -147,6 +152,7 @@ def public_state(st):
         "at": acct.get("at"),
         "open": [p for p in (acct.get("open") or []) if p.get("bot")],
     }
+    out.pop("balance", None)
     return out
 
 
@@ -173,7 +179,7 @@ def save_state(st):
 
 def new_state():
     return {"bankroll_start": BANKROLL_START, "created_at": _iso(_now()), "trades": [], "checks": [],
-            "balance": None, "balance_at": None, "auth": None}
+            "balance": None, "balance_at": None, "crypto_pot": None, "crypto_pot_at": None, "auth": None}
 
 
 # ------------------------------------------------------------------ signed Kalshi client
@@ -363,6 +369,23 @@ def reconcile(st, now):
                     t["won"] = res == t["side"]
 
 
+def _crypto_pot_from_balance(b):
+    """Read-only: dollars in Kalshi exchange index 2 (Crypto & Commodities) from a GetBalance response.
+
+    IndexedBalance.balance is a dollar string, unlike the top-level `balance` field (cents).
+    Does not change how trading uses the all-index st["balance"].
+    """
+    for row in b.get("balance_breakdown") or []:
+        try:
+            idx = int(row.get("exchange_index"))
+        except (TypeError, ValueError):
+            continue
+        if idx == CRYPTO_EXCHANGE_INDEX:
+            pot = _f(row.get("balance"))
+            return round(pot, 2) if pot is not None else None
+    return None
+
+
 def refresh_balance(st, now):
     s, b, err = kreq("GET", "/portfolio/balance")
     if s == 200 and b:
@@ -370,6 +393,8 @@ def refresh_balance(st, now):
         dollars = _f(b.get("balance_dollars"))
         st["balance"] = round(dollars if dollars is not None else (cents or 0) / 100.0, 2)
         st["balance_at"] = _iso(now)
+        st["crypto_pot"] = _crypto_pot_from_balance(b)
+        st["crypto_pot_at"] = _iso(now)
         st["auth"] = {"ok": True, "at": _iso(now)}
         return st["balance"]
     st["auth"] = {"ok": False, "at": _iso(now), "error": err or str(s)}
