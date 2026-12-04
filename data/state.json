@@ -10174,11 +10174,16 @@
       "t": 1796366656,
       "t_pt": "Dec 3, 2026, 10:44 PM PT",
       "equity": 174.53
+    },
+    {
+      "t": 1796366956,
+      "t_pt": "Dec 3, 2026, 10:49 PM PT",
+      "equity": 174.53
     }
   ],
   "created_at": "2026-11-26T18:33:31Z",
-  "updated_at": "2026-12-04T06:44:16Z",
-  "updated_at_pt": "Dec 3, 2026, 10:44 PM PT",
+  "updated_at": "2026-12-04T06:49:16Z",
+  "updated_at_pt": "Dec 3, 2026, 10:49 PM PT",
   "session": {
     "starting_balance": 40.0,
     "stake": 5.0,
@@ -15442,30 +15447,6 @@
       ],
       "checks": [
         {
-          "t": "2026-12-03T21:10:36Z",
-          "t_pt": "Dec 3, 2026, 1:10 PM PT",
-          "ticker": "KXBTC15M-26DEC031615-15",
-          "close_time": "2026-12-03T21:15:00Z",
-          "close_time_pt": "Dec 3, 2026, 1:15 PM PT",
-          "window_label": "1:00 PM \u2013 1:15 PM PT",
-          "action": "WAIT",
-          "label": "WAIT \u2014 No Edge",
-          "reason": "49 strike, but No is already 97\u00a2 \u2014 too expensive (bot only buys 35\u00a2\u201365\u00a2).",
-          "reason_full": "49 strike, but No is already 97\u00a2 \u2014 too expensive (bot only buys 35\u00a2\u201365\u00a2).",
-          "btc_price": 52037.78,
-          "strike": 52426.49,
-          "yes_ask": 0.027,
-          "no_ask": 0.974,
-          "side": null,
-          "ask": null,
-          "contracts": null,
-          "entry_price": null,
-          "cash": 161.29,
-          "book_id": "v2",
-          "book_label": "Version 2.2",
-          "open_count": 0
-        },
-        {
           "t": "2026-12-03T21:15:37Z",
           "t_pt": "Dec 3, 2026, 1:15 PM PT",
           "ticker": "KXBTC15M-26DEC031630-30",
@@ -17360,6 +17341,30 @@
           "book_id": "v2",
           "book_label": "Version 2.2",
           "open_count": 0
+        },
+        {
+          "t": "2026-12-04T06:49:16Z",
+          "t_pt": "Dec 3, 2026, 10:49 PM PT",
+          "ticker": "KXBTC15M-26DEC040200-00",
+          "close_time": "2026-12-04T07:00:00Z",
+          "close_time_pt": "Dec 3, 2026, 11:00 PM PT",
+          "window_label": "10:45 PM \u2013 11:00 PM PT",
+          "action": "WAIT",
+          "label": "WAIT \u2014 No Trade",
+          "reason": "Choppy / no clean edge: price is below the strike, but the 1-minute trend/momentum is not cleanly bearish (EMA 9 is still above EMA 21); Yes ask 5\u00a2.",
+          "reason_full": "Choppy / no clean edge: price is below the strike, but the 1-minute trend/momentum is not cleanly bearish (EMA 9 is still above EMA 21); Yes ask 5\u00a2.",
+          "btc_price": 51632.01,
+          "strike": 52458.71,
+          "yes_ask": 0.052,
+          "no_ask": 0.949,
+          "side": null,
+          "ask": null,
+          "contracts": null,
+          "entry_price": null,
+          "cash": 180.43,
+          "book_id": "v2",
+          "book_label": "Version 2.2",
+          "open_count": 0
         }
       ],
       "equity": 180.43,
@@ -17375,8 +17380,8 @@
       "created_at": "2026-11-29T11:35:26Z",
       "events": [],
       "net_pnl": 80.43,
-      "updated_at": "2026-12-04T06:44:16Z",
-      "updated_at_pt": "Dec 3, 2026, 10:44 PM PT"
+      "updated_at": "2026-12-04T06:49:16Z",
+      "updated_at_pt": "Dec 3, 2026, 10:49 PM PT"
     },
     "leader": "v2",
     "leader_label": "Version 2 ahead",
@@ -17395,16 +17400,16 @@
       },
       "v2": {
         "action": "WAIT",
-        "label": "WAIT \u2014 Too close to expiry",
-        "reason": "Only 0:44 left in this window. The bot stands aside under 2 minutes.",
+        "label": "WAIT \u2014 No Trade",
+        "reason": "Choppy / no clean edge: price is below the strike, but the 1-minute trend/momentum is not cleanly bearish (EMA 9 is still above EMA 21); Yes ask 5\u00a2.",
         "side": null,
         "ask": null,
         "strength": null,
         "base_stake": null
       }
     },
-    "updated_at": "2026-12-04T06:44:16Z",
-    "updated_at_pt": "Dec 3, 2026, 10:44 PM PT"
+    "updated_at": "2026-12-04T06:49:16Z",
+    "updated_at_pt": "Dec 3, 2026, 10:49 PM PT"
   },
   "race_archive": [
     {
