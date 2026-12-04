@@ -98,7 +98,7 @@ class TestLive(Base):
         self.assertEqual(st["checks"][-1]["action"], "SKIP")
         t = st["trades"][0]
         self.assertGreaterEqual(t["planned_total"], 6.0 - 1e-9)  # $6 tier, rounded up to at least the stake
-        self.assertLess(t["planned_total"], 6.0 + 1.0)
+        self.assertLess(t["planned_total"], 8.0 + 1.0)
 
     def test_dry_run_never_sends_even_when_on(self):
         os.environ["LIVE_TRADING"] = "on"
@@ -172,11 +172,11 @@ class TestLive(Base):
 
     def test_sizing_bounds(self):
         for p in (0.06, 0.2, 0.35, 0.5, 0.72, 0.9):
-            for tier in (4.0, 6.0):
+            for tier in (4.0, 8.0):
                 s = L.size(p, tier)
                 if s:
-                    self.assertGreaterEqual(s[1], 3.0 - 1e-9)
-                    self.assertLessEqual(s[1], 6.0 + 1e-9)
+                    self.assertGreaterEqual(s[1], 4.0 - 1e-9)
+                    self.assertLessEqual(s[1], 8.0 + 1e-9)
 
     def test_account_sync_and_account_stop(self):
         os.environ["LIVE_TRADING"] = "on"
@@ -235,7 +235,7 @@ class TestFillsAndLedger(Base):
         self.assertEqual(L.limit_price(0.99), 0.99)
         for px in (0.35, 0.5, 0.62, 0.75, 0.93):
             lp = L.limit_price(px)
-            for tier in (4.0, 6.0):
+            for tier in (4.0, 8.0):
                 s = L.size_at_limit(lp, tier)
                 if s:
                     self.assertGreaterEqual(s[1], tier - 1e-9)    # at least the stake
@@ -253,8 +253,8 @@ class TestFillsAndLedger(Base):
         self.assertEqual(o["price"], "0.5300")                    # NO cost 47c -> YES leg 53c
         n = int(o["count"])
         tot = round(n * 0.47 + L.taker_fee(n, 0.47), 2)
-        self.assertGreaterEqual(tot, 6.0 - 1e-9)                 # $6 tier, rounded up at the 47c NO limit
-        self.assertLess(round((n - 1) * 0.47 + L.taker_fee(n - 1, 0.47), 2), 6.0)
+        self.assertGreaterEqual(tot, 8.0 - 1e-9)                 # $8 tier, rounded up at the 47c NO limit
+        self.assertLess(round((n - 1) * 0.47 + L.taker_fee(n - 1, 0.47), 2), 8.0)
 
     def test_unfilled_recorded_and_not_counted(self):
         os.environ["LIVE_TRADING"] = "on"
@@ -329,7 +329,7 @@ class TestFillsAndLedger(Base):
         self.assertNotIn("live_trader", src)
         self.assertNotIn("FILL_TOLERANCE", src)
         self.assertEqual(L.FILL_TOLERANCE, 0.02)
-        self.assertEqual((L.BANKROLL_START, L.STAKE_SMALL, L.STAKE_BIG, L.DAILY_LOSS_STOP), (50.0, 4.0, 6.0, 10.0))
+        self.assertEqual((L.BANKROLL_START, L.STAKE_SMALL, L.STAKE_BIG, L.DAILY_LOSS_STOP), (50.0, 4.0, 8.0, 10.0))
 
     def test_display_baseline_does_not_change_trading_cap(self):
         """Reset of the 'Since live start' baseline is display-only; the $50 cap and other limits stay put."""
@@ -342,7 +342,7 @@ class TestFillsAndLedger(Base):
         self.assertEqual(st["limits"]["bankroll_start"], 50.0)
         self.assertEqual(st["limits"]["daily_loss_stop"], 10.0)
         self.assertEqual(st["limits"]["stake_small"], 4.0)
-        self.assertEqual(st["limits"]["stake_big"], 6.0)
+        self.assertEqual(st["limits"]["stake_big"], 8.0)
         self.assertEqual(st["limits"]["fill_tolerance"], 0.02)
         pub = L._read_enc(L.LIVE_PATH)
         self.assertEqual(pub["start_balance"], L.DISPLAY_START_BALANCE)

@@ -31,9 +31,9 @@ PT = ZoneInfo("America/Los_Angeles")
 # ---- live risk limits (NOT learnable; learn.py never touches this file) ----
 BANKROLL_START = 50.00          # trading cap (open risk + new ticket); NOT the dashboard baseline
 STAKE_SMALL = 4.00
-STAKE_BIG = 6.00
+STAKE_BIG = 8.00
 STAKE_MIN = 4.00
-STAKE_MAX = 6.00
+STAKE_MAX = 8.00
 V2_BIG_TIER = 8.00          # V2 paper stake that means "edge >= 8c" -> $6 live
 DAILY_LOSS_STOP = 10.00
 FEE_RATE = 0.07
