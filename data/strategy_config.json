@@ -1,7 +1,7 @@
 {
-  "version": 21,
-  "updated_at": "2026-12-03T22:43:33Z",
-  "updated_at_pt": "Dec 3, 2026, 2:43 PM PT",
+  "version": 22,
+  "updated_at": "2026-12-04T03:40:54Z",
+  "updated_at_pt": "Dec 3, 2026, 7:40 PM PT",
   "source": "hourly-learner",
   "params": {
     "min_entry_cents": 35,
@@ -21,7 +21,7 @@
     "chart_mode": "mtf",
     "require_15m_align": false,
     "require_1h_align": false,
-    "min_fair_edge": 0.01,
+    "min_fair_edge": 0.0,
     "max_spread_cents": 20.0,
     "enable_early_exits": false,
     "tp_bid": 0.8,
@@ -36,72 +36,68 @@
   },
   "metrics": {
     "overall": {
-      "trade_count": 42,
-      "wins": 34,
-      "losses": 8,
-      "win_rate": 81.0,
-      "net_pnl": 66.62,
-      "profit_factor": 2.938,
-      "max_drawdown_pct": 8.27,
-      "ending_equity": 166.62
+      "trade_count": 65,
+      "wins": 48,
+      "losses": 17,
+      "win_rate": 73.8,
+      "net_pnl": 64.59,
+      "profit_factor": 1.883,
+      "max_drawdown_pct": 8.86,
+      "ending_equity": 164.59
     },
     "train": {
-      "trade_count": 25,
-      "wins": 19,
-      "losses": 6,
-      "win_rate": 76.0,
-      "net_pnl": 23.7,
-      "profit_factor": 1.916,
-      "max_drawdown_pct": 8.27,
-      "ending_equity": 123.7
+      "trade_count": 40,
+      "wins": 27,
+      "losses": 13,
+      "win_rate": 67.5,
+      "net_pnl": 13.26,
+      "profit_factor": 1.238,
+      "max_drawdown_pct": 8.86,
+      "ending_equity": 113.26
     },
     "val": {
-      "trade_count": 17,
-      "wins": 15,
-      "losses": 2,
-      "win_rate": 88.2,
-      "net_pnl": 42.92,
-      "profit_factor": 6.043,
-      "max_drawdown_pct": 3.68,
-      "ending_equity": 142.92
+      "trade_count": 25,
+      "wins": 21,
+      "losses": 4,
+      "win_rate": 84.0,
+      "net_pnl": 51.33,
+      "profit_factor": 3.957,
+      "max_drawdown_pct": 3.72,
+      "ending_equity": 151.33
     },
-    "windows": 1327,
-    "train_windows": 928,
+    "windows": 1328,
+    "train_windows": 929,
     "val_windows": 399,
-    "promoted_from": 20,
-    "candidate": "hold_to_expiry",
-    "metrics_updated_at": "2026-12-04T01:15:07Z",
-    "metrics_updated_at_pt": "Dec 3, 2026, 5:15 PM PT"
+    "promoted_from": 21,
+    "candidate": "fair_edge_0.0c"
   },
-  "plain_english": "Buys Yes/No when the 1-minute trend is clean, BTC is at least $30 from the strike, the ask is 35\u201365\u00a2, and 2\u201315 minutes remain in the window. Requires the 50-period EMA to agree. Requires a multi-timeframe consensus (at least two of the 5-minute, 15-minute, and 1-hour charts agreeing). Only buys when the spot-derived fair probability beats the ask by at least 1\u00a2 of edge. No extra chop filter. Holds every ticket to official Kalshi settlement (no early exits).",
-  "last_promoted_at": "2026-12-03T22:43:33Z",
-  "last_promoted_at_pt": "Dec 3, 2026, 2:43 PM PT",
+  "plain_english": "Buys Yes/No when the 1-minute trend is clean, BTC is at least $30 from the strike, the ask is 35\u201365\u00a2, and 2\u201315 minutes remain in the window. Requires the 50-period EMA to agree. Requires a multi-timeframe consensus (at least two of the 5-minute, 15-minute, and 1-hour charts agreeing). No extra chop filter. Holds every ticket to official Kalshi settlement (no early exits).",
   "chart_scorecard": {
-    "windows": 1327,
-    "windows_with_exit_path": 1327,
+    "windows": 1328,
+    "windows_with_exit_path": 1328,
     "rows": [
       {
         "name": "1m",
         "kind": "chart",
         "train": {
-          "trade_count": 38,
-          "wins": 26,
+          "trade_count": 39,
+          "wins": 27,
           "losses": 12,
-          "win_rate": 68.4,
-          "net_pnl": 13.17,
-          "profit_factor": 1.241,
+          "win_rate": 69.2,
+          "net_pnl": 15.99,
+          "profit_factor": 1.293,
           "max_drawdown_pct": 13.06,
-          "ending_equity": 113.17
+          "ending_equity": 115.99
         },
         "val": {
-          "trade_count": 26,
-          "wins": 21,
+          "trade_count": 25,
+          "wins": 20,
           "losses": 5,
-          "win_rate": 80.8,
-          "net_pnl": 38.32,
-          "profit_factor": 2.367,
-          "max_drawdown_pct": 6.96,
-          "ending_equity": 138.32
+          "win_rate": 80.0,
+          "net_pnl": 35.5,
+          "profit_factor": 2.266,
+          "max_drawdown_pct": 7.15,
+          "ending_equity": 135.5
         },
         "overall": {
           "trade_count": 64,
@@ -118,24 +114,24 @@
         "name": "5m",
         "kind": "chart",
         "train": {
-          "trade_count": 28,
-          "wins": 20,
+          "trade_count": 29,
+          "wins": 21,
           "losses": 8,
-          "win_rate": 71.4,
-          "net_pnl": 18.51,
-          "profit_factor": 1.548,
+          "win_rate": 72.4,
+          "net_pnl": 21.33,
+          "profit_factor": 1.632,
           "max_drawdown_pct": 8.55,
-          "ending_equity": 118.51
+          "ending_equity": 121.33
         },
         "val": {
-          "trade_count": 20,
-          "wins": 16,
+          "trade_count": 19,
+          "wins": 15,
           "losses": 4,
-          "win_rate": 80.0,
-          "net_pnl": 33.22,
-          "profit_factor": 2.61,
-          "max_drawdown_pct": 7.15,
-          "ending_equity": 133.22
+          "win_rate": 78.9,
+          "net_pnl": 30.4,
+          "profit_factor": 2.474,
+          "max_drawdown_pct": 7.34,
+          "ending_equity": 130.4
         },
         "overall": {
           "trade_count": 48,
@@ -264,24 +260,24 @@
           "ending_equity": 113.26
         },
         "val": {
-          "trade_count": 23,
-          "wins": 19,
+          "trade_count": 25,
+          "wins": 21,
           "losses": 4,
-          "win_rate": 82.6,
-          "net_pnl": 45.98,
-          "profit_factor": 3.649,
+          "win_rate": 84.0,
+          "net_pnl": 51.33,
+          "profit_factor": 3.957,
           "max_drawdown_pct": 3.72,
-          "ending_equity": 145.98
+          "ending_equity": 151.33
         },
         "overall": {
-          "trade_count": 63,
-          "wins": 46,
+          "trade_count": 65,
+          "wins": 48,
           "losses": 17,
-          "win_rate": 73.0,
-          "net_pnl": 59.24,
-          "profit_factor": 1.81,
+          "win_rate": 73.8,
+          "net_pnl": 64.59,
+          "profit_factor": 1.883,
           "max_drawdown_pct": 8.86,
-          "ending_equity": 159.24
+          "ending_equity": 164.59
         }
       },
       {
@@ -696,11 +692,13 @@
     "best_chart": "15m",
     "best_exit": "hold to expiry",
     "best_reader": "no fair-edge gate",
-    "takeaway": "Best unseen chart is 15m (+$44.98, 93.3% WR on 15 trades). Best market-reader gate is no fair-edge gate (+$45.98). Best exit rule is hold to expiry (+$42.92, 88.2% WR on 17 trades) on 1327 windows with a full bid path."
+    "takeaway": "Best unseen chart is 15m (+$44.98, 93.3% WR on 15 trades). Best market-reader gate is no fair-edge gate (+$51.33). Best exit rule is hold to expiry (+$42.92, 88.2% WR on 17 trades) on 1328 windows with a full bid path."
   },
+  "last_promoted_at": "2026-12-04T03:40:54Z",
+  "last_promoted_at_pt": "Dec 3, 2026, 7:40 PM PT",
   "v1": {
     "label": "Version 1.2 \u00b7 Chart-Confirmed Active",
-    "version_n": 27,
+    "version_n": 28,
     "params": {
       "min_ask_cents": 35,
       "max_ask_cents": 65,
@@ -714,50 +712,50 @@
       "max_chop_ratio": 1.0,
       "min_volatility_usd": 0.0,
       "require_vwap_side": false,
-      "min_aligns": 0,
+      "min_aligns": 3,
       "skip_lo_cents": 0,
       "skip_hi_cents": 0,
       "exit_mode": "hold"
     },
     "metrics": {
       "overall": {
-        "trade_count": 141,
-        "wins": 102,
-        "losses": 39,
-        "win_rate": 72.3,
-        "net_pnl": 175.87,
-        "profit_factor": 1.644,
-        "max_drawdown_pct": 22.91,
-        "ending_equity": 275.87
+        "trade_count": 136,
+        "wins": 100,
+        "losses": 36,
+        "win_rate": 73.5,
+        "net_pnl": 190.22,
+        "profit_factor": 1.732,
+        "max_drawdown_pct": 23.15,
+        "ending_equity": 290.22
       },
       "train": {
-        "trade_count": 94,
-        "wins": 64,
-        "losses": 30,
-        "win_rate": 68.1,
-        "net_pnl": 63.2,
-        "profit_factor": 1.307,
-        "max_drawdown_pct": 22.91,
-        "ending_equity": 163.2
+        "trade_count": 85,
+        "wins": 58,
+        "losses": 27,
+        "win_rate": 68.2,
+        "net_pnl": 60.0,
+        "profit_factor": 1.312,
+        "max_drawdown_pct": 23.15,
+        "ending_equity": 160.0
       },
       "val": {
-        "trade_count": 47,
-        "wins": 38,
+        "trade_count": 51,
+        "wins": 42,
         "losses": 9,
-        "win_rate": 80.9,
-        "net_pnl": 112.67,
-        "profit_factor": 2.676,
+        "win_rate": 82.4,
+        "net_pnl": 130.22,
+        "profit_factor": 2.937,
         "max_drawdown_pct": 6.97,
-        "ending_equity": 212.67
+        "ending_equity": 230.22
       },
-      "train_windows": 928,
+      "train_windows": 929,
       "val_windows": 399
     },
-    "candidate": "v1_max_ask_65",
-    "rules": "Buys the side BTC is on (Yes above the strike, No below) when BTC is at least $25 from the strike, the ask is 35\u201365\u00a2, and 2+ minutes remain. Scores the 1m EMA 9/21/50, MACD, RSI and the 5-minute trend to pick its conviction. The 5-minute trend must confirm. The 1-hour trend must not point against the side. At most 1 ticket per 15-minute window and never the opposite side of a held ticket. Holds every ticket to official Kalshi settlement (no early exits).",
-    "last_promoted_at": "2026-12-03T18:57:48Z",
-    "last_promoted_at_pt": "Dec 3, 2026, 10:57 AM PT",
-    "metrics_updated_at": "2026-12-04T01:15:07Z",
-    "metrics_updated_at_pt": "Dec 3, 2026, 5:15 PM PT"
+    "candidate": "v1_aligns_3",
+    "rules": "Buys the side BTC is on (Yes above the strike, No below) when BTC is at least $25 from the strike, the ask is 35\u201365\u00a2, and 2+ minutes remain. Scores the 1m EMA 9/21/50, MACD, RSI and the 5-minute trend to pick its conviction. The 5-minute trend must confirm. The 1-hour trend must not point against the side. At least 3 of 6 chart checks must line up. At most 1 ticket per 15-minute window and never the opposite side of a held ticket. Holds every ticket to official Kalshi settlement (no early exits).",
+    "last_promoted_at": "2026-12-04T03:40:54Z",
+    "last_promoted_at_pt": "Dec 3, 2026, 7:40 PM PT",
+    "metrics_updated_at": "2026-12-04T03:40:54Z",
+    "metrics_updated_at_pt": "Dec 3, 2026, 7:40 PM PT"
   }
 }
