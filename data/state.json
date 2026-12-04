@@ -25,8 +25,8 @@
     "strike": 51620.18,
     "reason": "EMA 9 > 21 ($51,649 > $51,606); price above the 50-period EMA; MACD histogram is positive; RSI 65. BTC +$96.11 vs the $51,620.18 strike, Yes ask 62\u00a2 \u2014 Buy Yes. Spot-fair edge +6\u00a2. Edge-weighted $4 ticket (spot-fair edge +6\u00a2; $4 under 8\u00a2, $8 at 8\u00a2+). Chart notes: EMA 9/21 spread $43; MACD hist 23.6; RSI 65 in the heart of the bullish band; BTC $96 from the strike.",
     "kalshi_url": "https://kalshi.com/markets/kxbtc15m/kxbtc15m-26dec040045-45",
-    "mark": 1.82,
-    "pnl": -2.64,
+    "mark": 6.36,
+    "pnl": 1.9,
     "pnl_kind": "unrealized"
   },
   "trades": [
@@ -10111,11 +10111,16 @@
       "t": 1796362660,
       "t_pt": "Dec 3, 2026, 9:37 PM PT",
       "equity": 169.35
+    },
+    {
+      "t": 1796362960,
+      "t_pt": "Dec 3, 2026, 9:42 PM PT",
+      "equity": 173.89
     }
   ],
   "created_at": "2026-11-26T18:33:31Z",
-  "updated_at": "2026-12-04T05:37:40Z",
-  "updated_at_pt": "Dec 3, 2026, 9:37 PM PT",
+  "updated_at": "2026-12-04T05:42:40Z",
+  "updated_at_pt": "Dec 3, 2026, 9:42 PM PT",
   "session": {
     "starting_balance": 40.0,
     "stake": 5.0,
@@ -13986,8 +13991,8 @@
         "strike": 51620.18,
         "reason": "EMA 9 > 21 ($51,649 > $51,606); price above the 50-period EMA; MACD histogram is positive; RSI 65. BTC +$96.11 vs the $51,620.18 strike, Yes ask 62\u00a2 \u2014 Buy Yes. Spot-fair edge +6\u00a2. Edge-weighted $4 ticket (spot-fair edge +6\u00a2; $4 under 8\u00a2, $8 at 8\u00a2+). Chart notes: EMA 9/21 spread $43; MACD hist 23.6; RSI 65 in the heart of the bullish band; BTC $96 from the strike.",
         "kalshi_url": "https://kalshi.com/markets/kxbtc15m/kxbtc15m-26dec040045-45",
-        "mark": 1.82,
-        "pnl": -2.64,
+        "mark": 6.36,
+        "pnl": 1.9,
         "pnl_kind": "unrealized",
         "book_id": "v2",
         "book_label": "Version 2.2"
@@ -14014,8 +14019,8 @@
           "strike": 51620.18,
           "reason": "EMA 9 > 21 ($51,649 > $51,606); price above the 50-period EMA; MACD histogram is positive; RSI 65. BTC +$96.11 vs the $51,620.18 strike, Yes ask 62\u00a2 \u2014 Buy Yes. Spot-fair edge +6\u00a2. Edge-weighted $4 ticket (spot-fair edge +6\u00a2; $4 under 8\u00a2, $8 at 8\u00a2+). Chart notes: EMA 9/21 spread $43; MACD hist 23.6; RSI 65 in the heart of the bullish band; BTC $96 from the strike.",
           "kalshi_url": "https://kalshi.com/markets/kxbtc15m/kxbtc15m-26dec040045-45",
-          "mark": 1.82,
-          "pnl": -2.64,
+          "mark": 6.36,
+          "pnl": 1.9,
           "pnl_kind": "unrealized",
           "book_id": "v2",
           "book_label": "Version 2.2"
@@ -15422,30 +15427,6 @@
         }
       ],
       "checks": [
-        {
-          "t": "2026-12-03T19:59:41Z",
-          "t_pt": "Dec 3, 2026, 11:59 AM PT",
-          "ticker": "KXBTC15M-26DEC031500-00",
-          "close_time": "2026-12-03T20:00:00Z",
-          "close_time_pt": "Dec 3, 2026, 12:00 PM PT",
-          "window_label": "11:45 AM \u2013 12:00 PM PT",
-          "action": "WAIT",
-          "label": "WAIT \u2014 Too close to expiry",
-          "reason": "Only 0:19 left in this window. The bot stands aside under 2 minutes.",
-          "reason_full": "Only 0:19 left in this window. The bot stands aside under 2 minutes.",
-          "btc_price": 51295.66,
-          "strike": 51654.71,
-          "yes_ask": 0.001,
-          "no_ask": 1.0,
-          "side": null,
-          "ask": null,
-          "contracts": null,
-          "entry_price": null,
-          "cash": 161.29,
-          "book_id": "v2",
-          "book_label": "Version 2.2",
-          "open_count": 0
-        },
         {
           "t": "2026-12-03T20:04:40Z",
           "t_pt": "Dec 3, 2026, 12:04 PM PT",
@@ -17341,11 +17322,35 @@
           "book_id": "v2",
           "book_label": "Version 2.2",
           "open_count": 1
+        },
+        {
+          "t": "2026-12-04T05:42:40Z",
+          "t_pt": "Dec 3, 2026, 9:42 PM PT",
+          "ticker": "KXBTC15M-26DEC040045-45",
+          "close_time": "2026-12-04T05:45:00Z",
+          "close_time_pt": "Dec 3, 2026, 9:45 PM PT",
+          "window_label": "9:30 PM \u2013 9:45 PM PT",
+          "action": "HOLD",
+          "label": "HOLD YES",
+          "reason": "Holding YES from 62\u00a2; live bid 91\u00a2. No exit trigger yet \u2014 still watching until settlement or a flip.",
+          "reason_full": "Holding YES from 62\u00a2; live bid 91\u00a2. No exit trigger yet \u2014 still watching until settlement or a flip.",
+          "btc_price": 51622.94,
+          "strike": 51620.18,
+          "yes_ask": 0.909,
+          "no_ask": 0.092,
+          "side": "yes",
+          "ask": null,
+          "contracts": 7,
+          "entry_price": 0.62,
+          "cash": 173.43,
+          "book_id": "v2",
+          "book_label": "Version 2.2",
+          "open_count": 1
         }
       ],
-      "equity": 175.25,
-      "pnl": 75.25,
-      "pnl_pct": 75.25,
+      "equity": 179.79,
+      "pnl": 79.79,
+      "pnl_pct": 79.79,
       "amount_bought": 283.24,
       "contracts_total": 459,
       "wins": 33,
@@ -17355,14 +17360,14 @@
       "next_stake_label": "Next stake: $4 or $8 by fair-value edge (no press)",
       "created_at": "2026-11-29T11:35:26Z",
       "events": [],
-      "net_pnl": 75.25,
-      "updated_at": "2026-12-04T05:37:40Z",
-      "updated_at_pt": "Dec 3, 2026, 9:37 PM PT"
+      "net_pnl": 79.79,
+      "updated_at": "2026-12-04T05:42:40Z",
+      "updated_at_pt": "Dec 3, 2026, 9:42 PM PT"
     },
     "leader": "v2",
     "leader_label": "Version 2 ahead",
-    "leader_margin": 65.24,
-    "leader_text": "Version 2 ahead by +$65.24",
+    "leader_margin": 69.78,
+    "leader_text": "Version 2 ahead by +$69.78",
     "v1_retired": true,
     "choice": {
       "v1": {
@@ -17377,15 +17382,15 @@
       "v2": {
         "action": "HOLD",
         "label": "HOLD YES",
-        "reason": "Holding YES from 62\u00a2; live bid 26\u00a2. No exit trigger yet \u2014 still watching until settlement or a flip.",
+        "reason": "Holding YES from 62\u00a2; live bid 91\u00a2. No exit trigger yet \u2014 still watching until settlement or a flip.",
         "side": "yes",
         "ask": null,
         "strength": null,
         "base_stake": null
       }
     },
-    "updated_at": "2026-12-04T05:37:40Z",
-    "updated_at_pt": "Dec 3, 2026, 9:37 PM PT"
+    "updated_at": "2026-12-04T05:42:40Z",
+    "updated_at_pt": "Dec 3, 2026, 9:42 PM PT"
   },
   "race_archive": [
     {
