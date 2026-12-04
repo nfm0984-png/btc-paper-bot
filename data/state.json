@@ -10034,11 +10034,16 @@
       "t": 1796360561,
       "t_pt": "Dec 3, 2026, 9:02 PM PT",
       "equity": 171.99
+    },
+    {
+      "t": 1796360860,
+      "t_pt": "Dec 3, 2026, 9:07 PM PT",
+      "equity": 171.99
     }
   ],
   "created_at": "2026-11-26T18:33:31Z",
-  "updated_at": "2026-12-04T05:02:41Z",
-  "updated_at_pt": "Dec 3, 2026, 9:02 PM PT",
+  "updated_at": "2026-12-04T05:07:40Z",
+  "updated_at_pt": "Dec 3, 2026, 9:07 PM PT",
   "session": {
     "starting_balance": 40.0,
     "stake": 5.0,
@@ -15270,30 +15275,6 @@
       ],
       "checks": [
         {
-          "t": "2026-12-03T18:55:36Z",
-          "t_pt": "Dec 3, 2026, 10:55 AM PT",
-          "ticker": "KXBTC15M-26DEC031400-00",
-          "close_time": "2026-12-03T19:00:00Z",
-          "close_time_pt": "Dec 3, 2026, 11:00 AM PT",
-          "window_label": "10:45 AM \u2013 11:00 AM PT",
-          "action": "WAIT",
-          "label": "WAIT \u2014 No Trade",
-          "reason": "Choppy / no clean edge: price is below the strike, but the 1-minute trend/momentum is not cleanly bearish (MACD histogram is still positive); Yes ask 16\u00a2.",
-          "reason_full": "Choppy / no clean edge: price is below the strike, but the 1-minute trend/momentum is not cleanly bearish (MACD histogram is still positive); Yes ask 16\u00a2.",
-          "btc_price": 51758.85,
-          "strike": 52101.94,
-          "yes_ask": 0.16,
-          "no_ask": 0.85,
-          "side": null,
-          "ask": null,
-          "contracts": null,
-          "entry_price": null,
-          "cash": 156.68,
-          "book_id": "v2",
-          "book_label": "Version 2.2",
-          "open_count": 0
-        },
-        {
           "t": "2026-12-03T19:00:36Z",
           "t_pt": "Dec 3, 2026, 11:00 AM PT",
           "ticker": "KXBTC15M-26DEC031415-15",
@@ -17188,6 +17169,30 @@
           "book_id": "v2",
           "book_label": "Version 2.2",
           "open_count": 0
+        },
+        {
+          "t": "2026-12-04T05:07:40Z",
+          "t_pt": "Dec 3, 2026, 9:07 PM PT",
+          "ticker": "KXBTC15M-26DEC040015-15",
+          "close_time": "2026-12-04T05:15:00Z",
+          "close_time_pt": "Dec 3, 2026, 9:15 PM PT",
+          "window_label": "9:00 PM \u2013 9:15 PM PT",
+          "action": "WAIT",
+          "label": "WAIT \u2014 No Edge",
+          "reason": "43 strike, but No is already 70\u00a2 \u2014 too expensive (bot only buys 35\u00a2\u201365\u00a2).",
+          "reason_full": "43 strike, but No is already 70\u00a2 \u2014 too expensive (bot only buys 35\u00a2\u201365\u00a2).",
+          "btc_price": 51493.86,
+          "strike": 51581.43,
+          "yes_ask": 0.31,
+          "no_ask": 0.7,
+          "side": null,
+          "ask": null,
+          "contracts": null,
+          "entry_price": null,
+          "cash": 177.89,
+          "book_id": "v2",
+          "book_label": "Version 2.2",
+          "open_count": 0
         }
       ],
       "equity": 177.89,
@@ -17201,12 +17206,10 @@
       "win_rate": 76.7,
       "next_stake_label": "Next stake: $4 or $8 by fair-value edge (no press)",
       "created_at": "2026-11-29T11:35:26Z",
-      "events": [
-        "Settled NO on KXBTC15M-26DEC040000-00: Settled NO at BTC 51581.43 vs strike 51840.27. PnL +5.36"
-      ],
+      "events": [],
       "net_pnl": 77.89,
-      "updated_at": "2026-12-04T05:02:41Z",
-      "updated_at_pt": "Dec 3, 2026, 9:02 PM PT"
+      "updated_at": "2026-12-04T05:07:40Z",
+      "updated_at_pt": "Dec 3, 2026, 9:07 PM PT"
     },
     "leader": "v2",
     "leader_label": "Version 2 ahead",
@@ -17225,16 +17228,16 @@
       },
       "v2": {
         "action": "WAIT",
-        "label": "WAIT \u2014 Too close to strike",
-        "reason": "BTC +$8.13 vs the $51,581.43 strike. That\u2019s inside a $30 band, so settlement could still flip either way.",
+        "label": "WAIT \u2014 No Edge",
+        "reason": "43 strike, but No is already 70\u00a2 \u2014 too expensive (bot only buys 35\u00a2\u201365\u00a2).",
         "side": null,
         "ask": null,
         "strength": null,
         "base_stake": null
       }
     },
-    "updated_at": "2026-12-04T05:02:41Z",
-    "updated_at_pt": "Dec 3, 2026, 9:02 PM PT"
+    "updated_at": "2026-12-04T05:07:40Z",
+    "updated_at_pt": "Dec 3, 2026, 9:07 PM PT"
   },
   "race_archive": [
     {
