@@ -10834,11 +10834,16 @@
       "t": 1796403931,
       "t_pt": "Dec 4, 2026, 9:05 AM PT",
       "equity": 170.67
+    },
+    {
+      "t": 1796404231,
+      "t_pt": "Dec 4, 2026, 9:10 AM PT",
+      "equity": 170.67
     }
   ],
   "created_at": "2026-11-26T18:33:31Z",
-  "updated_at": "2026-12-04T17:05:31Z",
-  "updated_at_pt": "Dec 4, 2026, 9:05 AM PT",
+  "updated_at": "2026-12-04T17:10:31Z",
+  "updated_at_pt": "Dec 4, 2026, 9:10 AM PT",
   "session": {
     "starting_balance": 40.0,
     "stake": 5.0,
@@ -10992,7 +10997,7 @@
           "no opposite-side buys"
         ],
         "exit": "hold to settlement",
-        "rules": "Buys the side BTC is on (Yes above the strike, No below) when BTC is at least $25 from the strike, the ask is 35\u201365\u00a2, and 2+ minutes remain. Scores the 1m EMA 9/21/50, MACD, RSI and the 5-minute trend to pick its conviction. The 5-minute trend must confirm. The 1-hour trend must not point against the side. At least 3 of 6 chart checks must line up. At most 1 ticket per 15-minute window and never the opposite side of a held ticket. Holds every ticket to official Kalshi settlement (no early exits).",
+        "rules": "Buys the side BTC is on (Yes above the strike, No below) when BTC is at least $25 from the strike, the ask is 35\u201365\u00a2, and 2+ minutes remain. Scores the 1m EMA 9/21/50, MACD, RSI and the 5-minute trend to pick its conviction. The 5-minute trend must confirm. The 1-hour trend must not point against the side. At most 1 ticket per 15-minute window and never the opposite side of a held ticket. Holds every ticket to official Kalshi settlement (no early exits).",
         "params": {
           "min_ask_cents": 35,
           "max_ask_cents": 65,
@@ -11006,7 +11011,7 @@
           "max_chop_ratio": 1.0,
           "min_volatility_usd": 0.0,
           "require_vwap_side": false,
-          "min_aligns": 3,
+          "min_aligns": 0,
           "skip_lo_cents": 0,
           "skip_hi_cents": 0,
           "exit_mode": "hold"
@@ -16199,30 +16204,6 @@
       ],
       "checks": [
         {
-          "t": "2026-12-04T10:30:19Z",
-          "t_pt": "Dec 4, 2026, 2:30 AM PT",
-          "ticker": null,
-          "close_time": null,
-          "close_time_pt": null,
-          "window_label": null,
-          "action": "WAIT",
-          "label": "WAIT \u2014 No Trade",
-          "reason": "The contract strike is not posted yet.",
-          "reason_full": "The contract strike is not posted yet.",
-          "btc_price": 51423.69,
-          "strike": null,
-          "yes_ask": null,
-          "no_ask": null,
-          "side": null,
-          "ask": null,
-          "contracts": null,
-          "entry_price": null,
-          "cash": 185.02,
-          "book_id": "v2",
-          "book_label": "Version 2.2",
-          "open_count": 0
-        },
-        {
           "t": "2026-12-04T10:35:20Z",
           "t_pt": "Dec 4, 2026, 2:35 AM PT",
           "ticker": "KXBTC15M-26DEC040545-45",
@@ -18117,6 +18098,30 @@
           "book_id": "v2",
           "book_label": "Version 2.2",
           "open_count": 0
+        },
+        {
+          "t": "2026-12-04T17:10:31Z",
+          "t_pt": "Dec 4, 2026, 9:10 AM PT",
+          "ticker": "KXBTC15M-26DEC041215-15",
+          "close_time": "2026-12-04T17:15:00Z",
+          "close_time_pt": "Dec 4, 2026, 9:15 AM PT",
+          "window_label": "9:00 AM \u2013 9:15 AM PT",
+          "action": "WAIT",
+          "label": "WAIT \u2014 No Edge",
+          "reason": "44 strike, but No is already 89\u00a2 \u2014 too expensive (bot only buys 35\u00a2\u201365\u00a2).",
+          "reason_full": "44 strike, but No is already 89\u00a2 \u2014 too expensive (bot only buys 35\u00a2\u201365\u00a2).",
+          "btc_price": 50631.72,
+          "strike": 50687.44,
+          "yes_ask": 0.12,
+          "no_ask": 0.89,
+          "side": null,
+          "ask": null,
+          "contracts": null,
+          "entry_price": null,
+          "cash": 176.57,
+          "book_id": "v2",
+          "book_label": "Version 2.2",
+          "open_count": 0
         }
       ],
       "equity": 176.57,
@@ -18132,8 +18137,8 @@
       "created_at": "2026-11-29T11:35:26Z",
       "events": [],
       "net_pnl": 76.57,
-      "updated_at": "2026-12-04T17:05:31Z",
-      "updated_at_pt": "Dec 4, 2026, 9:05 AM PT"
+      "updated_at": "2026-12-04T17:10:31Z",
+      "updated_at_pt": "Dec 4, 2026, 9:10 AM PT"
     },
     "leader": "v2",
     "leader_label": "Version 2 ahead",
@@ -18153,15 +18158,15 @@
       "v2": {
         "action": "WAIT",
         "label": "WAIT \u2014 No Edge",
-        "reason": "44 strike, but No is already 79\u00a2 \u2014 too expensive (bot only buys 35\u00a2\u201365\u00a2).",
+        "reason": "44 strike, but No is already 89\u00a2 \u2014 too expensive (bot only buys 35\u00a2\u201365\u00a2).",
         "side": null,
         "ask": null,
         "strength": null,
         "base_stake": null
       }
     },
-    "updated_at": "2026-12-04T17:05:31Z",
-    "updated_at_pt": "Dec 4, 2026, 9:05 AM PT"
+    "updated_at": "2026-12-04T17:10:31Z",
+    "updated_at_pt": "Dec 4, 2026, 9:10 AM PT"
   },
   "race_archive": [
     {
