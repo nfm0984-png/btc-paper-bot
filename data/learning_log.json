@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-04T17:08:21Z",
-  "updated_at_pt": "Dec 4, 2026, 9:08 AM PT",
+  "updated_at": "2026-12-04T19:04:01Z",
+  "updated_at_pt": "Dec 4, 2026, 11:04 AM PT",
   "runs": [
     {
       "t": "2026-11-26T20:02:10Z",
@@ -16490,6 +16490,138 @@
           "ending_equity": 235.01
         },
         "best": "v1_aligns_0"
+      }
+    },
+    {
+      "t": "2026-12-04T19:04:01Z",
+      "t_pt": "Dec 4, 2026, 11:04 AM PT",
+      "windows": 1328,
+      "train_windows": 929,
+      "val_windows": 399,
+      "candidates_tested": 65,
+      "live_version": 24,
+      "live": {
+        "train": {
+          "trade_count": 35,
+          "wins": 25,
+          "losses": 10,
+          "win_rate": 71.4,
+          "net_pnl": 19.92,
+          "profit_factor": 1.47,
+          "max_drawdown_pct": 8.27,
+          "ending_equity": 119.92
+        },
+        "val": {
+          "trade_count": 27,
+          "wins": 23,
+          "losses": 4,
+          "win_rate": 85.2,
+          "net_pnl": 58.62,
+          "profit_factor": 4.432,
+          "max_drawdown_pct": 3.88,
+          "ending_equity": 158.62
+        },
+        "overall": {
+          "trade_count": 62,
+          "wins": 48,
+          "losses": 14,
+          "win_rate": 77.4,
+          "net_pnl": 78.54,
+          "profit_factor": 2.321,
+          "max_drawdown_pct": 8.27,
+          "ending_equity": 178.54
+        }
+      },
+      "best_candidate": {
+        "name": "chart_1m_5m",
+        "params": {
+          "min_entry_cents": 35,
+          "max_entry_cents": 65,
+          "min_strike_gap_usd": 30.0,
+          "min_mins_left": 2,
+          "max_mins_left": 15,
+          "rsi_bull_min": 55.0,
+          "rsi_bull_max": 70.0,
+          "rsi_bear_min": 25.0,
+          "rsi_bear_max": 48.0,
+          "require_ema50_align": true,
+          "require_5m_align": true,
+          "min_volatility_usd": 0.0,
+          "max_chop_ratio": 0.8,
+          "ema_flat_dollars": 8.0,
+          "chart_mode": "1m_5m",
+          "require_15m_align": false,
+          "require_1h_align": false,
+          "min_fair_edge": 0.0,
+          "max_spread_cents": 20.0,
+          "enable_early_exits": false,
+          "tp_bid": 0.8,
+          "tp_gain": 0.15,
+          "sl_drop": 0.12,
+          "tp_require_stall": false,
+          "sl_require_reversal": false,
+          "fair_giveback": false,
+          "exit_mode": "hold",
+          "htf_gate": "off",
+          "require_vwap_side": false
+        },
+        "train": {
+          "trade_count": 43,
+          "wins": 28,
+          "losses": 15,
+          "win_rate": 65.1,
+          "net_pnl": 4.81,
+          "profit_factor": 1.072,
+          "max_drawdown_pct": 15.45,
+          "ending_equity": 104.81
+        },
+        "val": {
+          "trade_count": 30,
+          "wins": 25,
+          "losses": 5,
+          "win_rate": 83.3,
+          "net_pnl": 59.06,
+          "profit_factor": 3.672,
+          "max_drawdown_pct": 6.2,
+          "ending_equity": 159.06
+        },
+        "overall": {
+          "trade_count": 73,
+          "wins": 53,
+          "losses": 20,
+          "win_rate": 72.6,
+          "net_pnl": 63.87,
+          "profit_factor": 1.72,
+          "max_drawdown_pct": 15.45,
+          "ending_equity": 163.87
+        }
+      },
+      "promoted_to": null,
+      "promoted_params": null,
+      "decision": "KEPT v24",
+      "takeaway": "A candidate that changed 5-minute filter from off to on, chart mode from 1m_15m to 1m_5m, and 15-minute filter from on to off looked better on unseen windows (+$59.06 vs live +$58.62), but a promotion landed too recently \u2014 kept v24.",
+      "reason": "unseen P&L +$59.06 does not beat live +$58.62 by \u2265+$1.50",
+      "chart_scorecard": {
+        "best_chart": "5m",
+        "best_exit": "hold to expiry",
+        "best_reader": "no fair-edge gate",
+        "takeaway": "Best unseen chart is 5m (+$59.06, 83.3% WR on 30 trades). Best market-reader gate is no fair-edge gate (+$58.62). Best exit rule is hold to expiry (+$58.62, 85.2% WR on 27 trades) on 1328 windows with a full bid path.",
+        "windows_with_exit_path": 1328
+      },
+      "v1": {
+        "takeaway": "Kept Version 1.2 rules (overall drawdown 35.9% blows up vs live 23.6%).",
+        "promoted": false,
+        "live_val": {
+          "trade_count": 62,
+          "wins": 50,
+          "losses": 12,
+          "win_rate": 80.6,
+          "net_pnl": 152.85,
+          "profit_factor": 2.846,
+          "max_drawdown_pct": 7.64,
+          "ending_equity": 252.85
+        },
+        "best": "v1_max_ask_75"
       }
     }
   ]
