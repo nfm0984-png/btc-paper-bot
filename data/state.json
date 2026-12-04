@@ -10299,11 +10299,16 @@
       "t": 1796377468,
       "t_pt": "Dec 4, 2026, 1:44 AM PT",
       "equity": 174.53
+    },
+    {
+      "t": 1796377769,
+      "t_pt": "Dec 4, 2026, 1:49 AM PT",
+      "equity": 174.53
     }
   ],
   "created_at": "2026-11-26T18:33:31Z",
-  "updated_at": "2026-12-04T09:44:28Z",
-  "updated_at_pt": "Dec 4, 2026, 1:44 AM PT",
+  "updated_at": "2026-12-04T09:49:29Z",
+  "updated_at_pt": "Dec 4, 2026, 1:49 AM PT",
   "session": {
     "starting_balance": 40.0,
     "stake": 5.0,
@@ -15567,30 +15572,6 @@
       ],
       "checks": [
         {
-          "t": "2026-12-04T01:49:15Z",
-          "t_pt": "Dec 3, 2026, 5:49 PM PT",
-          "ticker": "KXBTC15M-26DEC032100-00",
-          "close_time": "2026-12-04T02:00:00Z",
-          "close_time_pt": "Dec 3, 2026, 6:00 PM PT",
-          "window_label": "5:45 PM \u2013 6:00 PM PT",
-          "action": "WAIT",
-          "label": "WAIT \u2014 No Trade",
-          "reason": "Choppy / no clean edge: price is below the strike, but the 1-minute trend/momentum is not cleanly bearish (MACD histogram is still positive); Yes ask 16\u00a2.",
-          "reason_full": "Choppy / no clean edge: price is below the strike, but the 1-minute trend/momentum is not cleanly bearish (MACD histogram is still positive); Yes ask 16\u00a2.",
-          "btc_price": 52455.42,
-          "strike": 52798.34,
-          "yes_ask": 0.16,
-          "no_ask": 0.85,
-          "side": null,
-          "ask": null,
-          "contracts": null,
-          "entry_price": null,
-          "cash": 163.83,
-          "book_id": "v2",
-          "book_label": "Version 2.2",
-          "open_count": 0
-        },
-        {
           "t": "2026-12-04T01:54:16Z",
           "t_pt": "Dec 3, 2026, 5:54 PM PT",
           "ticker": "KXBTC15M-26DEC032100-00",
@@ -17485,6 +17466,30 @@
           "book_id": "v2",
           "book_label": "Version 2.2",
           "open_count": 0
+        },
+        {
+          "t": "2026-12-04T09:49:29Z",
+          "t_pt": "Dec 4, 2026, 1:49 AM PT",
+          "ticker": "KXBTC15M-26DEC040500-00",
+          "close_time": "2026-12-04T10:00:00Z",
+          "close_time_pt": "Dec 4, 2026, 2:00 AM PT",
+          "window_label": "1:45 AM \u2013 2:00 AM PT",
+          "action": "WAIT",
+          "label": "WAIT \u2014 No Edge",
+          "reason": "77 strike, but No is already 77\u00a2 \u2014 too expensive (bot only buys 35\u00a2\u201365\u00a2).",
+          "reason_full": "77 strike, but No is already 77\u00a2 \u2014 too expensive (bot only buys 35\u00a2\u201365\u00a2).",
+          "btc_price": 50694.12,
+          "strike": 50760.77,
+          "yes_ask": 0.24,
+          "no_ask": 0.77,
+          "side": null,
+          "ask": null,
+          "contracts": null,
+          "entry_price": null,
+          "cash": 180.43,
+          "book_id": "v2",
+          "book_label": "Version 2.2",
+          "open_count": 0
         }
       ],
       "equity": 180.43,
@@ -17500,8 +17505,8 @@
       "created_at": "2026-11-29T11:35:26Z",
       "events": [],
       "net_pnl": 80.43,
-      "updated_at": "2026-12-04T09:44:28Z",
-      "updated_at_pt": "Dec 4, 2026, 1:44 AM PT"
+      "updated_at": "2026-12-04T09:49:29Z",
+      "updated_at_pt": "Dec 4, 2026, 1:49 AM PT"
     },
     "leader": "v2",
     "leader_label": "Version 2 ahead",
@@ -17520,16 +17525,16 @@
       },
       "v2": {
         "action": "WAIT",
-        "label": "WAIT \u2014 Too close to expiry",
-        "reason": "Only 0:32 left in this window. The bot stands aside under 2 minutes.",
+        "label": "WAIT \u2014 No Edge",
+        "reason": "77 strike, but No is already 77\u00a2 \u2014 too expensive (bot only buys 35\u00a2\u201365\u00a2).",
         "side": null,
         "ask": null,
         "strength": null,
         "base_stake": null
       }
     },
-    "updated_at": "2026-12-04T09:44:28Z",
-    "updated_at_pt": "Dec 4, 2026, 1:44 AM PT"
+    "updated_at": "2026-12-04T09:49:29Z",
+    "updated_at_pt": "Dec 4, 2026, 1:49 AM PT"
   },
   "race_archive": [
     {
