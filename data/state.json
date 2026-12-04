@@ -10439,11 +10439,16 @@
       "t": 1796383018,
       "t_pt": "Dec 4, 2026, 3:16 AM PT",
       "equity": 175.06
+    },
+    {
+      "t": 1796383318,
+      "t_pt": "Dec 4, 2026, 3:21 AM PT",
+      "equity": 175.06
     }
   ],
   "created_at": "2026-11-26T18:33:31Z",
-  "updated_at": "2026-12-04T11:16:58Z",
-  "updated_at_pt": "Dec 4, 2026, 3:16 AM PT",
+  "updated_at": "2026-12-04T11:21:58Z",
+  "updated_at_pt": "Dec 4, 2026, 3:21 AM PT",
   "session": {
     "starting_balance": 40.0,
     "stake": 5.0,
@@ -15771,30 +15776,6 @@
       ],
       "checks": [
         {
-          "t": "2026-12-04T03:05:04Z",
-          "t_pt": "Dec 3, 2026, 7:05 PM PT",
-          "ticker": "KXBTC15M-26DEC032215-15",
-          "close_time": "2026-12-04T03:15:00Z",
-          "close_time_pt": "Dec 3, 2026, 7:15 PM PT",
-          "window_label": "7:00 PM \u2013 7:15 PM PT",
-          "action": "WAIT",
-          "label": "WAIT \u2014 No Edge",
-          "reason": "44 strike, but Yes is already 82\u00a2 \u2014 too expensive (bot only buys 35\u00a2\u201365\u00a2).",
-          "reason_full": "44 strike, but Yes is already 82\u00a2 \u2014 too expensive (bot only buys 35\u00a2\u201365\u00a2).",
-          "btc_price": 52198.79,
-          "strike": 51924.44,
-          "yes_ask": 0.82,
-          "no_ask": 0.19,
-          "side": null,
-          "ask": null,
-          "contracts": null,
-          "entry_price": null,
-          "cash": 172.55,
-          "book_id": "v2",
-          "book_label": "Version 2.2",
-          "open_count": 0
-        },
-        {
           "t": "2026-12-04T03:10:04Z",
           "t_pt": "Dec 3, 2026, 7:10 PM PT",
           "ticker": "KXBTC15M-26DEC032215-15",
@@ -17689,6 +17670,30 @@
           "book_id": "v2",
           "book_label": "Version 2.2",
           "open_count": 0
+        },
+        {
+          "t": "2026-12-04T11:21:58Z",
+          "t_pt": "Dec 4, 2026, 3:21 AM PT",
+          "ticker": "KXBTC15M-26DEC040630-30",
+          "close_time": "2026-12-04T11:30:00Z",
+          "close_time_pt": "Dec 4, 2026, 3:30 AM PT",
+          "window_label": "3:15 AM \u2013 3:30 AM PT",
+          "action": "WAIT",
+          "label": "WAIT \u2014 No Trade",
+          "reason": "Choppy / no clean edge: price is above the strike, but the 1-minute trend/momentum is not cleanly bullish (EMAs are flat \u2014 looks choppy; RSI 48 is short of the 55 momentum mark); Yes ask 54\u00a2.",
+          "reason_full": "Choppy / no clean edge: price is above the strike, but the 1-minute trend/momentum is not cleanly bullish (EMAs are flat \u2014 looks choppy; RSI 48 is short of the 55 momentum mark); Yes ask 54\u00a2.",
+          "btc_price": 51296.62,
+          "strike": 51181.24,
+          "yes_ask": 0.54,
+          "no_ask": 0.47,
+          "side": null,
+          "ask": null,
+          "contracts": null,
+          "entry_price": null,
+          "cash": 180.96,
+          "book_id": "v2",
+          "book_label": "Version 2.2",
+          "open_count": 0
         }
       ],
       "equity": 180.96,
@@ -17702,12 +17707,10 @@
       "win_rate": 76.1,
       "next_stake_label": "Next stake: $4 or $8 by fair-value edge (no press)",
       "created_at": "2026-11-29T11:35:26Z",
-      "events": [
-        "Settled NO on KXBTC15M-26DEC040615-15: Settled YES at BTC 51181.24 vs strike 51168.32. PnL -4.06"
-      ],
+      "events": [],
       "net_pnl": 80.96,
-      "updated_at": "2026-12-04T11:16:58Z",
-      "updated_at_pt": "Dec 4, 2026, 3:16 AM PT"
+      "updated_at": "2026-12-04T11:21:58Z",
+      "updated_at_pt": "Dec 4, 2026, 3:21 AM PT"
     },
     "leader": "v2",
     "leader_label": "Version 2 ahead",
@@ -17727,15 +17730,15 @@
       "v2": {
         "action": "WAIT",
         "label": "WAIT \u2014 No Trade",
-        "reason": "Choppy / no clean edge: price is above the strike, but the 1-minute trend/momentum is not cleanly bullish (RSI 55 is short of the 55 momentum mark); Yes ask 62\u00a2.",
+        "reason": "Choppy / no clean edge: price is above the strike, but the 1-minute trend/momentum is not cleanly bullish (EMAs are flat \u2014 looks choppy; RSI 48 is short of the 55 momentum mark); Yes ask 54\u00a2.",
         "side": null,
         "ask": null,
         "strength": null,
         "base_stake": null
       }
     },
-    "updated_at": "2026-12-04T11:16:58Z",
-    "updated_at_pt": "Dec 4, 2026, 3:16 AM PT"
+    "updated_at": "2026-12-04T11:21:58Z",
+    "updated_at_pt": "Dec 4, 2026, 3:21 AM PT"
   },
   "race_archive": [
     {
