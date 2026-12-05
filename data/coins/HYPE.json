@@ -33,6 +33,19 @@
       "yes_ask": 0.62,
       "no_ask": 0.39,
       "fill": null
+    },
+    {
+      "t": "2026-12-05T22:15:03Z",
+      "t_pt": "Dec 5, 2026, 2:15 PM PT",
+      "action": "WAIT",
+      "label": "WAIT \u2014 No Trade",
+      "reason": "The contract strike is not posted yet.",
+      "ticker": null,
+      "price": 59.82,
+      "strike": null,
+      "yes_ask": null,
+      "no_ask": null,
+      "fill": null
     }
   ],
   "windows": {},
@@ -53,48 +66,25 @@
     "gross_loss": 0.0,
     "net_pnl": 0.0
   },
-  "market": {
-    "ticker": "KXHYPE15M-26DEC051715-15",
-    "event_ticker": "KXHYPE15M-26DEC051715",
-    "title": "HYPE price up in next 15 mins?",
-    "subtitle": "Target Price: $59.9525",
-    "status": "active",
-    "strike": 59.9525,
-    "open_time": "2026-12-05T22:00:00Z",
-    "open_time_pt": "Dec 5, 2026, 2:00 PM PT",
-    "close_time": "2026-12-05T22:15:00Z",
-    "close_time_pt": "Dec 5, 2026, 2:15 PM PT",
-    "remaining_sec": 276,
-    "yes_bid": 0.61,
-    "yes_ask": 0.62,
-    "no_bid": 0.38,
-    "no_ask": 0.39,
-    "last": 0.6,
-    "volume": 41895.12,
-    "result": null,
-    "expiration_value": null,
-    "kalshi_url": "https://kalshi.com/markets/kxhype15m/kxhype15m-26dec051715-15",
-    "rules": "If the simple average of the sixty seconds of CF Benchmarks' HYPEUSDRTI before 5:15 PM EST on Dec 5, 2026 is at least the simple average of the sixty seconds of CF Benchmarks' HYPEUSDRTI before 5:00 PM EST on December 5, 2026, then the market resolves to Yes.",
-    "window": "2:00 PM \u2013 2:15 PM PT"
-  },
+  "market": null,
   "activity": {
     "avg_settled_volume": 55926.0,
-    "live_volume": 41895.12,
-    "open_interest": 9782.99,
-    "spread": 0.01,
+    "live_volume": null,
+    "open_interest": null,
+    "spread": null,
     "thin": false,
     "thin_reasons": []
   },
-  "price": 60.03,
+  "price": 59.82,
   "price_src": "coinbase",
   "candle_src": "coinbase",
-  "scale_vs_btc": 0.001372158508422786,
+  "scale_vs_btc": 0.0013701799191451836,
   "gates_scaled": {
-    "min_strike_gap": 0.04116475525268358,
-    "ema_flat": 0.010977268067382287,
-    "min_strike_gap_pct": 0.06857363860183838
+    "min_strike_gap": 0.04110539757435551,
+    "ema_flat": 0.010961439353161469,
+    "min_strike_gap_pct": 0.06871514138140339
   },
   "events": [],
-  "updated_at": "2026-12-05T22:10:24Z",
-  "updated_at_pt": "Dec 5, 2026, 2:10 PM PT"
+  "updated_at": "2026-12-05T22:15:03Z",
+  "updated_at_pt": "Dec 5, 2026, 2:15 PM PT"
 }
