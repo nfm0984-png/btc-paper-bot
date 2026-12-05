@@ -6,8 +6,8 @@ Bitcoin account (balance, open BTC positions, today/all-time P&L, record, full f
 
 Real-money rules (hard-coded in `live_trader.py`; the hourly learner never changes them): $50 bankroll
 (open risk + new ticket never exceeds $50 + realized P&L, and the live Kalshi balance is checked before each order),
-flat $4–$15 per ticket incl. fee ($4 on V2's thin-edge tier, $15 on its 8¢+ edge tier), one entry per 15-minute window,
-limit immediate-or-cancel orders at or better than the Version 2 signal price, $10 daily loss stop per PT day
+flat $4 per ticket incl. fee (no $15 bets for now), one entry per 15-minute window,
+limit immediate-or-cancel orders at most 3¢ above the Version 2 signal price (capped at 99¢), $10 daily loss stop per PT day
 (worst case incl. open tickets). Orders are sent only when the repo variable `LIVE_TRADING` is `on`
 (`LIVE_DRY_RUN=1` builds and signs but never sends). Secrets: `KALSHI_API_KEY_ID`, `KALSHI_PRIVATE_KEY`,
 `KALSHI_SCANNER_PASSCODE` (Actions secrets only). The live ledger `docs/live.json` is AES-GCM encrypted with the same

@@ -7,13 +7,13 @@ Safety (all hard-coded here; the hourly learner never reads or writes these):
   * Kill switch: orders go out only when env LIVE_TRADING == "on" (GitHub repo variable). Anything else = OFF.
   * LIVE_DRY_RUN=1 builds + signs the order but never sends it.
   * Bankroll $50: open risk + new ticket never exceeds $50 + realized P&L; live Kalshi balance checked first.
-  * Flat $4-$15 per ticket incl. fee (V2 $4 thin-edge tier -> $4 live, V2 $8 / 8¢+ edge tier -> $15 live). No press, no doubling.
+  * Flat $4 per ticket incl. fee (every live bet is $4 for now; no $15 bets). No press, no doubling.
   * One entry attempt per 15-minute window. $10 daily loss stop per PT day (worst case incl. open tickets).
   * Limit IOC orders only (no resting orders, no market sweeps). Backs off on 429.
 Secrets (KALSHI_API_KEY_ID, KALSHI_PRIVATE_KEY, KALSHI_SCANNER_PASSCODE) are read from env and never printed.
 The full ledger is AES-GCM encrypted in data/live_private.json; a stripped copy for the dashboard is encrypted in docs/live.json
 (same passcode gate as Noel's other dashboards).
-Fill tolerance: the limit is the V2 signal price + 2c (cap 99c); contracts are sized at that limit and rounded up so the worst-case cost is at least the $4/$15 stake.
+Fill tolerance: the limit is the V2 signal price + 3c (cap 99c); contracts are sized at that limit and rounded up so the worst-case cost is at least the $4 stake.
 """
 from __future__ import annotations
 
@@ -31,20 +31,20 @@ PT = ZoneInfo("America/Los_Angeles")
 # ---- live risk limits (NOT learnable; learn.py never touches this file) ----
 BANKROLL_START = 50.00          # trading cap (open risk + new ticket); NOT the dashboard baseline
 STAKE_SMALL = 4.00
-STAKE_BIG = 15.00
+STAKE_BIG = 4.00            # Dec 4, 2026 (Noel): $4 only for now; was 15
 STAKE_MIN = 4.00
-STAKE_MAX = 15.00
-V2_BIG_TIER = 8.00          # V2 paper stake that means "edge >= 8c" -> $15 live
+STAKE_MAX = 4.00            # Dec 4, 2026 (Noel): $4 only for now; was 15
+V2_BIG_TIER = 8.00          # V2 paper stake that means "edge >= 8c" -> STAKE_BIG live (currently $4; was $15)
 DAILY_LOSS_STOP = 10.00
 FEE_RATE = 0.07
 MIN_PRICE = 0.05
 MAX_PRICE = 0.95
-FILL_TOLERANCE = 0.02       # Dec 3, 2026 (Noel): limit = signal + 2c, capped at 99c. Hard-coded, NOT learnable.
+FILL_TOLERANCE = 0.03       # Dec 4, 2026 (Noel): limit = signal + 3c, capped at 99c. Hard-coded, NOT learnable.
 MAX_LIMIT = 0.99
 
 # Display-only tracker baseline. Dec 3, 3:11 PM PT reset; Noel then set the start to exactly $50.00.
 # The Live tab shows bot bankroll ($50 + the bot's own settled P&L) only — never the whole-account Kalshi total.
-# Does not change the $50 trading cap, $4/$15 stakes, $10 daily stop, +2c tolerance, or signal logic.
+# Does not change the $50 trading cap, $4 stakes, $10 daily stop, +3c tolerance, or signal logic.
 DISPLAY_START_BALANCE = 50.00
 DISPLAY_START_AT = "2026-12-03T23:11:00Z"
 DISPLAY_START_AT_PT = "Dec 3, 3:11 PM PT"
@@ -267,7 +267,7 @@ def taker_fee(n, p):
 
 
 def size(price, target):
-    """Whole contracts whose total (cost + taker fee) is in [$4, target<=$15]. None = skip."""
+    """Whole contracts whose total (cost + taker fee) is in [$4, target<=STAKE_MAX]. None = skip."""
     target = min(max(target, STAKE_MIN), STAKE_MAX)
     best = None
     for n in range(1, 200):
@@ -291,7 +291,7 @@ def size(price, target):
 def size_at_limit(limit_px, target):
     """Smallest whole-contract ticket whose WORST-case total (cost + taker fee, all filled at the limit) is at least the stake.
 
-    Restores the old round-up: tickets cost at least $4 or $15 at the limit (may run a few cents over
+    Restores the old round-up: tickets cost at least the $4 stake at the limit (may run a few cents over
     because contracts are whole). None = skip if even 399 contracts cannot reach the stake.
     """
     target = min(max(target, STAKE_MIN), STAKE_MAX)
@@ -731,7 +731,7 @@ def step(v2_book, now=None):
         if any(t.get("ticker") == ticker for t in st["trades"]):
             block = "already used this window's one entry"
         elif not sized:
-            block = "price %.2f can't make a $4-$15 ticket" % price
+            block = "price %.2f can't make a $4 ticket" % price
         elif daily_stopped(tt):
             block = "daily $10 loss stop hit for %s" % today
         elif tt["realized_today"] - tt["open_today"] - sized[1] < -DAILY_LOSS_STOP - 1e-9:
