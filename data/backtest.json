@@ -1,15 +1,15 @@
 {
-  "start": "2026-11-30T19:30:00Z",
-  "end": "2026-12-05T19:15:00Z",
-  "start_pt": "Nov 30, 2026, 11:30 AM PT",
-  "end_pt": "Dec 5, 2026, 11:15 AM PT",
+  "start": "2026-11-30T19:45:00Z",
+  "end": "2026-12-05T19:30:00Z",
+  "start_pt": "Nov 30, 2026, 11:45 AM PT",
+  "end_pt": "Dec 5, 2026, 11:30 AM PT",
   "days": 5.0,
   "windows_scanned": 471,
   "windows_traded": 31,
   "windows_skipped": 440,
   "skip_reasons": {
-    "WAIT \u2014 Too choppy": 101,
     "WAIT \u2014 No Trade": 146,
+    "WAIT \u2014 Too choppy": 101,
     "WAIT \u2014 No Edge": 56,
     "WAIT \u2014 Too close to strike": 137
   },
@@ -28,11 +28,6 @@
   "gross_loss": 33.94,
   "net_pnl": 39.63,
   "equity_history": [
-    {
-      "t": 1796067060,
-      "t_pt": "Nov 30, 2026, 11:31 AM PT",
-      "equity": 100.0
-    },
     {
       "t": 1796067960,
       "t_pt": "Nov 30, 2026, 11:46 AM PT",
@@ -2382,6 +2377,11 @@
       "t": 1796497260,
       "t_pt": "Dec 5, 2026, 11:01 AM PT",
       "equity": 139.63
+    },
+    {
+      "t": 1796498160,
+      "t_pt": "Dec 5, 2026, 11:16 AM PT",
+      "equity": 139.63
     }
   ],
   "trades": [
@@ -3318,8 +3318,8 @@
   ],
   "assumption_note": "Each window is evaluated once, 1 minute after it opens, using the real Kalshi Yes/No quotes at that minute and Coinbase 1-minute / 5-minute / 15-minute / 1-hour BTC candles, plus a spot-derived fair probability from realized 1-minute volatility. Trades use Version 2's $4 / $8 edge-weighted stake (no 2\u00d7 press) and the official quadratic taker fee. When a full 15-minute Kalshi bid path is available, early take-profit and cut-loss rules are applied on that path; otherwise the ticket is held to official Yes/No settlement. The live bot can also enter later in a window (on a 5-minute scan) and uses live order-book and taker-flow data as a market reader; those live-only prints are not in this backtest.",
   "fee_note": "Paper PnL includes Kalshi\u2019s taker fee: ceil(0.07 \u00d7 contracts \u00d7 price \u00d7 (1 \u2212 price)), rounded up to the next cent.",
-  "generated_at": "2026-12-05T19:26:30Z",
-  "generated_at_pt": "Dec 5, 2026, 11:26 AM PT",
+  "generated_at": "2026-12-05T19:31:31Z",
+  "generated_at_pt": "Dec 5, 2026, 11:31 AM PT",
   "candle_source_1m": "coinbase",
   "candle_source_5m": "coinbase",
   "candle_source_15m": "coinbase",
