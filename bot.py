@@ -53,7 +53,14 @@ SESSION_STAKE = STAKE_NORMAL
 SESSION_MINUTES = 60
 # Head-to-head $100 race: Version 1 (multi-trade) vs Version 2 (strict / learned rules).
 RACE_STARTING = 100.00
-V1_RETIRED = True  # Dec 3, 2026: Version 1 paper trading stopped; Version 2 trades real money (live_trader.py)
+V1_RETIRED = False  # Dec 4, 2026 (Noel): re-enabled as a paper mirror of the live bot (not the old chart book)
+V1_LIVE_MIRROR = True
+V1_MIRROR_ID = "v1-live-mirror-2026-12-04"
+V1_MIRROR_LABEL = "Version 1 (Live mirror, paper)"
+V1_MIRROR_NAME = "Live mirror (paper)"
+V1_MIRROR_BADGE = "LIVE MIRROR · $4 · +3¢ FILL"
+V1_LEGACY_VERSION_LABEL = "Version 1.2"
+V1_LEGACY_METHOD_NAME = "Chart-Confirmed Active"
 RACE_BOOK_KEYS = ("v1", "v2", "every15m", "selective")
 V1_ASK_MIN = 0.35
 V1_ASK_MAX = 0.75
@@ -1933,9 +1940,12 @@ def next_stake_label(
     last_win_stake: Optional[float] = None,
     cash: Optional[float] = None,
     book_id: Optional[str] = None,
+    live_mirror: bool = False,
 ) -> str:
     if book_id == "v2":
         return "Next stake: $4 or $8 by fair-value edge (no press)"
+    if book_id == "v1" and live_mirror:
+        return "Next stake: $4 (same as the live bot)"
     return "Next stake: $4–$8 flat (no press)"
 
 
@@ -2028,6 +2038,8 @@ def lift_race_bankroll(book: dict, target: float = RACE_STARTING) -> dict:
     contracts, record, and Total Gain/Lost stay the same.
     """
     if not isinstance(book, dict):
+        return book
+    if book.get("live_mirror"):
         return book
     try:
         start = float(book.get("starting_balance") or 0)
@@ -3920,9 +3932,15 @@ def finalize_race_book(book: dict, yes_bid: Optional[float], no_bid: Optional[fl
         out["name"] = V2_METHOD_NAME
         out["short_name"] = V2_VERSION_LABEL
     elif out.get("id") == "v1":
-        out["name"] = V1_METHOD_NAME
-        out["short_name"] = V1_VERSION_LABEL
-        out["badge"] = "CHART-CONFIRMED · 1 PER WINDOW"
+        if out.get("live_mirror") or book.get("live_mirror"):
+            out["name"] = V1_MIRROR_NAME
+            out["short_name"] = V1_MIRROR_LABEL
+            out["badge"] = V1_MIRROR_BADGE
+            out["live_mirror"] = True
+        else:
+            out["name"] = V1_METHOD_NAME
+            out["short_name"] = V1_VERSION_LABEL
+            out["badge"] = "CHART-CONFIRMED · 1 PER WINDOW"
     out["cash"] = cash
     out["open_positions"] = opens
     out["position"] = opens[-1] if opens else None
@@ -3938,11 +3956,383 @@ def finalize_race_book(book: dict, yes_bid: Optional[float], no_bid: Optional[fl
     out["win_rate"] = stats["win_rate"]
     out["net_pnl"] = out["pnl"]
     out["next_stake_label"] = next_stake_label(
-        bool(book.get("press_next")), book.get("last_win_stake"), cash, book_id=out.get("id") or book.get("id")
+        bool(book.get("press_next")), book.get("last_win_stake"), cash,
+        book_id=out.get("id") or book.get("id"),
+        live_mirror=bool(out.get("live_mirror") or book.get("live_mirror")),
     )
     out["updated_at"] = iso_utc(now)
     out["updated_at_pt"] = fmt_pt(now)
     return out
+
+
+def v1_mirror_gates_payload() -> dict:
+    """Dashboard gates for the paper live-mirror book. Reuses live_trader limits."""
+    import live_trader as LT
+    tol = int(round(LT.FILL_TOLERANCE * 100))
+    stake = LT.STAKE_SMALL
+    return {
+        "label": V1_MIRROR_LABEL,
+        "entry": [
+            "same V2 signal the live bot uses",
+            f"${stake:.0f} per bet",
+            f"fill if ask ≤ signal + {tol}¢ (cap 99¢)",
+            f"${LT.BANKROLL_START:.0f} cap",
+            f"${LT.DAILY_LOSS_STOP:.0f} daily stop",
+        ],
+        "exit": "hold to official settlement (same as the live bot)",
+        "rules": (
+            "Paper mirror of the live bot. It takes the same entries Version 2 signals "
+            f"(the ones the live bot would take), at ${stake:.0f} per bet, and only counts a fill "
+            f"if the actual ask is within the Version 2 signal plus {tol}¢ (capped at 99¢). "
+            f"Same ${LT.BANKROLL_START:.0f} bankroll cap and ${LT.DAILY_LOSS_STOP:.0f} net daily loss stop "
+            "as live_trader.py. Paper only — it never sends a Kalshi order."
+        ),
+        "params": {
+            "fill_tolerance": LT.FILL_TOLERANCE,
+            "stake": stake,
+            "bankroll_start": LT.BANKROLL_START,
+            "daily_loss_stop": LT.DAILY_LOSS_STOP,
+        },
+    }
+
+
+def new_v1_mirror_book(now: datetime) -> dict:
+    """Fresh $50 paper book that mirrors the live bot. Does not send orders."""
+    import live_trader as LT
+    start = float(LT.BANKROLL_START)
+    book = new_race_book("v1", now)
+    book["name"] = V1_MIRROR_NAME
+    book["short_name"] = V1_MIRROR_LABEL
+    book["badge"] = V1_MIRROR_BADGE
+    book["starting_balance"] = start
+    book["cash"] = start
+    book["equity"] = start
+    book["stake"] = float(LT.STAKE_SMALL)
+    book["live_mirror"] = True
+    book["live_mirror_id"] = V1_MIRROR_ID
+    book["retired"] = False
+    book["retired_note"] = None
+    book["next_stake_label"] = next_stake_label(book_id="v1", live_mirror=True)
+    return book
+
+
+def archive_v1_history_book(book: dict, now: datetime) -> dict:
+    """Keep the retired Version 1.2 book visible without deleting it or touching V2."""
+    trades = dedupe_trades(book.get("trades") or [])
+    stats = trade_stats(trades)
+    opens = positions_of(book)
+    cash = round_money(float(book.get("cash") or 0))
+    equity = round_money(float(book.get("equity") if book.get("equity") is not None else cash))
+    start = float(book.get("starting_balance") or RACE_STARTING)
+    name = f"{book.get('short_name') or V1_LEGACY_VERSION_LABEL} · {book.get('name') or V1_LEGACY_METHOD_NAME}".strip(" ·")
+    label = (
+        f"{name} (Race 3 book), archived {fmt_pt(now)} when Version 1 became the live paper mirror: "
+        f"V1 ${equity:,.2f} ({stats['wins']}–{stats['losses']})"
+        + (" (1+ ticket still settling)" if opens else "")
+    )
+    return {
+        "race_number": "3-v1",
+        "kind": "v1_history",
+        "label": label,
+        "start": book.get("created_at"),
+        "start_pt": None,
+        "ended_at": iso_utc(now),
+        "ended_at_pt": fmt_pt(now),
+        "books": {
+            "v1": {
+                "name": name,
+                "starting_balance": start,
+                "cash": cash,
+                "equity": equity,
+                "pnl": round_money(equity - start),
+                "wins": stats["wins"],
+                "losses": stats["losses"],
+                "trade_count": stats["trade_count"],
+                "win_rate": stats["win_rate"],
+                "net_pnl": stats["net_pnl"],
+                "open_at_end": opens,
+                "trades": trades,
+                "checks": list(book.get("checks") or []),
+            }
+        },
+    }
+
+
+def ensure_v1_live_mirror(state: dict, now: datetime) -> dict:
+    """One-time: archive the old V1 book and start the $50 live-mirror book. V2 is left alone."""
+    if not V1_LIVE_MIRROR:
+        return (state.get("race") or {}) if isinstance(state, dict) else {}
+    race = state.get("race") if isinstance(state, dict) else None
+    if not isinstance(race, dict) or not isinstance(race.get("v1"), dict):
+        return race or {}
+    v1 = race["v1"]
+    if v1.get("live_mirror") and v1.get("live_mirror_id") == V1_MIRROR_ID:
+        v1["retired"] = False
+        v1.pop("retired_note", None)
+        return race
+    has_history = bool(v1.get("trades") or v1.get("checks") or v1.get("open_positions") or v1.get("position"))
+    if has_history:
+        archive = list(state.get("race_archive") or [])
+        archive.append(archive_v1_history_book(v1, now))
+        state["race_archive"] = archive[-10:]
+    race["v1"] = new_v1_mirror_book(now)
+    race["v1_mirror_id"] = V1_MIRROR_ID
+    race["v1_mirror_start"] = iso_utc(now)
+    race["v1_mirror_start_pt"] = fmt_pt(now)
+    race["v1_retired"] = False
+    print(f"  Archived old Version 1 book as history and started {V1_MIRROR_LABEL} at $50. Version 2 is unchanged.", flush=True)
+    return race
+
+
+def v1_mirror_risk_totals(book: dict, now: datetime):
+    """Paper-book risk numbers using live_trader.totals / daily_stopped math."""
+    import live_trader as LT
+    today = now.astimezone(LT.PT).strftime("%Y-%m-%d")
+    rows = []
+    for t in book.get("trades") or []:
+        status = t.get("status")
+        if status == "unfilled":
+            continue
+        entry_iso = t.get("entry_time") or iso_utc(now)
+        pt_day = t.get("pt_day") or LT.pt_day(entry_iso)
+        total = float(t.get("total_in") or t.get("amount_bought") or t.get("total") or 0)
+        if status == "closed":
+            rows.append({"status": "settled", "pnl": float(t.get("pnl") or 0), "pt_day": pt_day, "total": total})
+        elif status == "open":
+            rows.append({"status": "filled", "pt_day": pt_day, "total": total})
+    tt = LT.totals({"trades": rows}, today)
+    return tt, today
+
+
+def _v1_window_attempted(book: dict, ticker: Optional[str]) -> bool:
+    if not ticker:
+        return False
+    for t in book.get("trades") or []:
+        if t.get("ticker") == ticker:
+            return True
+    return False
+
+
+def step_v1_live_mirror(
+    book: dict,
+    v2_book: dict,
+    market: Optional[dict],
+    settled: list[dict],
+    now: datetime,
+    btc_price: float = 0.0,
+) -> tuple[dict, Signal]:
+    """Paper mirror of live_trader.py: same V2 entries, $4, +3c fill, $50 cap, $10 daily stop. Never sends orders."""
+    import live_trader as LT
+
+    book = dict(book)
+    book["live_mirror"] = True
+    book["live_mirror_id"] = book.get("live_mirror_id") or V1_MIRROR_ID
+    book["retired"] = False
+    book.pop("retired_note", None)
+    events: list[str] = list(book.get("events") or [])
+    start = float(book.get("starting_balance") or LT.BANKROLL_START)
+    book["starting_balance"] = start
+    cash = float(book.get("cash") if book.get("cash") is not None else start)
+    trades = list(book.get("trades") or [])
+    positions = positions_of(book)
+
+    cash, positions, trades, events, _closed, _, _ = settle_open_positions(
+        cash, positions, trades, events, settled, [market] if market else [], now,
+    )
+
+    mp = market_payload(market, now) if market else None
+    yes_ask = mp["yes_ask"] if mp else None
+    yes_bid = mp["yes_bid"] if mp else None
+    no_ask = mp["no_ask"] if mp else None
+    no_bid = mp["no_bid"] if mp else None
+
+    sig = Signal("WAIT", "WAIT — No Trade", "No new Version 2 entry this tick, so the live mirror stands aside.")
+    pos = (v2_book or {}).get("position") or None
+    fresh = bool(pos and pos.get("entry_time") == iso_utc(now))
+    if fresh:
+        ticker = pos.get("ticker")
+        side = pos.get("side") or "yes"
+        signal = float(pos.get("entry_price") or 0)
+        ask = yes_ask if side == "yes" else no_ask
+        bid = yes_bid if side == "yes" else no_bid
+        tier = LT.STAKE_BIG if float(pos.get("stake") or 0) >= LT.V2_BIG_TIER - 1e-9 else LT.STAKE_SMALL
+        limit_px = LT.limit_price(signal)
+        sized = LT.size_at_limit(limit_px, tier) if LT.MIN_PRICE <= signal <= LT.MAX_PRICE else None
+        tt, today = v1_mirror_risk_totals(book, now)
+        block = None
+        if _v1_window_attempted(book, ticker):
+            block = "already used this window's one entry"
+        elif not sized:
+            block = "price %.2f can't make a $4 ticket" % signal
+        elif LT.daily_stopped(tt):
+            block = "daily $10 loss stop hit for %s" % today
+        elif tt["realized_today"] - tt["open_today"] - sized[1] < -LT.DAILY_LOSS_STOP - 1e-9:
+            block = "worst case would pass today's $10 loss stop"
+        elif tt["open_risk"] + sized[1] > tt["bankroll"] + 1e-9:
+            block = "bankroll cap: open $%.2f + ticket $%.2f > $%.2f" % (tt["open_risk"], sized[1], tt["bankroll"])
+        elif cash + 1e-9 < (sized[1] if ask is None or ask > limit_px + 1e-9 else min(sized[1], round(sized[0] * float(ask) + LT.taker_fee(sized[0], float(ask)), 2))):
+            # If we would fill, need cash for the actual (better or equal) cost; if unfilled, no cash needed.
+            if ask is not None and ask <= limit_px + 1e-9:
+                block = "not enough paper cash to size the ticket after fees"
+
+        if block:
+            sig = Signal("WAIT", "SKIP", block, side=side, ask=ask, bid=bid)
+            events.append("Live mirror skipped: " + block)
+        elif ask is None:
+            sig = Signal("NO_FILL", "UNFILLED — no ask", "Version 2 signaled %s @ %s but no ask was available, so the live mirror recorded a miss." % (side.upper(), cents_label(signal)), side=side, ask=None, bid=bid)
+            trades.append(_v1_unfilled_log(pos, now, today, signal, limit_px, None, sig.reason))
+            events.append(sig.reason)
+        elif ask > limit_px + 1e-9:
+            reason = (
+                f"Version 2 signaled {side.upper()} @ {cents_label(signal)} (live limit {cents_label(limit_px)}), "
+                f"but the ask was {cents_label(ask)} — unfilled, same as a live IOC miss."
+            )
+            sig = Signal("NO_FILL", f"UNFILLED — ask {cents_label(ask)} > {cents_label(limit_px)} limit", reason, side=side, ask=ask, bid=bid)
+            trades.append(_v1_unfilled_log(pos, now, today, signal, limit_px, ask, reason))
+            events.append(reason)
+        else:
+            n, planned = sized
+            fee = LT.taker_fee(n, float(ask))
+            cost = round_money(n * float(ask))
+            total = round_money(cost + fee)
+            if cash + 1e-9 < total:
+                sig = Signal("WAIT", "SKIP", "not enough paper cash to size the ticket after fees", side=side, ask=ask, bid=bid)
+                events.append("Live mirror skipped: not enough paper cash to size the ticket after fees.")
+            else:
+                reason = (
+                    f"Live mirror of Version 2 {side.upper()} @ signal {cents_label(signal)}: "
+                    f"filled at the ask {cents_label(ask)} (limit {cents_label(limit_px)})."
+                )
+                cash, position, log = _v1_mirror_open(
+                    cash, market or {}, side, float(ask), n, fee, cost, total, tier,
+                    reason, now, today, pos, signal, limit_px, planned,
+                )
+                trades.append(log)
+                positions.append(position)
+                events.append(
+                    f"Opened {position['side'].upper()} {position['contracts']}x {position['ticker']} @ {cents_label(position['entry_price'])} "
+                    f"(bought ${position['total_in']:.2f}, ${position['stake']:.0f} live-mirror ticket)"
+                )
+                sig = Signal(
+                    "HOLD",
+                    f"BOUGHT {position['side'].upper()} @ {cents_label(position['entry_price'])}",
+                    reason,
+                    side=position["side"],
+                    ask=ask,
+                    bid=bid,
+                )
+
+    book["cash"] = round_money(cash)
+    book["open_positions"] = positions
+    book["position"] = positions[-1] if positions else None
+    book["trades"] = trades
+    book["events"] = events[-20:]
+    book["name"] = V1_MIRROR_NAME
+    book["short_name"] = V1_MIRROR_LABEL
+    book["badge"] = V1_MIRROR_BADGE
+    append_race_check(book, sig, market, now, btc_price, book_id="v1")
+    out = finalize_race_book(book, yes_bid, no_bid, now)
+    return out, sig
+
+
+def _v1_unfilled_log(pos: dict, now: datetime, today: str, signal: float, limit_px: float, ask: Optional[float], reason: str) -> dict:
+    return {
+        "status": "unfilled",
+        "ticker": pos.get("ticker"),
+        "side": pos.get("side"),
+        "contracts": 0,
+        "signal_price": round_cent(signal),
+        "limit_price": round_cent(limit_px),
+        "entry_price": round_cent(ask) if ask is not None else None,
+        "ask": round_cent(ask) if ask is not None else None,
+        "entry_fee": 0,
+        "entry_time": iso_utc(now),
+        "entry_time_pt": fmt_pt(now),
+        "pt_day": today,
+        "reason": reason,
+        "strike": pos.get("strike"),
+        "close_time": pos.get("close_time"),
+        "total_in": 0,
+        "amount_bought": 0,
+        "stake": 0,
+        "live_mirror": True,
+        "paper_only": True,
+    }
+
+
+def _v1_mirror_open(
+    cash: float,
+    market: dict,
+    side: str,
+    ask: float,
+    contracts: int,
+    fee: float,
+    cost: float,
+    total: float,
+    stake: float,
+    reason: str,
+    now: datetime,
+    today: str,
+    v2_pos: dict,
+    signal: float,
+    limit_px: float,
+    planned_total: float,
+) -> tuple[float, dict, dict]:
+    cash_after = round_money(cash - total)
+    ticker = market.get("ticker") or v2_pos.get("ticker")
+    position = {
+        "ticker": ticker,
+        "event_ticker": market.get("event_ticker") or v2_pos.get("event_ticker"),
+        "title": market.get("title") or v2_pos.get("title") or "BTC price up in next 15 mins?",
+        "side": side,
+        "contracts": contracts,
+        "entry_price": round_cent(ask),
+        "signal_price": round_cent(signal),
+        "limit_price": round_cent(limit_px),
+        "entry_fee": fee,
+        "cost": cost,
+        "total_in": total,
+        "amount_bought": total,
+        "planned_total": planned_total,
+        "stake": round_money(float(stake)),
+        "pressed": False,
+        "live_mirror": True,
+        "paper_only": True,
+        "entry_time": iso_utc(now),
+        "entry_time_pt": fmt_pt(now),
+        "pt_day": today,
+        "close_time": market.get("close_time") or v2_pos.get("close_time"),
+        "close_time_pt": fmt_pt(market["close_time"]) if market.get("close_time") else v2_pos.get("close_time_pt"),
+        "strike": dollars(market.get("floor_strike")) if market.get("floor_strike") is not None else v2_pos.get("strike"),
+        "reason": reason,
+        "kalshi_url": contract_url(ticker) if ticker else v2_pos.get("kalshi_url"),
+    }
+    log = {
+        "status": "open",
+        "ticker": position["ticker"],
+        "side": side,
+        "contracts": contracts,
+        "entry_price": position["entry_price"],
+        "signal_price": position["signal_price"],
+        "limit_price": position["limit_price"],
+        "entry_fee": fee,
+        "entry_time": position["entry_time"],
+        "entry_time_pt": position["entry_time_pt"],
+        "pt_day": today,
+        "reason": reason,
+        "strike": position["strike"],
+        "running_balance": cash_after,
+        "total_in": total,
+        "amount_bought": total,
+        "planned_total": planned_total,
+        "stake": position["stake"],
+        "pressed": False,
+        "live_mirror": True,
+        "paper_only": True,
+        "close_time": position["close_time"],
+    }
+    return cash_after, position, log
+
 
 
 def step_v1_book(
@@ -4180,7 +4570,17 @@ def run_race(
     except Exception as exc:
         print(f"  Could not grade archived race tickets yet: {exc}", flush=True)
     v1p = v1_params or load_v1_params()
-    if V1_RETIRED:
+    # Step Version 2 first and unchanged so the live bot keeps following V2.
+    v2, sig2 = step_v2_book(
+        dict(race["v2"]), market, settled, ind_1m, ind_5m, btc_price, now,
+        params=params, features=features, strategy_version=strategy_version,
+    )
+    if V1_LIVE_MIRROR:
+        race = ensure_v1_live_mirror(state, now)
+        v1, sig1 = step_v1_live_mirror(
+            dict(race["v1"]), v2, market, settled, now, btc_price=btc_price,
+        )
+    elif V1_RETIRED:
         # Version 1 retired Dec 3, 2026 (Noel): no new paper trades. Its book stays frozen as history.
         v1 = dict(race["v1"])
         v1["retired"] = True
@@ -4191,10 +4591,6 @@ def run_race(
             dict(race["v1"]), market, settled, ind_1m, ind_5m, btc_price, now,
             params=params, features=features, v1=v1p,
         )
-    v2, sig2 = step_v2_book(
-        dict(race["v2"]), market, settled, ind_1m, ind_5m, btc_price, now,
-        params=params, features=features, strategy_version=strategy_version,
-    )
     lead = leader_payload(v1, v2)
     out = {
         "starting_balance": RACE_STARTING,
@@ -4202,14 +4598,17 @@ def run_race(
         "start_pt": race.get("start_pt") or fmt_pt(now),
         "race_number": race.get("race_number") or 1,
         "reset_id": race.get("reset_id"),
-        "gates": {"v1": v1_gates_payload(v1p), "v2": v2_gates_payload(params or StrategyParams())},
+        "gates": {
+            "v1": v1_mirror_gates_payload() if V1_LIVE_MIRROR else v1_gates_payload(v1p),
+            "v2": v2_gates_payload(params or StrategyParams()),
+        },
         "v1": v1,
         "v2": v2,
         "leader": lead["leader"],
         "leader_label": lead["label"],
         "leader_margin": lead["margin"],
         "leader_text": lead["text"],
-        "v1_retired": V1_RETIRED,
+        "v1_retired": False if V1_LIVE_MIRROR else V1_RETIRED,
         "choice": {
             "v1": {
                 "action": sig1.action,
@@ -4257,9 +4656,9 @@ def rules_summary_from_params(p: StrategyParams) -> dict:
         "buy_no": no,
         "exits": exit_rules_text(p),
         "sizing": (
-            "Every ticket stays inside a flat $4–$8 band, including the Kalshi taker fee (no 2× press). "
-            "Version 2.2 sizes by fair-value edge only: $4 when the edge is under 8¢, $8 when it is 8¢ or more. "
-            "Version 1.2 still uses $4 / $6 / $8 by chart-conviction score. "
+            "Version 2 tickets stay inside a flat $4–$8 band, including the Kalshi taker fee (no 2× press), "
+            "sized by fair-value edge only: $4 when the edge is under 8¢, $8 when it is 8¢ or more. "
+            "Version 1 (live mirror, paper) uses $4 per bet, the same as the live bot. "
             "If cash is under $4 the book skips the trade. "
             "The ongoing $100 book follows Version 2's edge-weighted sizing. Historical 2× PRESS badges stay in the log."
         ),
@@ -4270,14 +4669,13 @@ def rules_summary_from_params(p: StrategyParams) -> dict:
             "is acceptable — never just because profit factor rose. That run is free — it does not use Grok Bot."
         ),
         "race": (
-            "A live Head-to-Head $100 Race compares two books that start together at $100 (Race 3 restarted both at "
-            "$100 / 0–0 on Nov 29 with Version 2.2's edge-weighted sizing; Race 2 and Race 1 are archived on the Trades tab). "
-            "Version 1.2 (Chart-Confirmed Active) buys the side BTC is on when the 1m/5m chart score, a $30+ strike gap, "
-            "a 35¢–65¢ ask, a 15-minute trend that is not against it, and spot fair value ≥ ask all line up — at most one "
-            "ticket per window and never the opposite side of a held ticket. "
-            "Version 2.2 (Strict + Fair-Value Edge) follows the learned strategy config, takes at most one trade per window, "
-            "only when every trend, strike-gap, price, and fair-value filter passes, and sizes $4 under 8¢ of fair-value edge "
-            "or $8 at 8¢ or more. Version 1.2 still uses $4 / $6 / $8 by chart conviction. No 2× press."
+            "A live Head-to-Head race compares Version 1 (Live mirror, paper) with Version 2. "
+            "Version 1 papers the same entries the live bot would take from Version 2 signals, at $4 per bet, "
+            "filled only if the ask is within the signal + 3¢ (capped at 99¢), with a $50 cap and $10 daily stop. "
+            "It never sends a Kalshi order. The old Version 1.2 chart book is archived on the Trades tab. "
+            "Version 2.2 (Strict + Fair-Value Edge) keeps its $100 book, follows the learned strategy config, "
+            "takes at most one trade per window only when every trend, strike-gap, price, and fair-value filter passes, "
+            "and sizes $4 under 8¢ of fair-value edge or $8 at 8¢ or more. The live bot still follows Version 2 only. No 2× press."
         ),
     }
 

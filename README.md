@@ -1,8 +1,12 @@
 # Kalshi 15-Minute BTC Bot (Version 2 real money + account tracker)
 
-**Dec 3, 2026:** Version 1 is retired (paper book frozen as history). Version 2 is the real-money trader
-(`live_trader.py`) on Noel's Kalshi account, and the dashboard's first tab is a read-only tracker for the Kalshi
-Bitcoin account (balance, open BTC positions, today/all-time P&L, record, full fill log, daily stop).
+**Dec 4, 2026:** Version 1 paper trading is a **live-bot mirror** (paper only — it never sends a Kalshi order)
+so it can be compared with Version 2. It takes the same entries the live bot would (Version 2 signals), at $4
+per bet, fills only if the actual ask is within the signal + 3¢ (capped at 99¢), and uses the same $50 cap and
+$10 net daily stop as `live_trader.py`. The old Version 1.2 chart book is archived on the Trades tab, not deleted.
+Version 2 is still the real-money trader (`live_trader.py`) on Noel's Kalshi account, and the dashboard's first tab
+is a read-only tracker for the Kalshi Bitcoin account (balance, open BTC positions, today/all-time P&L, record,
+full fill log, daily stop).
 
 Real-money rules (hard-coded in `live_trader.py`; the hourly learner never changes them): $50 bankroll
 (open risk + new ticket never exceeds $50 + realized P&L, and the live Kalshi balance is checked before each order),
@@ -28,10 +32,10 @@ This bot uses only public market data and simulated money. There are no API keys
 - Reads the live `KXBTC15M` contract (ticker, strike, time left, Yes/No bid and ask) from Kalshi’s public API.
 - Pairs it with Coinbase 1-minute, 5-minute, 15-minute, and 1-hour BTC/USD candles (Kraken fallback) for EMA, RSI, MACD, VWAP, ATR, and momentum, plus a live market reader (Coinbase/Kraken order-book and taker flow, Kalshi KXBTC15M book, and a spot-fair probability from realized volatility).
 - Makes a plain-English call: **BUY YES**, **BUY NO**, **HOLD**, **SELL / TAKE PROFIT**, **CUT LOSS**, or **WAIT**. Early exits only fire if a walk-forward-validated rule is turned on.
-- Papers a **$100** book inside a flat **$4–$8** band (**no 2× press**). Version 2.2 sizes **$4** when fair-value edge is under 8¢ and **$8** when it is 8¢ or more. Version 1.2 still uses **$4 / $6 / $8** by chart conviction. Every ticket’s total cost, including Kalshi’s real quadratic taker fee, stays between **$4 and $8**.
+- Papers a **$100** Version 2 book inside a flat **$4–$8** band (**no 2× press**). Version 2.2 sizes **$4** when fair-value edge is under 8¢ and **$8** when it is 8¢ or more. **Version 1** is now a paper live-bot mirror: **$50** start, **$4** per bet, fill only if the ask is within the Version 2 signal + 3¢. Every Version 2 ticket’s total cost, including Kalshi’s real quadratic taker fee, stays between **$4 and $8**.
 - Grades each ticket against Kalshi’s official Yes/No settlement.
 - Can run a separate **1-hour $40 paper session** (the completed run is archived on the Trades tab) alongside the ongoing $100 book, with a live countdown and a check log of every 5-minute scan.
-- Runs a live **Head-to-Head $100 Race** on the dashboard: **Version 1 · Active Multi-Trade** (up to 3 tickets in the same 15-minute window, one new entry per 5-minute check) vs **Version 2 · Strict Rules** (the learned `strategy_config.json`, at most one trade per window, only when every filter passes). Both books run a $100 bankroll (earlier $40 race books were lifted by adding cash so past trades and P&L stayed the same), with flat $4–$8 tickets (no press). Version 2.2 sizes $4 or $8 by fair-value edge; Version 1.2 still uses $4 / $6 / $8 by chart conviction. Version 1 also requires a 35¢–75¢ ask, a $20 minimum strike gap, and will not fade price location (Yes only above the strike, No only below). The Trades tab shows the complete Version 1 and Version 2 trade log (no cap), plus the completed 1-hour $40 run and the $100 book.
+- Runs a live **Head-to-Head race** on the dashboard: **Version 1 (Live mirror, paper)** vs **Version 2 · Strict Rules** (the learned `strategy_config.json`, at most one trade per window, only when every filter passes). Version 2 keeps its $100 bankroll and $4 / $8 edge-weighted tickets. Version 1 starts at $50 and copies the live bot’s entries at $4, with a +3¢ fill rule and the $10 daily stop. The old Version 1.2 chart book (and earlier races) stay on the Trades tab. The live bot still follows Version 2 only.
 - Backtests the same rules on recent settled windows using **real 1-minute Kalshi quotes** plus official settlements — no made-up fills.
 - **Learns every hour** (`learn.py`, `.github/workflows/learn.yml`) on GitHub Actions ($0 Grok Bot usage). It keeps a rolling 7–14 day history of settled windows, walk-forward tests new parameter sets (train on the older ~70%, validate on the newest ~30%), and only promotes a new `data/strategy_config.json` version when unseen validation dollar P&L is strictly higher than the live config by at least $1.50, overall P&L is positive, drawdown is acceptable, and a 3-hour promotion cooldown has passed — never just because profit factor rose.
 - The dashboard polls Coinbase every 20 seconds for a live BTC price and 1-minute indicators. Kalshi’s API blocks browser CORS, so contract quotes and paper-trade grading refresh with each Actions run.

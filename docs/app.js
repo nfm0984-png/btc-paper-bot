@@ -369,6 +369,9 @@
   }
 
   function gainLostPill(t, market) {
+    if (t && t.status === "unfilled") {
+      return { cls: "HOLD", text: "UNFILLED" };
+    }
     if (!t || t.status === "open" || (t.pnl == null && t.status !== "closed")) {
       return { cls: "HOLD", text: "OPEN" };
     }
@@ -459,7 +462,7 @@
     if (!el) return;
     if (!list.length) {
       const empty = filter === "v1"
-        ? "Version 1 hasn’t taken a race trade yet."
+        ? "Version 1 (live mirror) hasn’t taken a paper trade yet."
         : filter === "v2"
           ? "Version 2 is waiting for a strict-rules setup."
           : "No race trades yet — the full log will land here.";
@@ -1043,6 +1046,11 @@
     if ($(id + "-badge") && book.badge) $(id + "-badge").textContent = book.badge;
     if ($(id + "-kicker") && book.short_name) $(id + "-kicker").textContent = book.short_name;
     if ($(id + "-title") && book.name) $(id + "-title").textContent = book.name;
+    if ($(id + "-range")) {
+      $(id + "-range").textContent = book.live_mirror
+        ? (money(start) + " start · $4 per trade (same as the live bot, +3¢ fill)")
+        : (money(start) + " start · $4–$8 flat per trade (no press)");
+    }
     const press = $(id + "-press");
     if (press) {
       const label = book.next_stake_label || "Next stake: $4–$8 flat (no press)";
@@ -1093,13 +1101,15 @@
       const books = r.books || {};
       const card = (key) => {
         const b = books[key] || {};
+        if (!b || !(b.trades || b.name || b.equity != null)) return "";
         const trades = (b.trades || []).slice().sort((a, c) => Date.parse(c.entry_time || 0) - Date.parse(a.entry_time || 0));
         return `<details class="details"><summary>${esc(b.name || key)} — ${esc(money(b.starting_balance || 100))} → ${esc(money(b.equity))} · ${b.wins || 0}–${b.losses || 0} · ${esc(money(b.pnl, true))}</summary>${tradeRows(trades, "No trades in this race.", market)}</details>`;
       };
-      return `<article class="card"><div class="card-kicker">Race ${esc(String(r.race_number || ""))} · archived</div>
+      const kicker = r.kind === "v1_history" ? "Version 1 history · archived" : ("Race " + (r.race_number || "") + " · archived");
+      return `<article class="card"><div class="card-kicker">${esc(String(kicker))}</div>
         <div class="card-title" style="font-size:18px">${esc(r.label || "")}</div>
         <div class="card-range">${esc(r.start_pt || "")} → ${esc(r.ended_at_pt || "")}</div>
-        ${card("v1")}${card("v2")}</article>`;
+        ${card("v1")}${r.kind === "v1_history" ? "" : card("v2")}</article>`;
     }).join("");
   }
 
@@ -1136,9 +1146,11 @@
     if ($("v1-checks")) $("v1-checks").innerHTML = checkRows(sessionChecks(v1));
     if ($("v2-checks")) $("v2-checks").innerHTML = checkRows(sessionChecks(v2));
     if ($("race-trades-range")) {
-      $("race-trades-range").textContent = race.start_pt
+      $("race-trades-range").textContent = race.v1_mirror_start_pt || (race.v1 && race.v1.live_mirror)
+        ? ("Version 1 is a paper live-bot mirror ($50 start, $4 per bet, fill if the ask is within the Version 2 signal + 3¢; started " + (race.v1_mirror_start_pt || race.start_pt || "today") + "). Version 2 keeps its $100 book. The old Version 1.2 chart book is archived below.")
+        : (race.start_pt
         ? ("Race " + (race.race_number || 2) + ": both books restarted together at $100 / 0–0 (started " + race.start_pt + "). Version 1.2 takes at most one chart-confirmed ticket per window; Version 2.2 takes at most one, only when every strict rule and the fair-value gate pass.")
-        : "Both books start together at $100. Version 1.2 takes at most one chart-confirmed ticket per window; Version 2.2 takes at most one, only when every strict rule passes.";
+        : "Both books start together at $100. Version 1.2 takes at most one chart-confirmed ticket per window; Version 2.2 takes at most one, only when every strict rule passes.");
     }
     renderRaceArchive((DATA && DATA.race_archive) || [], market);
     const sessTrades = ((sess && sess.trades) || []).slice().sort((a, b) => Date.parse(b.entry_time || 0) - Date.parse(a.entry_time || 0));
