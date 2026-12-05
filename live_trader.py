@@ -605,7 +605,7 @@ def settle_pnl(x):
     cost = (_f(x.get("yes_total_cost_dollars"), 0) or 0) + (_f(x.get("no_total_cost_dollars"), 0) or 0)
     # A YES+NO pair always pays $1. Kalshi sometimes reports revenue 0 when a position
     # was closed early by buying the other side (or selling the held side), which would
-    # otherwise book the full cost as a loss and tighten the $10 daily stop by mistake.
+    # otherwise book the full cost as a loss and tighten the $12 daily stop by mistake.
     yes_n = _f(x.get("yes_count_fp"), 0) or 0
     no_n = _f(x.get("no_count_fp"), 0) or 0
     result = (x.get("market_result") or x.get("result") or "").lower()

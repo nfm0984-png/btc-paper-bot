@@ -58,6 +58,7 @@ def test_mirror_fills_at_ask_when_within_3c():
     assert pos["signal_price"] == 0.50
     assert pos["limit_price"] == LT.limit_price(0.50) == 0.53
     assert pos["stake"] == LT.STAKE_SMALL == 6.0
+    assert out["stake"] == 6.0
     assert pos["paper_only"] is True
     assert out["cash"] == bot.round_money(LT.BANKROLL_START - pos["total_in"])
     assert out["starting_balance"] == LT.BANKROLL_START
@@ -164,6 +165,7 @@ def test_ensure_archives_old_v1_and_leaves_v2_alone():
     assert race["v1"]["cash"] == LT.BANKROLL_START
     assert race["v1"]["trades"] == []
     assert race["v1"]["short_name"] == bot.V1_MIRROR_LABEL
+    assert race["v1"]["stake"] == LT.STAKE_SMALL == 6.0
     # V2 standing is untouched.
     assert race["v2"]["cash"] == 97.5
     assert race["v2"]["trades"][0]["ticker"] == "KEEP-V2"
@@ -220,6 +222,17 @@ def test_run_race_mirrors_v2_and_does_not_change_v2_path():
     assert "kreq(" not in Path(bot.__file__).read_text().split("def step_v1_live_mirror")[1].split("def step_v1_book")[0]
 
 
+def test_existing_book_stake_refreshes_to_six():
+    now = utc_now()
+    v2 = bot.new_race_book("v2", now)
+    book = bot.new_v1_mirror_book(now)
+    book["stake"] = 4.0
+    out, sig = bot.step_v1_live_mirror(book, v2, market(now), [], now, btc_price=60540)
+    assert sig.action == "WAIT"
+    assert out["stake"] == 6.0
+    assert out["badge"] == "LIVE MIRROR · $6 · +3¢ FILL"
+
+
 def test_constants_stay_in_sync_with_live_trader():
     assert LT.FILL_TOLERANCE == 0.03
     assert LT.STAKE_SMALL == LT.STAKE_BIG == LT.STAKE_MAX == 6.0
@@ -239,5 +252,6 @@ if __name__ == "__main__":
     test_ensure_archives_old_v1_and_leaves_v2_alone()
     test_lift_race_does_not_raise_mirror_bankroll()
     test_run_race_mirrors_v2_and_does_not_change_v2_path()
+    test_existing_book_stake_refreshes_to_six()
     test_constants_stay_in_sync_with_live_trader()
     print("All v1 live-mirror checks passed.")

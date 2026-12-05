@@ -4121,7 +4121,7 @@ def step_v1_live_mirror(
     now: datetime,
     btc_price: float = 0.0,
 ) -> tuple[dict, Signal]:
-    """Paper mirror of live_trader.py: same V2 entries, $4, +3c fill, $50 cap, $10 daily stop. Never sends orders."""
+    """Paper mirror of live_trader.py: same V2 entries, $6, +3c fill, $50 cap, $12 daily stop. Never sends orders."""
     import live_trader as LT
 
     book = dict(book)
@@ -4230,6 +4230,7 @@ def step_v1_live_mirror(
     book["name"] = V1_MIRROR_NAME
     book["short_name"] = V1_MIRROR_LABEL
     book["badge"] = V1_MIRROR_BADGE
+    book["stake"] = float(LT.STAKE_SMALL)
     append_race_check(book, sig, market, now, btc_price, book_id="v1")
     out = finalize_race_book(book, yes_bid, no_bid, now)
     return out, sig
@@ -4671,7 +4672,7 @@ def rules_summary_from_params(p: StrategyParams) -> dict:
         "race": (
             "A live Head-to-Head race compares Version 1 (Live mirror, paper) with Version 2. "
             "Version 1 papers the same entries the live bot would take from Version 2 signals, at $6 per bet, "
-            "filled only if the ask is within the signal + 3¢ (capped at 99¢), with a $50 cap and $10 daily stop. "
+            "filled only if the ask is within the signal + 3¢ (capped at 99¢), with a $50 cap and $12 daily stop. "
             "It never sends a Kalshi order. The old Version 1.2 chart book is archived on the Trades tab. "
             "Version 2.2 (Strict + Fair-Value Edge) keeps its $100 book, follows the learned strategy config, "
             "takes at most one trade per window only when every trend, strike-gap, price, and fair-value filter passes, "
