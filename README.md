@@ -5,6 +5,9 @@ so it can be compared with Version 2. It takes the same entries the live bot wou
 of bankroll per bet ($5 floor, $50 max), fills only if the actual ask is within the signal + 3¢ (capped at 99¢),
 and uses the same $150 cap and 20% daily stop ($10–$100; $30 at the $150 start) as `live_trader.py`. The old
 Version 1.2 chart book is archived on the Trades tab, not deleted.
+A paper-only **Long-shot $5 test** sits next to the Version 1 live mirror: same fills, but bets under 40¢
+(or the learned cutoff) use a flat $5 (or the learned stake), and everything else stays at 10% of bankroll.
+Its own hourly learner may retune those paper-only settings; it never changes live orders or the live bot.
 Version 2 is still the real-money trader (`live_trader.py`) on Noel's Kalshi account, and the dashboard's first tab
 is a read-only tracker for the Kalshi Bitcoin account (balance, open BTC positions, today/all-time P&L, record,
 full fill log, daily stop).

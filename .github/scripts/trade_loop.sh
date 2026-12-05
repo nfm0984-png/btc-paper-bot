@@ -40,7 +40,7 @@ echo "Paper-trade loop: ticks=${TICKS} single_shot=${SINGLE_SHOT} deadline_in=$(
 
 # Files only the trader writes (the learner never touches them). On a git conflict these are
 # re-applied on top of a clean copy of origin/main so a real-money order/ledger record is never lost.
-TRADER_FILES=(data/state.json data/backtest.json docs/data.json data/live_private.json docs/live.json)
+TRADER_FILES=(data/state.json data/backtest.json docs/data.json data/live_private.json docs/live.json data/longshot_book.json docs/longshot.json)
 
 # Recover from a rebase conflict WITHOUT re-running bot.py (so no order can ever be sent twice):
 # save this tick's trader-owned files, resync the local clone to origin/main, put the saved files back,
@@ -144,6 +144,12 @@ run_tick() {
   fi
   if [[ -f docs/live.json ]]; then
     git add docs/live.json
+  fi
+  if [[ -f data/longshot_book.json ]]; then
+    git add data/longshot_book.json
+  fi
+  if [[ -f docs/longshot.json ]]; then
+    git add docs/longshot.json
   fi
   if [[ -f docs/learning.json ]]; then
     git add docs/learning.json

@@ -4864,12 +4864,18 @@ def main() -> int:
         params=params, features=features, strategy_version=strategy_cfg.get("version", 2),
         v1_params=load_v1_params(strategy_cfg),
     )
-    # Real-money Version 2 (Noel's $50 Kalshi bankroll). Fully isolated: any failure here never touches the paper books.
+    # Real-money Version 2 (Noel's $150 Kalshi bankroll). Fully isolated: any failure here never touches the paper books.
     try:
         import live_trader
         live_trader.step((race or {}).get("v2") or {}, now)
     except Exception as exc:  # noqa: BLE001
         print(f"  LIVE: skipped this tick ({type(exc).__name__})", flush=True)
+    # Paper-only Long-shot $5 test. Isolated: failures never touch live orders, V1, or V2.
+    try:
+        import longshot
+        longshot.step_safe((race or {}).get("v1") or {}, settled, now, market)
+    except Exception as exc:  # noqa: BLE001
+        print(f"  LONGSHOT: skipped this tick ({type(exc).__name__})", flush=True)
     new_state["session"] = session
     new_state["race"] = race
     new_state["race_archive"] = state.get("race_archive") or []

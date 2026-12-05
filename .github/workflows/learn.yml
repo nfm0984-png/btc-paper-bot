@@ -28,6 +28,9 @@ jobs:
       - name: Run hourly self-learning tuner
         run: python3 learn.py
 
+      - name: Run long-shot paper learner
+        run: python3 longshot_learn.py
+
       - name: Commit learning artifacts
         run: |
           git config user.name "github-actions[bot]"
@@ -37,6 +40,12 @@ jobs:
             echo "No learning changes to commit."
           else
             git commit -m "chore: hourly strategy learning $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+          fi
+          git add data/longshot_strategy.json data/longshot_learning_log.json docs/longshot.json
+          if git diff --staged --quiet; then
+            echo "No long-shot paper learning changes to commit."
+          else
+            git commit -m "chore: long-shot paper learning $(date -u +%Y-%m-%dT%H:%M:%SZ)"
           fi
           # Rebase-retry so we never collide with the 5-minute paper-trade workflow.
           for i in 1 2 3 4 5 6; do
@@ -50,6 +59,10 @@ jobs:
             git add data/strategy_config.json data/history_windows.json data/learning_log.json docs/data.json docs/learning.json
             if ! git diff --staged --quiet; then
               git commit -m "chore: remerge learning payload after rebase $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+            fi
+            git add data/longshot_strategy.json data/longshot_learning_log.json docs/longshot.json
+            if ! git diff --staged --quiet; then
+              git commit -m "chore: remerge long-shot paper learning after rebase $(date -u +%Y-%m-%dT%H:%M:%SZ)"
             fi
             if git push origin HEAD:main; then
               echo "Push succeeded on attempt $i."

@@ -1128,6 +1128,38 @@
     el.innerHTML = box("v1") + box("v2");
   }
 
+  function renderLongshot(ls) {
+    if (!$("longshot-card")) return;
+    ls = ls || {};
+    const start = ls.starting_balance != null ? ls.starting_balance : 150;
+    const equity = ls.equity != null ? ls.equity : start;
+    const st = ls.strategy || {};
+    const cutoff = st.cutoff != null ? Math.round(Number(st.cutoff) * 100) : 40;
+    const lstake = st.longshot_stake != null ? Number(st.longshot_stake) : 5;
+    const skip = !!st.skip_longshots;
+    if ($("longshot-equity")) $("longshot-equity").textContent = money(start) + " → " + money(equity);
+    const pnlEl = $("longshot-pnl");
+    if (pnlEl) {
+      pnlEl.textContent = money(ls.pnl, true);
+      pnlEl.className = "v " + (ls.pnl > 0 ? "up" : ls.pnl < 0 ? "down" : "");
+    }
+    if ($("longshot-record")) $("longshot-record").textContent = (ls.wins || 0) + "–" + (ls.losses || 0);
+    if ($("longshot-range")) {
+      $("longshot-range").textContent = skip
+        ? (money(start) + " start · skip bets under " + cutoff + "¢, otherwise 10% · same 20% stop")
+        : (money(start) + " start · under " + cutoff + "¢ at $" + lstake.toFixed(0) + ", otherwise 10% · same 20% stop");
+    }
+    if ($("longshot-settings")) {
+      $("longshot-settings").textContent = skip
+        ? ("Current settings: skip long shots under " + cutoff + "¢; all other bets 10% of bankroll. Paper only — this never changes the live bot.")
+        : ("Current settings: long-shot cutoff " + cutoff + "¢, flat $" + lstake.toFixed(0) + ", take long shots; all other bets 10% of bankroll. Paper only — this never changes the live bot.");
+    }
+    if ($("longshot-reason")) {
+      const when = st.updated_at_pt ? (" Last change " + st.updated_at_pt + ".") : "";
+      $("longshot-reason").textContent = st.change_reason ? (st.change_reason + when) : "";
+    }
+  }
+
   function renderRace(data, live) {
     renderGates(data);
     const race = (data && data.race) || {};
@@ -1135,6 +1167,7 @@
     const choice = race.choice || {};
     renderRaceBook("v1", race.v1, choice.v1, live);
     renderRaceBook("v2", race.v2, choice.v2, live);
+    renderLongshot(data.longshot);
   }
 
   function renderTrades(live, sess, race) {
@@ -1306,6 +1339,12 @@
           if (!data.strategy && extra.strategy) data.strategy = extra.strategy;
         }
       } catch (e) { /* learning.json is optional until the first hourly run */ }
+    }
+    if (!data.longshot) {
+      try {
+        const lsr = await fetch("longshot.json?t=" + Date.now(), { cache: "no-store" });
+        if (lsr.ok) data.longshot = await lsr.json();
+      } catch (e) { /* longshot.json is optional until the first paper tick */ }
     }
     $("error").hidden = true;
     render(data);
