@@ -11,6 +11,7 @@
   <meta name="description" content="Noel’s Kalshi Bitcoin account and the Version 2 15-minute trader." />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%23F7931A'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-size='18' font-family='Georgia' fill='%231C140A'%3E%E2%82%BF%3C/text%3E%3C/svg%3E" />
   <link rel="stylesheet" href="style.20261203t050.css?v=20261203-t050" />
+  <link rel="stylesheet" href="coins.css?v=20261205-coins1" />
 </head>
 <body>
   <div class="wrap">
@@ -18,6 +19,8 @@
       <button type="button" role="tab" id="tab-account" aria-selected="true" aria-controls="panel-account">Live</button>
       <button type="button" role="tab" id="tab-live" aria-selected="false" aria-controls="panel-live">V2 Paper</button>
       <button type="button" role="tab" id="tab-trades" aria-selected="false" aria-controls="panel-trades">Trades</button>
+      <button type="button" role="tab" id="tab-coins" aria-selected="false" aria-controls="panel-coins">Coins</button>
+      <button type="button" role="tab" id="tab-combos" aria-selected="false" aria-controls="panel-combos">Combos</button>
       <button type="button" role="tab" id="tab-learning" aria-selected="false" aria-controls="panel-learning">Learning</button>
       <button type="button" role="tab" id="tab-backtest" aria-selected="false" aria-controls="panel-backtest">Backtest</button>
       <button type="button" role="tab" id="tab-rules" aria-selected="false" aria-controls="panel-rules">Rules</button>
@@ -375,6 +378,31 @@
       </article>
     </section>
 
+    <section id="panel-coins" class="panel" role="tabpanel" hidden>
+      <p class="paper-banner"><strong>Paper only, not on Kalshi.</strong> These coin bots never place orders. They paper-trade the real Kalshi 15-minute contracts at the real Kalshi price.</p>
+      <div class="cb-head">
+        <div><h2>Coin bots · Version 2</h2><p id="coins-sub">Loading…</p></div>
+        <button type="button" class="cb-refresh" data-cb-refresh>Refresh</button>
+      </div>
+      <div id="coins-summary" class="cb-summary"></div>
+      <div id="coins-grid" class="cb-grid"></div>
+      <p id="coins-skipped" class="cb-note"></p>
+    </section>
+
+    <section id="panel-combos" class="panel" role="tabpanel" hidden>
+      <p class="paper-banner"><strong>Paper only, not on Kalshi.</strong> 2-pick combos built from the coin bots’ real Kalshi entries.</p>
+      <div class="cb-head">
+        <div><h2>Combos · 2-leg</h2><p id="combos-sub">Loading…</p></div>
+        <button type="button" class="cb-refresh" data-cb-refresh>Refresh</button>
+      </div>
+      <div class="cb-warn" id="combos-note"></div>
+      <div id="combos-summary" class="cb-summary"></div>
+      <h3 class="cb-h3">Open combos</h3>
+      <div id="combos-open"></div>
+      <h3 class="cb-h3">Settled combos</h3>
+      <div id="combos-closed"></div>
+    </section>
+
     <footer>
       <div>Paper trading only. Not financial advice. A backtest is not a promise of future results. Kalshi settlement uses CF Benchmarks BRTI, which can differ slightly from Coinbase’s last price.</div>
       <div><a href="https://github.com/nfm0984-png/btc-paper-bot">GitHub repo</a> · Bot runs every 5 minutes · Learns every hour · BTC price polls live every 20 seconds</div>
@@ -382,5 +410,6 @@
   </div>
   <script src="app.20261203t050.js?v=20261205-6and12"></script>
   <script src="account.20261203botonly.js?v=20261205-6and12"></script>
+  <script src="coins.js?v=20261205-coins1"></script>
 </body>
 </html>
