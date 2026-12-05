@@ -111,6 +111,19 @@
       "yes_ask": 0.005,
       "no_ask": 0.997,
       "fill": null
+    },
+    {
+      "t": "2026-12-05T22:45:17Z",
+      "t_pt": "Dec 5, 2026, 2:45 PM PT",
+      "action": "WAIT",
+      "label": "WAIT \u2014 No Trade",
+      "reason": "The contract strike is not posted yet.",
+      "ticker": null,
+      "price": 426.2,
+      "strike": null,
+      "yes_ask": null,
+      "no_ask": null,
+      "fill": null
     }
   ],
   "windows": {},
@@ -131,48 +144,25 @@
     "gross_loss": 0.0,
     "net_pnl": 0.0
   },
-  "market": {
-    "ticker": "KXBNB15M-26DEC051745-45",
-    "event_ticker": "KXBNB15M-26DEC051745",
-    "title": "BNB price up in next 15 mins?",
-    "subtitle": "Target Price: $429.53",
-    "status": "active",
-    "strike": 429.53,
-    "open_time": "2026-12-05T22:30:00Z",
-    "open_time_pt": "Dec 5, 2026, 2:30 PM PT",
-    "close_time": "2026-12-05T22:45:00Z",
-    "close_time_pt": "Dec 5, 2026, 2:45 PM PT",
-    "remaining_sec": 298,
-    "yes_bid": 0.003,
-    "yes_ask": 0.005,
-    "no_bid": 0.995,
-    "no_ask": 0.997,
-    "last": 0.005,
-    "volume": 49381.07,
-    "result": null,
-    "expiration_value": null,
-    "kalshi_url": "https://kalshi.com/markets/kxbnb15m/kxbnb15m-26dec051745-45",
-    "rules": "If the simple average of the sixty seconds of CF Benchmarks' BNBUSDRTI before 5:45 PM EST on Dec 5, 2026 is at least the simple average of the sixty seconds of CF Benchmarks' BNBUSDRTI before 5:30 PM EST on December 5, 2026, then the market resolves to Yes.",
-    "window": "2:30 PM \u2013 2:45 PM PT"
-  },
+  "market": null,
   "activity": {
-    "avg_settled_volume": 61028.0,
-    "live_volume": 49381.07,
-    "open_interest": 31318.28,
-    "spread": 0.0,
+    "avg_settled_volume": 57574.0,
+    "live_volume": null,
+    "open_interest": null,
+    "spread": null,
     "thin": false,
     "thin_reasons": []
   },
-  "price": 425.75,
+  "price": 426.2,
   "price_src": "coinbase",
   "candle_src": "coinbase",
-  "scale_vs_btc": 0.00981079397033096,
+  "scale_vs_btc": 0.009825712335326526,
   "gates_scaled": {
-    "min_strike_gap": 0.2943238191099288,
-    "ema_flat": 0.07848635176264768,
-    "min_strike_gap_pct": 0.06913066802347123
+    "min_strike_gap": 0.29477137005979576,
+    "ema_flat": 0.0786056986826122,
+    "min_strike_gap_pct": 0.06916268654617451
   },
   "events": [],
-  "updated_at": "2026-12-05T22:40:02Z",
-  "updated_at_pt": "Dec 5, 2026, 2:40 PM PT"
+  "updated_at": "2026-12-05T22:45:17Z",
+  "updated_at_pt": "Dec 5, 2026, 2:45 PM PT"
 }
