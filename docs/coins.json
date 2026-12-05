@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-12-05T23:31:13Z",
-  "generated_at_pt": "Dec 5, 2026, 3:31 PM PT",
+  "generated_at": "2026-12-05T23:36:12Z",
+  "generated_at_pt": "Dec 5, 2026, 3:36 PM PT",
   "paper_only": true,
   "strategy_version": 25,
-  "btc_ref_price": 42645.85,
+  "btc_ref_price": 42648.39,
   "rules": "Same Version 2 rules as the BTC bot (read from its strategy config each tick). Dollar gates are converted to the same % of price. Real Kalshi 15-minute contracts only: entry at the live Kalshi ask (fills within +3\u00a2 of the signal ask, else no-fill), Kalshi taker fee, settled by Kalshi's official result. $4/$8 tickets like V2 paper, max one trade per window, $50 paper book per coin.",
   "coins": [
     {
@@ -37,13 +37,13 @@
         "open_time_pt": "Dec 5, 2026, 3:30 PM PT",
         "close_time": "2026-12-05T23:45:00Z",
         "close_time_pt": "Dec 5, 2026, 3:45 PM PT",
-        "remaining_sec": 827,
-        "yes_bid": 0.62,
-        "yes_ask": 0.63,
-        "no_bid": 0.37,
-        "no_ask": 0.38,
-        "last": 0.62,
-        "volume": 5306.34,
+        "remaining_sec": 528,
+        "yes_bid": 0.53,
+        "yes_ask": 0.54,
+        "no_bid": 0.46,
+        "no_ask": 0.47,
+        "last": 0.53,
+        "volume": 50700.7,
         "result": null,
         "expiration_value": null,
         "kalshi_url": "https://kalshi.com/markets/kxeth15m/kxeth15m-26dec051845-45",
@@ -52,25 +52,38 @@
       },
       "activity": {
         "avg_settled_volume": 334856.0,
-        "live_volume": 5306.34,
-        "open_interest": 4351.76,
+        "live_volume": 50700.7,
+        "open_interest": 26538.27,
         "spread": 0.01,
         "thin": false,
         "thin_reasons": []
       },
-      "price": 1317.44,
+      "price": 1315.48,
       "price_src": "coinbase",
       "gates_scaled": {
-        "min_strike_gap": 0.9267771658907022,
-        "ema_flat": 0.24714057757085392,
-        "min_strike_gap_pct": 0.07034682155473511
+        "min_strike_gap": 0.9253432544581401,
+        "ema_flat": 0.24675820118883737,
+        "min_strike_gap_pct": 0.07034263192584761
       },
       "error": null,
-      "updated_at_pt": "Dec 5, 2026, 3:31 PM PT",
+      "updated_at_pt": "Dec 5, 2026, 3:36 PM PT",
       "created_at_pt": "Dec 5, 2026, 1:53 PM PT",
       "no_fills": [],
       "trades": [],
       "checks": [
+        {
+          "t": "2026-12-05T23:36:12Z",
+          "t_pt": "Dec 5, 2026, 3:36 PM PT",
+          "action": "WAIT",
+          "label": "WAIT \u2014 Too close to strike",
+          "reason": "ETH +$0.43 vs the $1,315.05 strike. That\u2019s inside a $1 band, so settlement could still flip either way.",
+          "ticker": "KXETH15M-26DEC051845-45",
+          "price": 1315.48,
+          "strike": 1315.05,
+          "yes_ask": 0.54,
+          "no_ask": 0.47,
+          "fill": null
+        },
         {
           "t": "2026-12-05T23:31:13Z",
           "t_pt": "Dec 5, 2026, 3:31 PM PT",
@@ -135,19 +148,6 @@
           "yes_ask": 0.991,
           "no_ask": 0.01,
           "fill": null
-        },
-        {
-          "t": "2026-12-05T23:06:12Z",
-          "t_pt": "Dec 5, 2026, 3:06 PM PT",
-          "action": "WAIT",
-          "label": "WAIT \u2014 No Edge",
-          "reason": "EMA 9 < 21 ($1,318 < $1,323); price below the 50-period EMA; MACD histogram is negative; RSI 32. ETH $-2.45 vs the $1,319.00 strike, No ask 56\u00a2, but the 15-minute trend does not agree.",
-          "ticker": "KXETH15M-26DEC051815-15",
-          "price": 1316.55,
-          "strike": 1319.0,
-          "yes_ask": 0.45,
-          "no_ask": 0.56,
-          "fill": null
         }
       ]
     },
@@ -182,13 +182,13 @@
         "open_time_pt": "Dec 5, 2026, 3:30 PM PT",
         "close_time": "2026-12-05T23:45:00Z",
         "close_time_pt": "Dec 5, 2026, 3:45 PM PT",
-        "remaining_sec": 827,
-        "yes_bid": 0.6,
-        "yes_ask": 0.61,
-        "no_bid": 0.39,
-        "no_ask": 0.4,
-        "last": 0.61,
-        "volume": 2734.61,
+        "remaining_sec": 528,
+        "yes_bid": 0.48,
+        "yes_ask": 0.49,
+        "no_bid": 0.51,
+        "no_ask": 0.52,
+        "last": 0.49,
+        "volume": 25613.78,
         "result": null,
         "expiration_value": null,
         "kalshi_url": "https://kalshi.com/markets/kxsol15m/kxsol15m-26dec051845-45",
@@ -197,25 +197,38 @@
       },
       "activity": {
         "avg_settled_volume": 226080.0,
-        "live_volume": 2734.61,
-        "open_interest": 2181.28,
+        "live_volume": 25613.78,
+        "open_interest": 11822.27,
         "spread": 0.01,
         "thin": false,
         "thin_reasons": []
       },
-      "price": 56.09,
+      "price": 55.94,
       "price_src": "coinbase",
       "gates_scaled": {
-        "min_strike_gap": 0.039457532210050925,
-        "ema_flat": 0.010522008589346913,
-        "min_strike_gap_pct": 0.07034682155473511
+        "min_strike_gap": 0.03934966829931915,
+        "ema_flat": 0.01049324487981844,
+        "min_strike_gap_pct": 0.07034263192584761
       },
       "error": null,
-      "updated_at_pt": "Dec 5, 2026, 3:31 PM PT",
+      "updated_at_pt": "Dec 5, 2026, 3:36 PM PT",
       "created_at_pt": "Dec 5, 2026, 1:53 PM PT",
       "no_fills": [],
       "trades": [],
       "checks": [
+        {
+          "t": "2026-12-05T23:36:12Z",
+          "t_pt": "Dec 5, 2026, 3:36 PM PT",
+          "action": "WAIT",
+          "label": "WAIT \u2014 Too close to strike",
+          "reason": "SOL +$0.02 vs the $55.92 strike. That\u2019s inside a $0 band, so settlement could still flip either way.",
+          "ticker": "KXSOL15M-26DEC051845-45",
+          "price": 55.94,
+          "strike": 55.9227,
+          "yes_ask": 0.49,
+          "no_ask": 0.52,
+          "fill": null
+        },
         {
           "t": "2026-12-05T23:31:13Z",
           "t_pt": "Dec 5, 2026, 3:31 PM PT",
@@ -280,19 +293,6 @@
           "yes_ask": 0.926,
           "no_ask": 0.077,
           "fill": null
-        },
-        {
-          "t": "2026-12-05T23:06:12Z",
-          "t_pt": "Dec 5, 2026, 3:06 PM PT",
-          "action": "WAIT",
-          "label": "WAIT \u2014 No Edge",
-          "reason": "EMA 9 < 21 ($56 < $56); price below the 50-period EMA; MACD histogram is negative; RSI 31. SOL $-0.12 vs the $56.12 strike, No ask 54\u00a2, but the 15-minute trend does not agree.",
-          "ticker": "KXSOL15M-26DEC051815-15",
-          "price": 56.0,
-          "strike": 56.1152,
-          "yes_ask": 0.47,
-          "no_ask": 0.54,
-          "fill": null
         }
       ]
     },
@@ -327,13 +327,13 @@
         "open_time_pt": "Dec 5, 2026, 3:30 PM PT",
         "close_time": "2026-12-05T23:45:00Z",
         "close_time_pt": "Dec 5, 2026, 3:45 PM PT",
-        "remaining_sec": 827,
-        "yes_bid": 0.54,
-        "yes_ask": 0.55,
-        "no_bid": 0.45,
-        "no_ask": 0.46,
-        "last": 0.53,
-        "volume": 1771.27,
+        "remaining_sec": 528,
+        "yes_bid": 0.33,
+        "yes_ask": 0.34,
+        "no_bid": 0.66,
+        "no_ask": 0.67,
+        "last": 0.34,
+        "volume": 30715.21,
         "result": null,
         "expiration_value": null,
         "kalshi_url": "https://kalshi.com/markets/kxxrp15m/kxxrp15m-26dec051845-45",
@@ -342,25 +342,38 @@
       },
       "activity": {
         "avg_settled_volume": 234721.0,
-        "live_volume": 1771.27,
-        "open_interest": 1597.16,
+        "live_volume": 30715.21,
+        "open_interest": 11718.38,
         "spread": 0.01,
         "thin": false,
         "thin_reasons": []
       },
-      "price": 0.7289,
+      "price": 0.7268,
       "price_src": "coinbase",
       "gates_scaled": {
-        "min_strike_gap": 0.0005127579823124642,
-        "ema_flat": 0.00013673546194999044,
-        "min_strike_gap_pct": 0.07034682155473511
+        "min_strike_gap": 0.0005112502488370604,
+        "ema_flat": 0.0001363333996898828,
+        "min_strike_gap_pct": 0.07034263192584761
       },
       "error": null,
-      "updated_at_pt": "Dec 5, 2026, 3:31 PM PT",
+      "updated_at_pt": "Dec 5, 2026, 3:36 PM PT",
       "created_at_pt": "Dec 5, 2026, 1:53 PM PT",
       "no_fills": [],
       "trades": [],
       "checks": [
+        {
+          "t": "2026-12-05T23:36:12Z",
+          "t_pt": "Dec 5, 2026, 3:36 PM PT",
+          "action": "WAIT",
+          "label": "WAIT \u2014 Too close to strike",
+          "reason": "XRP $-0.00 vs the $0.73 strike. That\u2019s inside a $0 band, so settlement could still flip either way.",
+          "ticker": "KXXRP15M-26DEC051845-45",
+          "price": 0.7268,
+          "strike": 0.7273,
+          "yes_ask": 0.34,
+          "no_ask": 0.67,
+          "fill": null
+        },
         {
           "t": "2026-12-05T23:31:13Z",
           "t_pt": "Dec 5, 2026, 3:31 PM PT",
@@ -425,19 +438,6 @@
           "yes_ask": 0.954,
           "no_ask": 0.047,
           "fill": null
-        },
-        {
-          "t": "2026-12-05T23:06:12Z",
-          "t_pt": "Dec 5, 2026, 3:06 PM PT",
-          "action": "WAIT",
-          "label": "WAIT \u2014 No Edge",
-          "reason": "EMA 9 < 21 ($1 < $1); price below the 50-period EMA; MACD histogram is negative; RSI 33. XRP $-0.00 vs the $0.73 strike, No ask 61\u00a2, but the 15-minute trend does not agree.",
-          "ticker": "KXXRP15M-26DEC051815-15",
-          "price": 0.7283,
-          "strike": 0.7291,
-          "yes_ask": 0.4,
-          "no_ask": 0.61,
-          "fill": null
         }
       ]
     },
@@ -472,13 +472,13 @@
         "open_time_pt": "Dec 5, 2026, 3:30 PM PT",
         "close_time": "2026-12-05T23:45:00Z",
         "close_time_pt": "Dec 5, 2026, 3:45 PM PT",
-        "remaining_sec": 827,
-        "yes_bid": 0.53,
-        "yes_ask": 0.54,
-        "no_bid": 0.46,
-        "no_ask": 0.47,
-        "last": 0.53,
-        "volume": 1110.34,
+        "remaining_sec": 528,
+        "yes_bid": 0.35,
+        "yes_ask": 0.36,
+        "no_bid": 0.64,
+        "no_ask": 0.65,
+        "last": 0.33,
+        "volume": 11852.9,
         "result": null,
         "expiration_value": null,
         "kalshi_url": "https://kalshi.com/markets/kxdoge15m/kxdoge15m-26dec051845-45",
@@ -487,25 +487,38 @@
       },
       "activity": {
         "avg_settled_volume": 111535.0,
-        "live_volume": 1110.34,
-        "open_interest": 1001.73,
+        "live_volume": 11852.9,
+        "open_interest": 6285.33,
         "spread": 0.01,
         "thin": false,
         "thin_reasons": []
       },
-      "price": 0.04391,
+      "price": 0.04386,
       "price_src": "coinbase",
       "gates_scaled": {
-        "min_strike_gap": 3.088928934468418e-05,
-        "ema_flat": 8.237143825249115e-06,
-        "min_strike_gap_pct": 0.0703468215547351
+        "min_strike_gap": 3.085227836267676e-05,
+        "ema_flat": 8.227274230047137e-06,
+        "min_strike_gap_pct": 0.07034263192584761
       },
       "error": null,
-      "updated_at_pt": "Dec 5, 2026, 3:31 PM PT",
+      "updated_at_pt": "Dec 5, 2026, 3:36 PM PT",
       "created_at_pt": "Dec 5, 2026, 1:53 PM PT",
       "no_fills": [],
       "trades": [],
       "checks": [
+        {
+          "t": "2026-12-05T23:36:12Z",
+          "t_pt": "Dec 5, 2026, 3:36 PM PT",
+          "action": "WAIT",
+          "label": "WAIT \u2014 No Trade",
+          "reason": "Choppy / no clean edge: price is below the strike, but the 1-minute trend/momentum is not cleanly bearish (MACD histogram is still positive); Yes ask 36\u00a2.",
+          "ticker": "KXDOGE15M-26DEC051845-45",
+          "price": 0.04386,
+          "strike": 0.043913,
+          "yes_ask": 0.36,
+          "no_ask": 0.65,
+          "fill": null
+        },
         {
           "t": "2026-12-05T23:31:13Z",
           "t_pt": "Dec 5, 2026, 3:31 PM PT",
@@ -570,19 +583,6 @@
           "yes_ask": 0.922,
           "no_ask": 0.083,
           "fill": null
-        },
-        {
-          "t": "2026-12-05T23:06:12Z",
-          "t_pt": "Dec 5, 2026, 3:06 PM PT",
-          "action": "WAIT",
-          "label": "WAIT \u2014 No Edge",
-          "reason": "EMA 9 < 21 ($0 < $0); price below the 50-period EMA; MACD histogram is negative; RSI 32. DOGE $-0.00 vs the $0.04 strike, No ask 48\u00a2, but the 15-minute trend does not agree.",
-          "ticker": "KXDOGE15M-26DEC051815-15",
-          "price": 0.04404,
-          "strike": 0.044138,
-          "yes_ask": 0.53,
-          "no_ask": 0.48,
-          "fill": null
         }
       ]
     },
@@ -617,13 +617,13 @@
         "open_time_pt": "Dec 5, 2026, 3:30 PM PT",
         "close_time": "2026-12-05T23:45:00Z",
         "close_time_pt": "Dec 5, 2026, 3:45 PM PT",
-        "remaining_sec": 827,
-        "yes_bid": 0.68,
-        "yes_ask": 0.69,
-        "no_bid": 0.31,
-        "no_ask": 0.32,
-        "last": 0.67,
-        "volume": 3131.77,
+        "remaining_sec": 528,
+        "yes_bid": 0.45,
+        "yes_ask": 0.46,
+        "no_bid": 0.54,
+        "no_ask": 0.55,
+        "last": 0.48,
+        "volume": 7825.61,
         "result": null,
         "expiration_value": null,
         "kalshi_url": "https://kalshi.com/markets/kxbnb15m/kxbnb15m-26dec051845-45",
@@ -632,25 +632,38 @@
       },
       "activity": {
         "avg_settled_volume": 54296.0,
-        "live_volume": 3131.77,
-        "open_interest": 2402.1,
+        "live_volume": 7825.61,
+        "open_interest": 3954.37,
         "spread": 0.01,
         "thin": false,
         "thin_reasons": []
       },
-      "price": 421.23,
+      "price": 420.36,
       "price_src": "coinbase",
       "gates_scaled": {
-        "min_strike_gap": 0.2963219164350107,
-        "ema_flat": 0.07901917771600285,
-        "min_strike_gap_pct": 0.07034682155473511
+        "min_strike_gap": 0.2956922875634931,
+        "ema_flat": 0.07885127668359815,
+        "min_strike_gap_pct": 0.07034263192584762
       },
       "error": null,
-      "updated_at_pt": "Dec 5, 2026, 3:31 PM PT",
+      "updated_at_pt": "Dec 5, 2026, 3:36 PM PT",
       "created_at_pt": "Dec 5, 2026, 1:53 PM PT",
       "no_fills": [],
       "trades": [],
       "checks": [
+        {
+          "t": "2026-12-05T23:36:12Z",
+          "t_pt": "Dec 5, 2026, 3:36 PM PT",
+          "action": "WAIT",
+          "label": "WAIT \u2014 No Trade",
+          "reason": "Choppy / no clean edge: price is below the strike, but the 1-minute trend/momentum is not cleanly bearish (MACD histogram is still positive); Yes ask 46\u00a2.",
+          "ticker": "KXBNB15M-26DEC051845-45",
+          "price": 420.36,
+          "strike": 420.69,
+          "yes_ask": 0.46,
+          "no_ask": 0.55,
+          "fill": null
+        },
         {
           "t": "2026-12-05T23:31:13Z",
           "t_pt": "Dec 5, 2026, 3:31 PM PT",
@@ -715,19 +728,6 @@
           "yes_ask": 0.978,
           "no_ask": 0.023,
           "fill": null
-        },
-        {
-          "t": "2026-12-05T23:06:12Z",
-          "t_pt": "Dec 5, 2026, 3:06 PM PT",
-          "action": "WAIT",
-          "label": "WAIT \u2014 No Edge",
-          "reason": "EMA 9 < 21 ($422 < $423); price below the 50-period EMA; MACD histogram is negative; RSI 35. BNB $-0.73 vs the $422.17 strike, No ask 60\u00a2, but the 15-minute trend does not agree.",
-          "ticker": "KXBNB15M-26DEC051815-15",
-          "price": 421.44,
-          "strike": 422.17,
-          "yes_ask": 0.41,
-          "no_ask": 0.6,
-          "fill": null
         }
       ]
     },
@@ -762,13 +762,13 @@
         "open_time_pt": "Dec 5, 2026, 3:30 PM PT",
         "close_time": "2026-12-05T23:45:00Z",
         "close_time_pt": "Dec 5, 2026, 3:45 PM PT",
-        "remaining_sec": 827,
-        "yes_bid": 0.55,
-        "yes_ask": 0.57,
-        "no_bid": 0.43,
-        "no_ask": 0.45,
-        "last": 0.58,
-        "volume": 1006.15,
+        "remaining_sec": 528,
+        "yes_bid": 0.42,
+        "yes_ask": 0.43,
+        "no_bid": 0.57,
+        "no_ask": 0.58,
+        "last": 0.44,
+        "volume": 13634.62,
         "result": null,
         "expiration_value": null,
         "kalshi_url": "https://kalshi.com/markets/kxhype15m/kxhype15m-26dec051845-45",
@@ -777,25 +777,38 @@
       },
       "activity": {
         "avg_settled_volume": 96801.0,
-        "live_volume": 1006.15,
-        "open_interest": 748.0,
-        "spread": 0.02,
+        "live_volume": 13634.62,
+        "open_interest": 5540.11,
+        "spread": 0.01,
         "thin": false,
         "thin_reasons": []
       },
-      "price": 58.42,
+      "price": 58.27,
       "price_src": "coinbase",
       "gates_scaled": {
-        "min_strike_gap": 0.04109661315227625,
-        "ema_flat": 0.010959096840607,
-        "min_strike_gap_pct": 0.07034682155473511
+        "min_strike_gap": 0.04098865162319141,
+        "ema_flat": 0.010930307099517709,
+        "min_strike_gap_pct": 0.07034263192584761
       },
       "error": null,
-      "updated_at_pt": "Dec 5, 2026, 3:31 PM PT",
+      "updated_at_pt": "Dec 5, 2026, 3:36 PM PT",
       "created_at_pt": "Dec 5, 2026, 1:53 PM PT",
       "no_fills": [],
       "trades": [],
       "checks": [
+        {
+          "t": "2026-12-05T23:36:12Z",
+          "t_pt": "Dec 5, 2026, 3:36 PM PT",
+          "action": "WAIT",
+          "label": "WAIT \u2014 Too close to strike",
+          "reason": "HYPE $-0.02 vs the $58.29 strike. That\u2019s inside a $0 band, so settlement could still flip either way.",
+          "ticker": "KXHYPE15M-26DEC051845-45",
+          "price": 58.27,
+          "strike": 58.292,
+          "yes_ask": 0.43,
+          "no_ask": 0.58,
+          "fill": null
+        },
         {
           "t": "2026-12-05T23:31:13Z",
           "t_pt": "Dec 5, 2026, 3:31 PM PT",
@@ -860,19 +873,6 @@
           "yes_ask": 0.961,
           "no_ask": 0.047,
           "fill": null
-        },
-        {
-          "t": "2026-12-05T23:06:12Z",
-          "t_pt": "Dec 5, 2026, 3:06 PM PT",
-          "action": "WAIT",
-          "label": "WAIT \u2014 Too close to strike",
-          "reason": "HYPE $-0.03 vs the $58.87 strike. That\u2019s inside a $0 band, so settlement could still flip either way.",
-          "ticker": "KXHYPE15M-26DEC051815-15",
-          "price": 58.84,
-          "strike": 58.8747,
-          "yes_ask": 0.46,
-          "no_ask": 0.55,
-          "fill": null
         }
       ]
     },
@@ -907,13 +907,13 @@
         "open_time_pt": "Dec 5, 2026, 3:30 PM PT",
         "close_time": "2026-12-05T23:45:00Z",
         "close_time_pt": "Dec 5, 2026, 3:45 PM PT",
-        "remaining_sec": 827,
-        "yes_bid": 0.55,
-        "yes_ask": 0.56,
-        "no_bid": 0.44,
-        "no_ask": 0.45,
-        "last": 0.53,
-        "volume": 357.91,
+        "remaining_sec": 528,
+        "yes_bid": 0.46,
+        "yes_ask": 0.47,
+        "no_bid": 0.53,
+        "no_ask": 0.54,
+        "last": 0.44,
+        "volume": 13520.89,
         "result": null,
         "expiration_value": null,
         "kalshi_url": "https://kalshi.com/markets/kxnear15m/kxnear15m-26dec051845-45",
@@ -922,25 +922,38 @@
       },
       "activity": {
         "avg_settled_volume": 81920.0,
-        "live_volume": 357.91,
-        "open_interest": 321.65,
+        "live_volume": 13520.89,
+        "open_interest": 5219.09,
         "spread": 0.01,
         "thin": false,
         "thin_reasons": []
       },
-      "price": 2.7836,
+      "price": 2.776,
       "price_src": "coinbase",
       "gates_scaled": {
-        "min_strike_gap": 0.0019581741247976063,
-        "ema_flat": 0.000522179766612695,
-        "min_strike_gap_pct": 0.07034682155473511
+        "min_strike_gap": 0.0019527114622615294,
+        "ema_flat": 0.0005207230566030745,
+        "min_strike_gap_pct": 0.07034263192584761
       },
       "error": null,
-      "updated_at_pt": "Dec 5, 2026, 3:31 PM PT",
+      "updated_at_pt": "Dec 5, 2026, 3:36 PM PT",
       "created_at_pt": "Dec 5, 2026, 1:53 PM PT",
       "no_fills": [],
       "trades": [],
       "checks": [
+        {
+          "t": "2026-12-05T23:36:12Z",
+          "t_pt": "Dec 5, 2026, 3:36 PM PT",
+          "action": "WAIT",
+          "label": "WAIT \u2014 Too choppy",
+          "reason": "The last 15 minutes were choppy (chop 0.85 vs a 0.80 cap) \u2014 the bot stands aside.",
+          "ticker": "KXNEAR15M-26DEC051845-45",
+          "price": 2.776,
+          "strike": 2.7788,
+          "yes_ask": 0.47,
+          "no_ask": 0.54,
+          "fill": null
+        },
         {
           "t": "2026-12-05T23:31:13Z",
           "t_pt": "Dec 5, 2026, 3:31 PM PT",
@@ -1005,19 +1018,6 @@
           "yes_ask": 0.951,
           "no_ask": 0.052,
           "fill": null
-        },
-        {
-          "t": "2026-12-05T23:06:12Z",
-          "t_pt": "Dec 5, 2026, 3:06 PM PT",
-          "action": "WAIT",
-          "label": "WAIT \u2014 No Trade",
-          "reason": "Choppy / no clean edge: price is above the strike, but the 1-minute trend/momentum is not cleanly bullish (EMA 9 is below EMA 21; price is below the 50-period EMA; RSI 38 is short of the 55 momentum mark); Yes ask 58\u00a2.",
-          "ticker": "KXNEAR15M-26DEC051815-15",
-          "price": 2.7929,
-          "strike": 2.7898,
-          "yes_ask": 0.58,
-          "no_ask": 0.43,
-          "fill": null
         }
       ]
     },
@@ -1052,13 +1052,13 @@
         "open_time_pt": "Dec 5, 2026, 3:30 PM PT",
         "close_time": "2026-12-05T23:45:00Z",
         "close_time_pt": "Dec 5, 2026, 3:45 PM PT",
-        "remaining_sec": 827,
-        "yes_bid": 0.67,
-        "yes_ask": 0.68,
-        "no_bid": 0.32,
-        "no_ask": 0.33,
-        "last": 0.67,
-        "volume": 1707.82,
+        "remaining_sec": 528,
+        "yes_bid": 0.48,
+        "yes_ask": 0.49,
+        "no_bid": 0.51,
+        "no_ask": 0.52,
+        "last": 0.43,
+        "volume": 12149.92,
         "result": null,
         "expiration_value": null,
         "kalshi_url": "https://kalshi.com/markets/kxzec15m/kxzec15m-26dec051845-45",
@@ -1067,25 +1067,38 @@
       },
       "activity": {
         "avg_settled_volume": 117115.0,
-        "live_volume": 1707.82,
-        "open_interest": 1126.42,
+        "live_volume": 12149.92,
+        "open_interest": 3331.05,
         "spread": 0.01,
         "thin": false,
         "thin_reasons": []
       },
-      "price": 826.69,
+      "price": 823.57,
       "price_src": "coinbase",
       "gates_scaled": {
-        "min_strike_gap": 0.5815501391108397,
-        "ema_flat": 0.15508003709622392,
-        "min_strike_gap_pct": 0.07034682155473512
+        "min_strike_gap": 0.5793208137517032,
+        "ema_flat": 0.15448555033378752,
+        "min_strike_gap_pct": 0.07034263192584761
       },
       "error": null,
-      "updated_at_pt": "Dec 5, 2026, 3:31 PM PT",
+      "updated_at_pt": "Dec 5, 2026, 3:36 PM PT",
       "created_at_pt": "Dec 5, 2026, 1:53 PM PT",
       "no_fills": [],
       "trades": [],
       "checks": [
+        {
+          "t": "2026-12-05T23:36:12Z",
+          "t_pt": "Dec 5, 2026, 3:36 PM PT",
+          "action": "WAIT",
+          "label": "WAIT \u2014 No Trade",
+          "reason": "Choppy / no clean edge: price is above the strike, but the 1-minute trend/momentum is not cleanly bullish (EMA 9 is below EMA 21; price is below the 50-period EMA; RSI 34 is short of the 55 momentum mark); Yes ask 49\u00a2.",
+          "ticker": "KXZEC15M-26DEC051845-45",
+          "price": 823.57,
+          "strike": 822.507,
+          "yes_ask": 0.49,
+          "no_ask": 0.52,
+          "fill": null
+        },
         {
           "t": "2026-12-05T23:31:13Z",
           "t_pt": "Dec 5, 2026, 3:31 PM PT",
@@ -1150,19 +1163,6 @@
           "yes_ask": 0.79,
           "no_ask": 0.23,
           "fill": null
-        },
-        {
-          "t": "2026-12-05T23:06:12Z",
-          "t_pt": "Dec 5, 2026, 3:06 PM PT",
-          "action": "WAIT",
-          "label": "WAIT \u2014 Too close to strike",
-          "reason": "ZEC +$0.51 vs the $835.18 strike. That\u2019s inside a $1 band, so settlement could still flip either way.",
-          "ticker": "KXZEC15M-26DEC051815-15",
-          "price": 835.69,
-          "strike": 835.1787,
-          "yes_ask": 0.49,
-          "no_ask": 0.52,
-          "fill": null
         }
       ]
     }
@@ -1192,7 +1192,7 @@
     "losses": 0,
     "pnl": 0.0,
     "equity": 50.0,
-    "updated_at_pt": "Dec 5, 2026, 3:31 PM PT",
+    "updated_at_pt": "Dec 5, 2026, 3:36 PM PT",
     "note": "Combos pair two coin bots' real Kalshi entries from the same 15-minute window. Price = the two legs' Kalshi entry prices multiplied; it pays $1 per contract only if both legs settle in our favor. These coins usually move together with Bitcoin, so the legs are correlated: a combo is closer to one bet made twice than two independent bets.",
     "closed": []
   }
