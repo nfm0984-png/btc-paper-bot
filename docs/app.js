@@ -1048,7 +1048,7 @@
     if ($(id + "-title") && book.name) $(id + "-title").textContent = book.name;
     if ($(id + "-range")) {
       $(id + "-range").textContent = book.live_mirror
-        ? (money(start) + " start · $6 per trade (same as the live bot, +3¢ fill)")
+        ? (money(start) + " start · 10% of bankroll ($5–$50, same as the live bot, +3¢ fill)")
         : (money(start) + " start · $4–$8 flat per trade (no press)");
     }
     const press = $(id + "-press");
@@ -1147,7 +1147,7 @@
     if ($("v2-checks")) $("v2-checks").innerHTML = checkRows(sessionChecks(v2));
     if ($("race-trades-range")) {
       $("race-trades-range").textContent = race.v1_mirror_start_pt || (race.v1 && race.v1.live_mirror)
-        ? ("Version 1 is a paper live-bot mirror ($50 start, $6 per bet, $12 daily stop, fill if the ask is within the Version 2 signal + 3¢; started " + (race.v1_mirror_start_pt || race.start_pt || "today") + "). Version 2 keeps its $100 book. The old Version 1.2 chart book is archived below.")
+        ? ("Version 1 is a paper live-bot mirror ($150 start, 10% of bankroll ($5–$50) per bet, 20% daily stop ($10–$100), fill if the ask is within the Version 2 signal + 3¢; started " + (race.v1_mirror_start_pt || race.start_pt || "today") + "). Version 2 keeps its $100 book. The old Version 1.2 chart book is archived below.")
         : (race.start_pt
         ? ("Race " + (race.race_number || 2) + ": both books restarted together at $100 / 0–0 (started " + race.start_pt + "). Version 1.2 takes at most one chart-confirmed ticket per window; Version 2.2 takes at most one, only when every strict rule and the fair-value gate pass.")
         : "Both books start together at $100. Version 1.2 takes at most one chart-confirmed ticket per window; Version 2.2 takes at most one, only when every strict rule passes.");

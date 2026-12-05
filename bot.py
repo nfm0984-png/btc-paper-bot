@@ -58,7 +58,7 @@ V1_LIVE_MIRROR = True
 V1_MIRROR_ID = "v1-live-mirror-2026-12-04"
 V1_MIRROR_LABEL = "Version 1 (Live mirror, paper)"
 V1_MIRROR_NAME = "Live mirror (paper)"
-V1_MIRROR_BADGE = "LIVE MIRROR · $6 · +3¢ FILL"
+V1_MIRROR_BADGE = "LIVE MIRROR · 10% · $5–$50 · +3¢ FILL"
 V1_LEGACY_VERSION_LABEL = "Version 1.2"
 V1_LEGACY_METHOD_NAME = "Chart-Confirmed Active"
 RACE_BOOK_KEYS = ("v1", "v2", "every15m", "selective")
@@ -1945,7 +1945,7 @@ def next_stake_label(
     if book_id == "v2":
         return "Next stake: $4 or $8 by fair-value edge (no press)"
     if book_id == "v1" and live_mirror:
-        return "Next stake: $6 (same as the live bot)"
+        return "Next stake: 10% of bankroll ($5–$50, same as the live bot)"
     return "Next stake: $4–$8 flat (no press)"
 
 
@@ -3969,35 +3969,42 @@ def v1_mirror_gates_payload() -> dict:
     """Dashboard gates for the paper live-mirror book. Reuses live_trader limits."""
     import live_trader as LT
     tol = int(round(LT.FILL_TOLERANCE * 100))
-    stake = LT.STAKE_SMALL
+    stake = LT.target_stake()
+    stop = LT.daily_stop_limit()
     return {
         "label": V1_MIRROR_LABEL,
         "entry": [
             "same V2 signal the live bot uses",
-            f"${stake:.0f} per bet",
+            "10% of bankroll per bet ($5–$50)",
             f"fill if ask ≤ signal + {tol}¢ (cap 99¢)",
             f"${LT.BANKROLL_START:.0f} cap",
-            f"${LT.DAILY_LOSS_STOP:.0f} daily stop",
+            "20% of bankroll daily stop ($10–$100)",
         ],
         "exit": "hold to official settlement (same as the live bot)",
         "rules": (
             "Paper mirror of the live bot. It takes the same entries Version 2 signals "
-            f"(the ones the live bot would take), at ${stake:.0f} per bet, and only counts a fill "
-            f"if the actual ask is within the Version 2 signal plus {tol}¢ (capped at 99¢). "
-            f"Same ${LT.BANKROLL_START:.0f} bankroll cap and ${LT.DAILY_LOSS_STOP:.0f} net daily loss stop "
+            "(the ones the live bot would take), at 10% of bankroll per bet ($5 floor, $50 max), "
+            f"and only counts a fill if the actual ask is within the Version 2 signal plus {tol}¢ (capped at 99¢). "
+            f"Same ${LT.BANKROLL_START:.0f} bankroll cap and 20% daily loss stop ($10–$100; ${stop:.0f} at the ${LT.BANKROLL_START:.0f} start) "
             "as live_trader.py. Paper only — it never sends a Kalshi order."
         ),
         "params": {
             "fill_tolerance": LT.FILL_TOLERANCE,
+            "stake_pct": LT.STAKE_PCT,
+            "stake_min": LT.STAKE_MIN,
+            "stake_max": LT.STAKE_MAX,
             "stake": stake,
+            "stop_pct": LT.STOP_PCT,
+            "stop_min": LT.STOP_MIN,
+            "stop_max": LT.STOP_MAX,
             "bankroll_start": LT.BANKROLL_START,
-            "daily_loss_stop": LT.DAILY_LOSS_STOP,
+            "daily_loss_stop": stop,
         },
     }
 
 
 def new_v1_mirror_book(now: datetime) -> dict:
-    """Fresh $50 paper book that mirrors the live bot. Does not send orders."""
+    """Fresh paper book that mirrors the live bot at the current live cap. Does not send orders."""
     import live_trader as LT
     start = float(LT.BANKROLL_START)
     book = new_race_book("v1", now)
@@ -4007,7 +4014,7 @@ def new_v1_mirror_book(now: datetime) -> dict:
     book["starting_balance"] = start
     book["cash"] = start
     book["equity"] = start
-    book["stake"] = float(LT.STAKE_SMALL)
+    book["stake"] = float(LT.target_stake() or LT.STAKE_MIN)
     book["live_mirror"] = True
     book["live_mirror_id"] = V1_MIRROR_ID
     book["retired"] = False
@@ -4058,8 +4065,27 @@ def archive_v1_history_book(book: dict, now: datetime) -> dict:
     }
 
 
+def lift_v1_mirror_bankroll(book: dict) -> dict:
+    """If the paper mirror still starts below the live cap, add cash to match (like Noel's deposit). Keeps history."""
+    import live_trader as LT
+    start = float(book.get("starting_balance") or 0)
+    if start + 1e-9 < LT.BANKROLL_START:
+        delta = round(LT.BANKROLL_START - start, 2)
+        book["starting_balance"] = float(LT.BANKROLL_START)
+        book["cash"] = round_money(float(book.get("cash") if book.get("cash") is not None else start) + delta)
+        if book.get("equity") is not None:
+            book["equity"] = round_money(float(book["equity"]) + delta)
+        book["bankroll_lift"] = delta
+    return book
+
+
 def ensure_v1_live_mirror(state: dict, now: datetime) -> dict:
-    """One-time: archive the old V1 book and start the $50 live-mirror book. V2 is left alone."""
+    """One-time: archive the old V1 book and start the live-mirror book. V2 is left alone.
+
+    If the current live-mirror book is still on the old $50 start, add cash so it matches
+    the $150 live cap without wiping its paper history.
+    """
+    import live_trader as LT
     if not V1_LIVE_MIRROR:
         return (state.get("race") or {}) if isinstance(state, dict) else {}
     race = state.get("race") if isinstance(state, dict) else None
@@ -4069,6 +4095,14 @@ def ensure_v1_live_mirror(state: dict, now: datetime) -> dict:
     if v1.get("live_mirror") and v1.get("live_mirror_id") == V1_MIRROR_ID:
         v1["retired"] = False
         v1.pop("retired_note", None)
+        before = float(v1.get("starting_balance") or 0)
+        lift_v1_mirror_bankroll(v1)
+        if float(v1.get("starting_balance") or 0) > before + 1e-9:
+            print(
+                f"  Added ${v1.get('bankroll_lift') or 0:.0f} to {V1_MIRROR_LABEL} so it matches "
+                f"the ${LT.BANKROLL_START:.0f} live cap. Trade history kept. Version 2 is unchanged.",
+                flush=True,
+            )
         return race
     has_history = bool(v1.get("trades") or v1.get("checks") or v1.get("open_positions") or v1.get("position"))
     if has_history:
@@ -4080,7 +4114,10 @@ def ensure_v1_live_mirror(state: dict, now: datetime) -> dict:
     race["v1_mirror_start"] = iso_utc(now)
     race["v1_mirror_start_pt"] = fmt_pt(now)
     race["v1_retired"] = False
-    print(f"  Archived old Version 1 book as history and started {V1_MIRROR_LABEL} at $50. Version 2 is unchanged.", flush=True)
+    print(
+        f"  Archived old Version 1 book as history and started {V1_MIRROR_LABEL} at ${LT.BANKROLL_START:.0f}. Version 2 is unchanged.",
+        flush=True,
+    )
     return race
 
 
@@ -4121,7 +4158,7 @@ def step_v1_live_mirror(
     now: datetime,
     btc_price: float = 0.0,
 ) -> tuple[dict, Signal]:
-    """Paper mirror of live_trader.py: same V2 entries, $6, +3c fill, $50 cap, $12 daily stop. Never sends orders."""
+    """Paper mirror of live_trader.py: same V2 entries, 10% sizing, +3c fill, $150 cap, 20% daily stop. Never sends orders."""
     import live_trader as LT
 
     book = dict(book)
@@ -4129,6 +4166,7 @@ def step_v1_live_mirror(
     book["live_mirror_id"] = book.get("live_mirror_id") or V1_MIRROR_ID
     book["retired"] = False
     book.pop("retired_note", None)
+    lift_v1_mirror_bankroll(book)
     events: list[str] = list(book.get("events") or [])
     start = float(book.get("starting_balance") or LT.BANKROLL_START)
     book["starting_balance"] = start
@@ -4155,19 +4193,22 @@ def step_v1_live_mirror(
         signal = float(pos.get("entry_price") or 0)
         ask = yes_ask if side == "yes" else no_ask
         bid = yes_bid if side == "yes" else no_bid
-        tier = LT.STAKE_BIG if float(pos.get("stake") or 0) >= LT.V2_BIG_TIER - 1e-9 else LT.STAKE_SMALL
+        tt, today = v1_mirror_risk_totals({**book, "trades": trades}, now)
+        stake = LT.target_stake(tt)
+        stop = LT.daily_stop_limit(tt)
         limit_px = LT.limit_price(signal)
-        sized = LT.size_at_limit(limit_px, tier) if LT.MIN_PRICE <= signal <= LT.MAX_PRICE else None
-        tt, today = v1_mirror_risk_totals(book, now)
+        sized = LT.size_at_limit(limit_px, stake) if (stake is not None and LT.MIN_PRICE <= signal <= LT.MAX_PRICE) else None
         block = None
         if _v1_window_attempted(book, ticker):
             block = "already used this window's one entry"
+        elif stake is None:
+            block = "bankroll cap: available $%.2f < $%.2f floor" % (tt["available"], LT.STAKE_MIN)
         elif not sized:
-            block = "price %.2f can't make a $%.0f ticket" % (signal, LT.STAKE_MIN)
+            block = "price %.2f can't make a $%.2f ticket" % (signal, stake)
         elif LT.daily_stopped(tt):
-            block = "daily $%.0f loss stop hit for %s" % (LT.DAILY_LOSS_STOP, today)
-        elif tt["realized_today"] - tt["open_today"] - sized[1] < -LT.DAILY_LOSS_STOP - 1e-9:
-            block = "worst case would pass today's $%.0f loss stop" % LT.DAILY_LOSS_STOP
+            block = "daily $%.0f loss stop hit for %s" % (stop, today)
+        elif tt["realized_today"] - tt["open_today"] - sized[1] < -stop - 1e-9:
+            block = "worst case would pass today's $%.0f loss stop" % stop
         elif tt["open_risk"] + sized[1] > tt["bankroll"] + 1e-9:
             block = "bankroll cap: open $%.2f + ticket $%.2f > $%.2f" % (tt["open_risk"], sized[1], tt["bankroll"])
         elif cash + 1e-9 < (sized[1] if ask is None or ask > limit_px + 1e-9 else min(sized[1], round(sized[0] * float(ask) + LT.taker_fee(sized[0], float(ask)), 2))):
@@ -4204,7 +4245,7 @@ def step_v1_live_mirror(
                     f"filled at the ask {cents_label(ask)} (limit {cents_label(limit_px)})."
                 )
                 cash, position, log = _v1_mirror_open(
-                    cash, market or {}, side, float(ask), n, fee, cost, total, tier,
+                    cash, market or {}, side, float(ask), n, fee, cost, total, stake,
                     reason, now, today, pos, signal, limit_px, planned,
                 )
                 trades.append(log)
@@ -4230,7 +4271,8 @@ def step_v1_live_mirror(
     book["name"] = V1_MIRROR_NAME
     book["short_name"] = V1_MIRROR_LABEL
     book["badge"] = V1_MIRROR_BADGE
-    book["stake"] = float(LT.STAKE_SMALL)
+    end_tt, _ = v1_mirror_risk_totals({**book, "trades": trades}, now)
+    book["stake"] = float(LT.target_stake(end_tt) or LT.STAKE_MIN)
     append_race_check(book, sig, market, now, btc_price, book_id="v1")
     out = finalize_race_book(book, yes_bid, no_bid, now)
     return out, sig

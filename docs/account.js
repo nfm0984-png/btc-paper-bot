@@ -74,17 +74,20 @@
     }
     html += '<div class="acct-head"><div class="card-kicker">Live trading</div><h1 class="acct-title">Kalshi BTC Account</h1></div>';
     html += '<div class="acct-mode ' + (on ? "on" : "off") + '"><b>' + (on ? "LIVE TRADING ON" : "LIVE TRADING OFF") + "</b> · " +
-      (on ? "Version 2 places real $6 limit orders on its signals (up to 3¢ above the paper price)." : "Version 2 signals are checked and orders are built, but nothing is sent.") + "</div>";
+      (on ? "Version 2 places real limit orders at 10% of its bankroll ($5–$50) on its signals (up to 3¢ above the paper price)." : "Version 2 signals are checked and orders are built, but nothing is sent.") + "</div>";
+    var lim = d.limits || {};
+    var cap = (lim.bankroll_start != null) ? lim.bankroll_start : 150;
+    var stopLim = (ds.limit != null) ? ds.limit : 30;
     html += '<div class="stats">' +
       tile("Kalshi balance", d.balance != null ? usd(d.balance) : "—", d.balance_at ? "as of " + pt(d.balance_at) : "not read yet") +
       tile("Since live start", bot.since != null ? sgn(bot.since) : "—", LIVE_START_LABEL, cls(bot.since)) +
       tile("Today", sgn(bot.today.pnl), bot.today.wins + "W–" + bot.today.losses + "L settled today", cls(bot.today.pnl)) +
       tile("Record", bot.all.wins + "–" + bot.all.losses, bot.all.n ? Math.round(100 * bot.all.wins / bot.all.n) + "% wins" : "no live-bot trades yet", "") + "</div>";
     html += '<article class="card"><div class="card-head"><div><div class="card-kicker">Daily loss stop · PT day</div><div class="card-title">' +
-      (ds.hit ? "STOPPED for today" : usd(stopUsed) + " of $" + (ds.limit || 12).toFixed(0) + " used") + '</div><div class="card-range">Bot bankroll ' + usd(tt.bankroll) +
-      " ($50 start " + sgn(tt.realized) + ") · bot record " + (tt.wins || 0) + "–" + (tt.losses || 0) + " · open at risk " + usd(tt.open_risk) + '</div></div><div class="pill ' + (ds.hit || !auth.ok ? "CUT_LOSS" : "LIVE") + '">' + (ds.hit ? "Stopped" : !auth.ok ? "Not connected" : on ? "Trading allowed" : "Off") + "</div></div>" +
-      '<div class="acct-bar"><span style="width:' + Math.min(100, stopUsed * (100 / (ds.limit || 12))) + '%"></span></div>' +
-      '<p class="note">Flat $6 per trade (no doubling), one entry per 15-minute window, limit orders up to 3¢ above the signal. After $12 of BTC losses in a PT day no more bot trades until midnight PT.</p></article>';
+      (ds.hit ? "STOPPED for today" : usd(stopUsed) + " of $" + Number(stopLim).toFixed(0) + " used") + '</div><div class="card-range">Bot bankroll ' + usd(tt.bankroll) +
+      " ($" + Number(cap).toFixed(0) + " cap " + sgn(tt.realized) + ") · bot record " + (tt.wins || 0) + "–" + (tt.losses || 0) + " · open at risk " + usd(tt.open_risk) + '</div></div><div class="pill ' + (ds.hit || !auth.ok ? "CUT_LOSS" : "LIVE") + '">' + (ds.hit ? "Stopped" : !auth.ok ? "Not connected" : on ? "Trading allowed" : "Off") + "</div></div>" +
+      '<div class="acct-bar"><span style="width:' + Math.min(100, stopUsed * (100 / (stopLim || 30))) + '%"></span></div>' +
+      '<p class="note">10% of bankroll per trade ($5 floor, $50 max, no doubling), one entry per 15-minute window, limit orders up to 3¢ above the signal. Daily stop is 20% of bankroll ($10–$100; $' + Number(stopLim).toFixed(0) + " today). After that much in BTC losses in a PT day no more bot trades until midnight PT.</p></article>';
     var op = (a.open || []).filter(function (p) { return p.bot; });
     if (!op.length) {
       op = (d.trades || []).filter(function (t) { return t.status === "filled" || t.status === "partial" || t.status === "sent"; }).map(function (t) {

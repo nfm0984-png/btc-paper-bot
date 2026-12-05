@@ -1,4 +1,4 @@
-"""Real-money Version 2 trader for Kalshi KXBTC15M (Noel's $50 live bankroll).
+"""Real-money Version 2 trader for Kalshi KXBTC15M (Noel's $150 live bankroll).
 
 Mirrors the Version 2 (Strict Rules) PAPER entry: when the paper V2 book opens a ticket this tick, this module
 may send ONE matching limit order (immediate-or-cancel, at most FILL_TOLERANCE above the V2 signal price) to Kalshi.
@@ -6,14 +6,16 @@ may send ONE matching limit order (immediate-or-cancel, at most FILL_TOLERANCE a
 Safety (all hard-coded here; the hourly learner never reads or writes these):
   * Kill switch: orders go out only when env LIVE_TRADING == "on" (GitHub repo variable). Anything else = OFF.
   * LIVE_DRY_RUN=1 builds + signs the order but never sends it.
-  * Bankroll $50: open risk + new ticket never exceeds $50 + realized P&L; live Kalshi balance checked first.
-  * Flat $6 per ticket incl. fee (every live bet is $6 for now; no $15 bets). No press, no doubling.
-  * One entry attempt per 15-minute window. $12 daily loss stop per PT day (worst case incl. open tickets).
+  * Bankroll $150: open risk + new ticket never exceeds $150 + realized P&L; live Kalshi balance checked first.
+  * Stake is 10% of current bankroll (BANKROLL_START + realized P&L), rounded to cents, floor $5, hard max $50,
+    never above available. No press, no doubling.
+  * One entry attempt per 15-minute window. Daily loss stop is 20% of current bankroll, min $10, max $100
+    (at $150 that is $30). Worst case incl. open tickets is blocked if it would pass the stop.
   * Limit IOC orders only (no resting orders, no market sweeps). Backs off on 429.
 Secrets (KALSHI_API_KEY_ID, KALSHI_PRIVATE_KEY, KALSHI_SCANNER_PASSCODE) are read from env and never printed.
 The full ledger is AES-GCM encrypted in data/live_private.json; a stripped copy for the dashboard is encrypted in docs/live.json
 (same passcode gate as Noel's other dashboards).
-Fill tolerance: the limit is the V2 signal price + 3c (cap 99c); contracts are sized at that limit and rounded up so the worst-case cost is at least the $6 stake.
+Fill tolerance: the limit is the V2 signal price + 3c (cap 99c); contracts are sized at that limit and rounded up so the worst-case cost is at least the target stake.
 """
 from __future__ import annotations
 
@@ -29,13 +31,19 @@ GATE_PATH = ROOT / "docs" / "live_gate.json"
 PT = ZoneInfo("America/Los_Angeles")
 
 # ---- live risk limits (NOT learnable; learn.py never touches this file) ----
-BANKROLL_START = 50.00          # trading cap (open risk + new ticket); NOT the dashboard baseline
-STAKE_SMALL = 6.00          # Dec 5, 2026 (Noel): minimum $6; was 4
-STAKE_BIG = 6.00            # Dec 5, 2026 (Noel): minimum $6; was 4
-STAKE_MIN = 6.00            # Dec 5, 2026 (Noel): minimum $6; was 4
-STAKE_MAX = 6.00            # Dec 5, 2026 (Noel): minimum $6; was 4
-V2_BIG_TIER = 8.00          # V2 paper stake that means "edge >= 8c" -> STAKE_BIG live (currently $6; was $15)
-DAILY_LOSS_STOP = 12.00     # Dec 5, 2026 (Noel): $12 net daily stop; was 10
+# Dec 5, 2026 (Noel): $150 cap, 10% of bankroll ($5 floor, $50 max), 20% daily stop ($10–$100)
+BANKROLL_START = 150.00         # trading cap (open risk + new ticket); NOT the dashboard baseline
+STAKE_PCT = 0.10
+STAKE_MIN = 5.00                # floor per bet
+STAKE_MAX = 50.00               # hard max per bet
+# At-start ticket (10% of $150). Live sizing uses target_stake(); these are display fallbacks only.
+STAKE_SMALL = 15.00
+STAKE_BIG = 15.00
+V2_BIG_TIER = 8.00              # V2 paper "edge >= 8c" tier; live sizing no longer uses this
+STOP_PCT = 0.20
+STOP_MIN = 10.00
+STOP_MAX = 100.00
+DAILY_LOSS_STOP = 30.00         # at-start stop (20% of $150); live stop uses daily_stop_limit()
 FEE_RATE = 0.07
 MIN_PRICE = 0.05
 MAX_PRICE = 0.95
@@ -43,8 +51,8 @@ FILL_TOLERANCE = 0.03       # Dec 4, 2026 (Noel): limit = signal + 3c, capped at
 MAX_LIMIT = 0.99
 
 # Display-only tracker baseline. Dec 3, 3:11 PM PT reset; Noel then set the start to exactly $50.00.
-# The Live tab shows bot bankroll ($50 + the bot's own settled P&L) only — never the whole-account Kalshi total.
-# Does not change the $50 trading cap, $6 stakes, $12 daily stop, +3c tolerance, or signal logic.
+# The Live tab shows bot bankroll from this display start + the bot's own settled P&L — never the whole-account Kalshi total.
+# Does not change the $150 trading cap, 10% / $5–$50 stakes, 20% / $10–$100 daily stop, +3c tolerance, or signal logic.
 DISPLAY_START_BALANCE = 50.00
 DISPLAY_START_AT = "2026-12-03T23:11:00Z"
 DISPLAY_START_AT_PT = "Dec 3, 3:11 PM PT"
@@ -267,7 +275,7 @@ def taker_fee(n, p):
 
 
 def size(price, target):
-    """Whole contracts whose total (cost + taker fee) is in [$6, target<=STAKE_MAX]. None = skip."""
+    """Whole contracts whose total (cost + taker fee) is in [STAKE_MIN, target<=STAKE_MAX]. None = skip."""
     target = min(max(target, STAKE_MIN), STAKE_MAX)
     best = None
     for n in range(1, 200):
@@ -291,7 +299,7 @@ def size(price, target):
 def size_at_limit(limit_px, target):
     """Smallest whole-contract ticket whose WORST-case total (cost + taker fee, all filled at the limit) is at least the stake.
 
-    Restores the old round-up: tickets cost at least the $6 stake at the limit (may run a few cents over
+    Restores the old round-up: tickets cost at least the target stake at the limit (may run a few cents over
     because contracts are whole). None = skip if even 399 contracts cannot reach the stake.
     """
     target = min(max(target, STAKE_MIN), STAKE_MAX)
@@ -334,8 +342,38 @@ def totals(st, today):
             "bankroll": round(BANKROLL_START + realized, 2), "available": round(BANKROLL_START + realized - open_risk, 2)}
 
 
+def target_stake(tt=None, realized=0.0, open_risk=0.0):
+    """10% of current bankroll, rounded to cents, floor $5, max $50, never above available.
+
+    Returns None when available is under the $5 floor (caller should skip / treat as a bankroll cap).
+    """
+    if tt is not None:
+        bankroll = float(tt["bankroll"])
+        available = float(tt["available"])
+    else:
+        bankroll = round(BANKROLL_START + float(realized or 0), 2)
+        available = round(bankroll - float(open_risk or 0), 2)
+    stake = round(STAKE_PCT * bankroll, 2)
+    stake = min(max(stake, STAKE_MIN), STAKE_MAX)
+    stake = min(stake, round(available, 2))
+    stake = round(stake, 2)
+    if stake + 1e-9 < STAKE_MIN:
+        return None
+    return stake
+
+
+def daily_stop_limit(tt=None, realized=0.0):
+    """20% of current bankroll, rounded to cents, min $10, max $100. At $150 that is $30."""
+    if tt is not None:
+        bankroll = float(tt["bankroll"])
+    else:
+        bankroll = round(BANKROLL_START + float(realized or 0), 2)
+    stop = round(STOP_PCT * bankroll, 2)
+    return min(max(stop, STOP_MIN), STOP_MAX)
+
+
 def daily_stopped(tt):
-    return tt["realized_today"] <= -DAILY_LOSS_STOP + 1e-9
+    return tt["realized_today"] <= -daily_stop_limit(tt) + 1e-9
 
 
 def check(st, now, action, reason, extra=None):
@@ -686,8 +724,6 @@ def step(v2_book, now=None):
         return {"mode": mode(), "error": "ledger locked"}
     st["mode"] = mode()
     st["dry_run"] = dry_run()
-    st["limits"] = {"bankroll_start": BANKROLL_START, "stake_small": STAKE_SMALL, "stake_big": STAKE_BIG,
-                    "daily_loss_stop": DAILY_LOSS_STOP, "one_per_window": True, "order_type": "limit IOC", "fill_tolerance": FILL_TOLERANCE}
     # Display baseline only (Since live start / shown bankroll). Trading caps stay in limits / BANKROLL_START.
     st["start_balance"] = DISPLAY_START_BALANCE
     st["start_at"] = DISPLAY_START_AT
@@ -717,25 +753,38 @@ def step(v2_book, now=None):
     if acct_today is not None and acct_today < tt["realized_today"]:
         tt["realized_today"] = acct_today   # account-wide BTC P&L today counts toward the stop if it is worse
     st["totals"] = tt
-    st["daily_stop"] = {"day": today, "hit": daily_stopped(tt), "limit": DAILY_LOSS_STOP, "realized_today": tt["realized_today"]}
+    stop = daily_stop_limit(tt)
+    stake_now = target_stake(tt)
+    st["limits"] = {
+        "bankroll_start": BANKROLL_START,
+        "stake_pct": STAKE_PCT, "stake_min": STAKE_MIN, "stake_max": STAKE_MAX,
+        "stake": stake_now, "stake_small": stake_now if stake_now is not None else STAKE_MIN,
+        "stake_big": stake_now if stake_now is not None else STAKE_MIN,
+        "stop_pct": STOP_PCT, "stop_min": STOP_MIN, "stop_max": STOP_MAX,
+        "daily_loss_stop": stop, "one_per_window": True, "order_type": "limit IOC",
+        "fill_tolerance": FILL_TOLERANCE,
+    }
+    st["daily_stop"] = {"day": today, "hit": daily_stopped(tt), "limit": stop, "realized_today": tt["realized_today"]}
 
     # --- did paper V2 open a ticket THIS tick? ---
     pos = (v2_book or {}).get("position") or None
     fresh = bool(pos and pos.get("entry_time") == _iso(now))
     if fresh:
         ticker, side, price = pos["ticker"], pos["side"], float(pos["entry_price"])
-        tier = STAKE_BIG if float(pos.get("stake") or 0) >= V2_BIG_TIER - 1e-9 else STAKE_SMALL
+        stake = target_stake(tt)
         block = None
         limit_px = limit_price(price)
-        sized = size_at_limit(limit_px, tier) if MIN_PRICE <= price <= MAX_PRICE else None   # sized at the WORST-case (limit) price
+        sized = size_at_limit(limit_px, stake) if (stake is not None and MIN_PRICE <= price <= MAX_PRICE) else None
         if any(t.get("ticker") == ticker for t in st["trades"]):
             block = "already used this window's one entry"
+        elif stake is None:
+            block = "bankroll cap: available $%.2f < $%.2f floor" % (tt["available"], STAKE_MIN)
         elif not sized:
-            block = "price %.2f can't make a $%.0f ticket" % (price, STAKE_MIN)
+            block = "price %.2f can't make a $%.2f ticket" % (price, stake)
         elif daily_stopped(tt):
-            block = "daily $%.0f loss stop hit for %s" % (DAILY_LOSS_STOP, today)
-        elif tt["realized_today"] - tt["open_today"] - sized[1] < -DAILY_LOSS_STOP - 1e-9:
-            block = "worst case would pass today's $%.0f loss stop" % DAILY_LOSS_STOP
+            block = "daily $%.0f loss stop hit for %s" % (stop, today)
+        elif tt["realized_today"] - tt["open_today"] - sized[1] < -stop - 1e-9:
+            block = "worst case would pass today's $%.0f loss stop" % stop
         elif tt["open_risk"] + sized[1] > tt["bankroll"] + 1e-9:
             block = "bankroll cap: open $%.2f + ticket $%.2f > $%.2f" % (tt["open_risk"], sized[1], tt["bankroll"])
         elif not cok:
@@ -756,7 +805,7 @@ def step(v2_book, now=None):
             else:
                 trade = {"ticker": ticker, "side": side, "signal_price": price, "limit_price": limit_px, "contracts": n, "planned_total": tot, "total": tot,
                          "client_order_id": tag, "placed_at": _iso(now), "placed_pt": _pt(now), "pt_day": today, "status": "sent",
-                         "tier": tier, "close_time": pos.get("close_time"), "strike": pos.get("strike")}
+                         "tier": stake, "close_time": pos.get("close_time"), "strike": pos.get("strike")}
                 s, r, err = kreq("POST", "/portfolio/events/orders", body, tries=1)  # never auto-retry a write
                 if s in (200, 201) and r:
                     trade["order_id"] = r.get("order_id")
