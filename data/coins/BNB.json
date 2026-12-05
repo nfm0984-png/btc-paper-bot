@@ -46,6 +46,19 @@
       "yes_ask": null,
       "no_ask": null,
       "fill": null
+    },
+    {
+      "t": "2026-12-05T22:20:17Z",
+      "t_pt": "Dec 5, 2026, 2:20 PM PT",
+      "action": "WAIT",
+      "label": "WAIT \u2014 No Edge",
+      "reason": "EMA 9 < 21 ($428 < $428); price below the 50-period EMA; MACD histogram is negative; RSI 41. BNB $-1.41 vs the $429.17 strike, but No is already 83\u00a2 \u2014 too expensive (bot only buys 35\u00a2\u201375\u00a2).",
+      "ticker": "KXBNB15M-26DEC051730-30",
+      "price": 427.76,
+      "strike": 429.17,
+      "yes_ask": 0.18,
+      "no_ask": 0.83,
+      "fill": null
     }
   ],
   "windows": {},
@@ -66,25 +79,48 @@
     "gross_loss": 0.0,
     "net_pnl": 0.0
   },
-  "market": null,
+  "market": {
+    "ticker": "KXBNB15M-26DEC051730-30",
+    "event_ticker": "KXBNB15M-26DEC051730",
+    "title": "BNB price up in next 15 mins?",
+    "subtitle": "Target Price: $429.17",
+    "status": "active",
+    "strike": 429.17,
+    "open_time": "2026-12-05T22:15:00Z",
+    "open_time_pt": "Dec 5, 2026, 2:15 PM PT",
+    "close_time": "2026-12-05T22:30:00Z",
+    "close_time_pt": "Dec 5, 2026, 2:30 PM PT",
+    "remaining_sec": 583,
+    "yes_bid": 0.17,
+    "yes_ask": 0.18,
+    "no_bid": 0.82,
+    "no_ask": 0.83,
+    "last": 0.19,
+    "volume": 9662.15,
+    "result": null,
+    "expiration_value": null,
+    "kalshi_url": "https://kalshi.com/markets/kxbnb15m/kxbnb15m-26dec051730-30",
+    "rules": "If the simple average of the sixty seconds of CF Benchmarks' BNBUSDRTI before 5:30 PM EST on Dec 5, 2026 is at least the simple average of the sixty seconds of CF Benchmarks' BNBUSDRTI before 5:15 PM EST on December 5, 2026, then the market resolves to Yes.",
+    "window": "2:15 PM \u2013 2:30 PM PT"
+  },
   "activity": {
-    "avg_settled_volume": 65691.0,
-    "live_volume": null,
-    "open_interest": null,
-    "spread": null,
+    "avg_settled_volume": 63771.0,
+    "live_volume": 9662.15,
+    "open_interest": 6075.72,
+    "spread": 0.01,
     "thin": false,
     "thin_reasons": []
   },
-  "price": 428.57,
+  "price": 427.76,
   "price_src": "coinbase",
   "candle_src": "coinbase",
-  "scale_vs_btc": 0.009816416047276018,
+  "scale_vs_btc": 0.009825298674057844,
   "gates_scaled": {
-    "min_strike_gap": 0.29449248141828055,
-    "ema_flat": 0.07853132837820814,
-    "min_strike_gap_pct": 0.0687151413814034
+    "min_strike_gap": 0.2947589602217353,
+    "ema_flat": 0.07860238939246275,
+    "min_strike_gap_pct": 0.06890755569051228
   },
   "events": [],
-  "updated_at": "2026-12-05T22:15:03Z",
-  "updated_at_pt": "Dec 5, 2026, 2:15 PM PT"
+  "updated_at": "2026-12-05T22:20:17Z",
+  "updated_at_pt": "Dec 5, 2026, 2:20 PM PT"
 }

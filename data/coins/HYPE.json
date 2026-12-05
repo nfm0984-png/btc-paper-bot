@@ -46,6 +46,19 @@
       "yes_ask": null,
       "no_ask": null,
       "fill": null
+    },
+    {
+      "t": "2026-12-05T22:20:17Z",
+      "t_pt": "Dec 5, 2026, 2:20 PM PT",
+      "action": "WAIT",
+      "label": "WAIT \u2014 No Edge",
+      "reason": "EMA 9 < 21 ($60 < $60); price below the 50-period EMA; MACD histogram is negative; RSI 38. HYPE $-0.29 vs the $59.81 strike, but No is already 77\u00a2 \u2014 too expensive (bot only buys 35\u00a2\u201375\u00a2).",
+      "ticker": "KXHYPE15M-26DEC051730-30",
+      "price": 59.52,
+      "strike": 59.8138,
+      "yes_ask": 0.24,
+      "no_ask": 0.77,
+      "fill": null
     }
   ],
   "windows": {},
@@ -66,25 +79,48 @@
     "gross_loss": 0.0,
     "net_pnl": 0.0
   },
-  "market": null,
+  "market": {
+    "ticker": "KXHYPE15M-26DEC051730-30",
+    "event_ticker": "KXHYPE15M-26DEC051730",
+    "title": "HYPE price up in next 15 mins?",
+    "subtitle": "Target Price: $59.8138",
+    "status": "active",
+    "strike": 59.8138,
+    "open_time": "2026-12-05T22:15:00Z",
+    "open_time_pt": "Dec 5, 2026, 2:15 PM PT",
+    "close_time": "2026-12-05T22:30:00Z",
+    "close_time_pt": "Dec 5, 2026, 2:30 PM PT",
+    "remaining_sec": 583,
+    "yes_bid": 0.23,
+    "yes_ask": 0.24,
+    "no_bid": 0.76,
+    "no_ask": 0.77,
+    "last": 0.22,
+    "volume": 14738.26,
+    "result": null,
+    "expiration_value": null,
+    "kalshi_url": "https://kalshi.com/markets/kxhype15m/kxhype15m-26dec051730-30",
+    "rules": "If the simple average of the sixty seconds of CF Benchmarks' HYPEUSDRTI before 5:30 PM EST on Dec 5, 2026 is at least the simple average of the sixty seconds of CF Benchmarks' HYPEUSDRTI before 5:15 PM EST on December 5, 2026, then the market resolves to Yes.",
+    "window": "2:15 PM \u2013 2:30 PM PT"
+  },
   "activity": {
-    "avg_settled_volume": 55926.0,
-    "live_volume": null,
-    "open_interest": null,
-    "spread": null,
+    "avg_settled_volume": 63515.0,
+    "live_volume": 14738.26,
+    "open_interest": 6752.55,
+    "spread": 0.01,
     "thin": false,
     "thin_reasons": []
   },
-  "price": 59.82,
+  "price": 59.52,
   "price_src": "coinbase",
   "candle_src": "coinbase",
-  "scale_vs_btc": 0.0013701799191451836,
+  "scale_vs_btc": 0.001367125904899764,
   "gates_scaled": {
-    "min_strike_gap": 0.04110539757435551,
-    "ema_flat": 0.010961439353161469,
-    "min_strike_gap_pct": 0.06871514138140339
+    "min_strike_gap": 0.04101377714699292,
+    "ema_flat": 0.010937007239198111,
+    "min_strike_gap_pct": 0.0689075556905123
   },
   "events": [],
-  "updated_at": "2026-12-05T22:15:03Z",
-  "updated_at_pt": "Dec 5, 2026, 2:15 PM PT"
+  "updated_at": "2026-12-05T22:20:17Z",
+  "updated_at_pt": "Dec 5, 2026, 2:20 PM PT"
 }
