@@ -26,10 +26,7 @@ git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
 START_EPOCH="$(date +%s)"
 # Hard stop ~50 minutes after start (job timeout is 56 min).
-# GitHub often starts scheduled runs 20-50 min late (e.g. :52/:56 UTC on Nov 27),
-# so cutting the loop off 8 min before the next :02 left late runs doing a single
-# tick and idled the book for ~an hour. The paper-trade concurrency group queues
-# any overlapping run, so we no longer stop early for the next cron.
+# Late scheduled starts are fine: the paper-trade concurrency group queues overlaps.
 DEADLINE=$(( START_EPOCH + 50 * 60 ))
 # Always allow at least the first tick even if we started late.
 if (( DEADLINE <= START_EPOCH )); then
@@ -40,13 +37,11 @@ echo "Paper-trade loop: ticks=${TICKS} single_shot=${SINGLE_SHOT} deadline_in=$(
 
 # Files only the trader writes (the learner never touches them). On a git conflict these are
 # re-applied on top of a clean copy of origin/main so a real-money order/ledger record is never lost.
-TRADER_FILES=(data/state.json data/backtest.json docs/data.json data/live_private.json docs/live.json data/longshot_book.json docs/longshot.json data/combos.json docs/coins.json data/coins/ETH.json data/coins/SOL.json data/coins/XRP.json data/coins/DOGE.json data/coins/BNB.json data/coins/HYPE.json data/coins/NEAR.json data/coins/ZEC.json)
+TRADER_FILES=(data/state.json data/backtest.json docs/data.json data/live_private.json docs/live.json data/longshot_book.json docs/longshot.json data/combos.json docs/coins.json data/coins/*.json)
 
-# Recover from a rebase conflict WITHOUT re-running bot.py (so no order can ever be sent twice):
-# save this tick's trader-owned files, resync the local clone to origin/main, put the saved files back,
-# let learn.py --merge-dashboard re-inject the learner's strategy/learning payload into docs/data.json,
-# and commit. Learner-owned files (strategy_config, history, learning_log, learning.json) come from origin.
-# Local clone only; the remote is never force-pushed.
+# Recover from a rebase conflict WITHOUT re-running bot.py (so no order is ever sent twice): save this
+# tick's trader files, resync to origin/main, restore them, re-merge the learner payload, and commit.
+# Local clone only; never force-pushed.
 resync_and_reapply() {
   git rebase --abort >/dev/null 2>&1 || true
   local tmp f base
@@ -138,7 +133,7 @@ run_tick() {
     return 0
   fi
 
-  # Paper-only coin bots + Combos (coins.py). Isolated: never places orders, a failure never blocks the BTC tick.
+  # Paper-only coin bots + Combos (coins.py): no orders; a failure never blocks the BTC tick.
   if [[ -f coins.py ]]; then
     timeout 150 python3 coins.py || echo "::warning::coins.py failed or timed out on tick ${tick_no}; BTC tick unaffected."
   fi
@@ -198,6 +193,7 @@ chain_next_run() {
   fi
 }
 
+#--------------------------------------
 TICK_FAILURES=0
 LAST_PUSH_OK=1
 
