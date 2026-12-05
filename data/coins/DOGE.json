@@ -85,6 +85,19 @@
       "yes_ask": null,
       "no_ask": null,
       "fill": null
+    },
+    {
+      "t": "2026-12-05T22:35:17Z",
+      "t_pt": "Dec 5, 2026, 2:35 PM PT",
+      "action": "WAIT",
+      "label": "WAIT \u2014 No Edge",
+      "reason": "EMA 9 < 21 ($0 < $0); price below the 50-period EMA; MACD histogram is negative; RSI 35. DOGE $-0.00 vs the $0.04 strike, but No is already 94\u00a2 \u2014 too expensive (bot only buys 35\u00a2\u201375\u00a2).",
+      "ticker": "KXDOGE15M-26DEC051745-45",
+      "price": 0.04456,
+      "strike": 0.044921,
+      "yes_ask": 0.069,
+      "no_ask": 0.935,
+      "fill": null
     }
   ],
   "windows": {},
@@ -105,25 +118,48 @@
     "gross_loss": 0.0,
     "net_pnl": 0.0
   },
-  "market": null,
+  "market": {
+    "ticker": "KXDOGE15M-26DEC051745-45",
+    "event_ticker": "KXDOGE15M-26DEC051745",
+    "title": "DOGE price up in next 15 mins?",
+    "subtitle": "Target Price: $0.0449212",
+    "status": "active",
+    "strike": 0.044921,
+    "open_time": "2026-12-05T22:30:00Z",
+    "open_time_pt": "Dec 5, 2026, 2:30 PM PT",
+    "close_time": "2026-12-05T22:45:00Z",
+    "close_time_pt": "Dec 5, 2026, 2:45 PM PT",
+    "remaining_sec": 583,
+    "yes_bid": 0.065,
+    "yes_ask": 0.069,
+    "no_bid": 0.931,
+    "no_ask": 0.935,
+    "last": 0.069,
+    "volume": 11521.17,
+    "result": null,
+    "expiration_value": null,
+    "kalshi_url": "https://kalshi.com/markets/kxdoge15m/kxdoge15m-26dec051745-45",
+    "rules": "If the simple average of the sixty seconds of CF Benchmarks' DOGEUSDRTI before 5:45 PM EST on Dec 5, 2026 is at least the simple average of the sixty seconds of CF Benchmarks' DOGEUSDRTI before 5:30 PM EST on December 5, 2026, then the market resolves to Yes.",
+    "window": "2:30 PM \u2013 2:45 PM PT"
+  },
   "activity": {
-    "avg_settled_volume": 155540.0,
-    "live_volume": null,
-    "open_interest": null,
-    "spread": null,
+    "avg_settled_volume": 142187.0,
+    "live_volume": 11521.17,
+    "open_interest": 8374.93,
+    "spread": 0.0,
     "thin": false,
     "thin_reasons": []
   },
-  "price": 0.04492,
+  "price": 0.04456,
   "price_src": "coinbase",
   "candle_src": "coinbase",
-  "scale_vs_btc": 1.0278813973146028e-06,
+  "scale_vs_btc": 1.0287284422405688e-06,
   "gates_scaled": {
-    "min_strike_gap": 3.083644191943808e-05,
-    "ema_flat": 8.223051178516822e-06,
-    "min_strike_gap_pct": 0.06864746642795655
+    "min_strike_gap": 3.086185326721706e-05,
+    "ema_flat": 8.22982753792455e-06,
+    "min_strike_gap_pct": 0.06925909620111549
   },
   "events": [],
-  "updated_at": "2026-12-05T22:30:17Z",
-  "updated_at_pt": "Dec 5, 2026, 2:30 PM PT"
+  "updated_at": "2026-12-05T22:35:17Z",
+  "updated_at_pt": "Dec 5, 2026, 2:35 PM PT"
 }
