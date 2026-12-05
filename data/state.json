@@ -11539,11 +11539,16 @@
       "t": 1796436351,
       "t_pt": "Dec 4, 2026, 6:05 PM PT",
       "equity": 191.04
+    },
+    {
+      "t": 1796436650,
+      "t_pt": "Dec 4, 2026, 6:10 PM PT",
+      "equity": 191.04
     }
   ],
   "created_at": "2026-11-26T18:33:31Z",
-  "updated_at": "2026-12-05T02:05:51Z",
-  "updated_at_pt": "Dec 4, 2026, 6:05 PM PT",
+  "updated_at": "2026-12-05T02:10:50Z",
+  "updated_at_pt": "Dec 4, 2026, 6:10 PM PT",
   "session": {
     "starting_balance": 40.0,
     "stake": 5.0,
@@ -17032,30 +17037,6 @@
       ],
       "checks": [
         {
-          "t": "2026-12-04T20:03:17Z",
-          "t_pt": "Dec 4, 2026, 12:03 PM PT",
-          "ticker": "KXBTC15M-26DEC041515-15",
-          "close_time": "2026-12-04T20:15:00Z",
-          "close_time_pt": "Dec 4, 2026, 12:15 PM PT",
-          "window_label": "12:00 PM \u2013 12:15 PM PT",
-          "action": "HOLD",
-          "label": "HOLD NO @ 63\u00a2",
-          "reason": "7; BTC $259 from the strike; 5-minute trend is clearly aligned ($299 EMA spread).",
-          "reason_full": "7; BTC $259 from the strike; 5-minute trend is clearly aligned ($299 EMA spread).",
-          "btc_price": 48377.45,
-          "strike": 48636.68,
-          "yes_ask": 0.38,
-          "no_ask": 0.63,
-          "side": "no",
-          "ask": 0.63,
-          "contracts": 12,
-          "entry_price": 0.63,
-          "cash": 184.94,
-          "book_id": "v2",
-          "book_label": "Version 2.2",
-          "open_count": 1
-        },
-        {
           "t": "2026-12-04T20:08:17Z",
           "t_pt": "Dec 4, 2026, 12:08 PM PT",
           "ticker": "KXBTC15M-26DEC041515-15",
@@ -18950,6 +18931,30 @@
           "book_id": "v2",
           "book_label": "Version 2.2",
           "open_count": 0
+        },
+        {
+          "t": "2026-12-05T02:10:50Z",
+          "t_pt": "Dec 4, 2026, 6:10 PM PT",
+          "ticker": "KXBTC15M-26DEC042115-15",
+          "close_time": "2026-12-05T02:15:00Z",
+          "close_time_pt": "Dec 4, 2026, 6:15 PM PT",
+          "window_label": "6:00 PM \u2013 6:15 PM PT",
+          "action": "WAIT",
+          "label": "WAIT \u2014 No Edge",
+          "reason": "95 strike, but Yes is already 97\u00a2 \u2014 too expensive (bot only buys 35\u00a2\u201365\u00a2).",
+          "reason_full": "95 strike, but Yes is already 97\u00a2 \u2014 too expensive (bot only buys 35\u00a2\u201365\u00a2).",
+          "btc_price": 44299.51,
+          "strike": 43321.95,
+          "yes_ask": 0.973,
+          "no_ask": 0.028,
+          "side": null,
+          "ask": null,
+          "contracts": null,
+          "entry_price": null,
+          "cash": 196.94,
+          "book_id": "v2",
+          "book_label": "Version 2.2",
+          "open_count": 0
         }
       ],
       "equity": 196.94,
@@ -18965,8 +18970,8 @@
       "created_at": "2026-11-29T11:35:26Z",
       "events": [],
       "net_pnl": 96.94,
-      "updated_at": "2026-12-05T02:05:51Z",
-      "updated_at_pt": "Dec 4, 2026, 6:05 PM PT"
+      "updated_at": "2026-12-05T02:10:50Z",
+      "updated_at_pt": "Dec 4, 2026, 6:10 PM PT"
     },
     "leader": "v2",
     "leader_label": "Version 2 ahead",
@@ -18985,16 +18990,16 @@
       },
       "v2": {
         "action": "WAIT",
-        "label": "WAIT \u2014 No Trade",
-        "reason": "Choppy / no clean edge: price is above the strike, but the 1-minute trend/momentum is not cleanly bullish (EMA 9 is below EMA 21; price is below the 50-period EMA; RSI 47 is sho\u2026",
+        "label": "WAIT \u2014 No Edge",
+        "reason": "95 strike, but Yes is already 97\u00a2 \u2014 too expensive (bot only buys 35\u00a2\u201365\u00a2).",
         "side": null,
         "ask": null,
         "strength": null,
         "base_stake": null
       }
     },
-    "updated_at": "2026-12-05T02:05:51Z",
-    "updated_at_pt": "Dec 4, 2026, 6:05 PM PT"
+    "updated_at": "2026-12-05T02:10:50Z",
+    "updated_at_pt": "Dec 4, 2026, 6:10 PM PT"
   },
   "race_archive": [
     {
