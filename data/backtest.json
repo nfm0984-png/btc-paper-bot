@@ -1,17 +1,17 @@
 {
-  "start": "2026-11-30T21:30:00Z",
-  "end": "2026-12-05T21:15:00Z",
-  "start_pt": "Nov 30, 2026, 1:30 PM PT",
-  "end_pt": "Dec 5, 2026, 1:15 PM PT",
+  "start": "2026-11-30T21:45:00Z",
+  "end": "2026-12-05T21:30:00Z",
+  "start_pt": "Nov 30, 2026, 1:45 PM PT",
+  "end_pt": "Dec 5, 2026, 1:30 PM PT",
   "days": 5.0,
   "windows_scanned": 471,
   "windows_traded": 44,
   "windows_skipped": 427,
   "skip_reasons": {
-    "WAIT \u2014 Too choppy": 100,
     "WAIT \u2014 Too close to strike": 139,
     "WAIT \u2014 No Edge": 43,
-    "WAIT \u2014 No Trade": 145
+    "WAIT \u2014 No Trade": 146,
+    "WAIT \u2014 Too choppy": 99
   },
   "starting_balance": 100.0,
   "stake": 4.0,
@@ -28,11 +28,6 @@
   "gross_loss": 62.45,
   "net_pnl": 18.98,
   "equity_history": [
-    {
-      "t": 1796074260,
-      "t_pt": "Nov 30, 2026, 1:31 PM PT",
-      "equity": 100.0
-    },
     {
       "t": 1796075160,
       "t_pt": "Nov 30, 2026, 1:46 PM PT",
@@ -2382,6 +2377,11 @@
       "t": 1796504460,
       "t_pt": "Dec 5, 2026, 1:01 PM PT",
       "equity": 118.98
+    },
+    {
+      "t": 1796505360,
+      "t_pt": "Dec 5, 2026, 1:16 PM PT",
+      "equity": 118.98
     }
   ],
   "trades": [
@@ -3708,8 +3708,8 @@
   ],
   "assumption_note": "Each window is evaluated once, 1 minute after it opens, using the real Kalshi Yes/No quotes at that minute and Coinbase 1-minute / 5-minute / 15-minute / 1-hour BTC candles, plus a spot-derived fair probability from realized 1-minute volatility. Trades use Version 2's $4 / $8 edge-weighted stake (no 2\u00d7 press) and the official quadratic taker fee. When a full 15-minute Kalshi bid path is available, early take-profit and cut-loss rules are applied on that path; otherwise the ticket is held to official Yes/No settlement. The live bot can also enter later in a window (on a 5-minute scan) and uses live order-book and taker-flow data as a market reader; those live-only prints are not in this backtest.",
   "fee_note": "Paper PnL includes Kalshi\u2019s taker fee: ceil(0.07 \u00d7 contracts \u00d7 price \u00d7 (1 \u2212 price)), rounded up to the next cent.",
-  "generated_at": "2026-12-05T21:28:44Z",
-  "generated_at_pt": "Dec 5, 2026, 1:28 PM PT",
+  "generated_at": "2026-12-05T21:33:45Z",
+  "generated_at_pt": "Dec 5, 2026, 1:33 PM PT",
   "candle_source_1m": "coinbase",
   "candle_source_5m": "coinbase",
   "candle_source_15m": "coinbase",
