@@ -65,20 +65,20 @@
       "max_drawdown_pct": 4.36,
       "ending_equity": 147.55
     },
-    "windows": 1327,
-    "train_windows": 928,
+    "windows": 1328,
+    "train_windows": 929,
     "val_windows": 399,
     "promoted_from": 23,
     "candidate": "max_chop_0.80",
-    "metrics_updated_at": "2026-12-05T05:00:15Z",
-    "metrics_updated_at_pt": "Dec 4, 2026, 9:00 PM PT"
+    "metrics_updated_at": "2026-12-05T05:58:48Z",
+    "metrics_updated_at_pt": "Dec 4, 2026, 9:58 PM PT"
   },
   "plain_english": "Buys Yes/No when the 1-minute trend is clean, BTC is at least $30 from the strike, the ask is 35\u201365\u00a2, and 2\u201315 minutes remain in the window. Requires the 50-period EMA to agree. Requires the 15-minute trend to agree. Also skips choppy tapes (chop ratio above 0.80). Holds every ticket to official Kalshi settlement (no early exits).",
   "last_promoted_at": "2026-12-04T16:06:31Z",
   "last_promoted_at_pt": "Dec 4, 2026, 8:06 AM PT",
   "chart_scorecard": {
-    "windows": 1327,
-    "windows_with_exit_path": 1327,
+    "windows": 1328,
+    "windows_with_exit_path": 1328,
     "rows": [
       {
         "name": "1m",
@@ -696,7 +696,7 @@
     "best_chart": "15m",
     "best_exit": "hold to expiry",
     "best_reader": "no fair-edge gate",
-    "takeaway": "Best unseen chart is 15m (+$47.55, 84.0% WR on 25 trades). Best market-reader gate is no fair-edge gate (+$47.55). Best exit rule is hold to expiry (+$47.55, 84.0% WR on 25 trades) on 1327 windows with a full bid path."
+    "takeaway": "Best unseen chart is 15m (+$47.55, 84.0% WR on 25 trades). Best market-reader gate is no fair-edge gate (+$47.55). Best exit rule is hold to expiry (+$47.55, 84.0% WR on 25 trades) on 1328 windows with a full bid path."
   },
   "v1": {
     "label": "Version 1.2 \u00b7 Chart-Confirmed Active",
@@ -750,14 +750,14 @@
         "max_drawdown_pct": 8.89,
         "ending_equity": 223.05
       },
-      "train_windows": 928,
+      "train_windows": 929,
       "val_windows": 399
     },
     "candidate": "v1_aligns_0",
     "rules": "Buys the side BTC is on (Yes above the strike, No below) when BTC is at least $25 from the strike, the ask is 35\u201365\u00a2, and 2+ minutes remain. Scores the 1m EMA 9/21/50, MACD, RSI and the 5-minute trend to pick its conviction. The 5-minute trend must confirm. The 1-hour trend must not point against the side. At most 1 ticket per 15-minute window and never the opposite side of a held ticket. Holds every ticket to official Kalshi settlement (no early exits).",
     "last_promoted_at": "2026-12-04T17:08:21Z",
     "last_promoted_at_pt": "Dec 4, 2026, 9:08 AM PT",
-    "metrics_updated_at": "2026-12-05T05:00:15Z",
-    "metrics_updated_at_pt": "Dec 4, 2026, 9:00 PM PT"
+    "metrics_updated_at": "2026-12-05T05:58:48Z",
+    "metrics_updated_at_pt": "Dec 4, 2026, 9:58 PM PT"
   }
 }
