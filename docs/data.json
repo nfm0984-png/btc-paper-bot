@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-05T22:44:26Z",
-  "generated_at_pt": "Dec 5, 2026, 2:44 PM PT",
+  "generated_at": "2026-12-05T22:49:27Z",
+  "generated_at_pt": "Dec 5, 2026, 2:49 PM PT",
   "series_ticker": "KXBTC15M",
   "price_source": "coinbase",
   "candle_source_1m": "coinbase",
@@ -13,49 +13,49 @@
         "tf": "1m",
         "bias": "down",
         "ready": true,
-        "ema9": 43437.8,
-        "ema21": 43487.85,
-        "ema50": 43545.03,
-        "rsi14": 47.22,
-        "macd_hist": 0.6,
-        "ema_slope": 6.65,
-        "vwap": 43511.71,
-        "vwap_dist": -34.14,
-        "atr": 79.69,
-        "momentum": 65.2,
-        "close": 43477.57
+        "ema9": 43327.48,
+        "ema21": 43411.74,
+        "ema50": 43499.36,
+        "rsi14": 30.3,
+        "macd_hist": -17.45,
+        "ema_slope": -94.59,
+        "vwap": 43463.49,
+        "vwap_dist": -270.23,
+        "atr": 83.41,
+        "momentum": -192.28,
+        "close": 43193.26
       },
       "5m": {
         "tf": "5m",
-        "bias": "up",
+        "bias": "down",
         "ready": true,
-        "ema9": 43540.62,
-        "ema21": 43521.63,
-        "ema50": 43436.01,
-        "rsi14": 46.49,
-        "macd_hist": -33.16,
-        "ema_slope": -70.45,
-        "vwap": 43489.79,
-        "vwap_dist": -97.24,
-        "atr": 234.36,
-        "momentum": -177.12,
-        "close": 43392.55
+        "ema9": 43513.46,
+        "ema21": 43511.0,
+        "ema50": 43434.78,
+        "rsi14": 46.91,
+        "macd_hist": -38.09,
+        "ema_slope": -121.0,
+        "vwap": 43501.49,
+        "vwap_dist": -96.71,
+        "atr": 227.3,
+        "momentum": -323.21,
+        "close": 43404.78
       },
       "15m": {
         "tf": "15m",
         "bias": "up",
         "ready": true,
-        "ema9": 43532.25,
-        "ema21": 43425.59,
-        "ema50": 43585.61,
-        "rsi14": 55.75,
-        "macd_hist": 41.65,
-        "ema_slope": 132.65,
-        "vwap": 43702.63,
-        "vwap_dist": 25.36,
-        "atr": 514.69,
-        "momentum": 62.92,
-        "close": 43727.99
+        "ema9": 43506.76,
+        "ema21": 43423.7,
+        "ema50": 43578.52,
+        "rsi14": 49.92,
+        "macd_hist": 22.53,
+        "ema_slope": 66.55,
+        "vwap": 43604.42,
+        "vwap_dist": -199.64,
+        "atr": 509.69,
+        "momentum": -197.86,
+        "close": 43404.78
       },
       "1h": {
         "tf": "1h",
@@ -75,7 +75,7 @@
       }
     },
     "consensus": {
-      "bias": "mixed",
+      "bias": "down",
       "ready": [
         "1m",
         "5m",
@@ -83,16 +83,16 @@
         "1h"
       ],
       "up": [
-        "5m",
         "15m"
       ],
       "down": [
         "1m",
+        "5m",
         "1h"
       ],
       "aligned": [
         "5m",
-        "15m"
+        "1h"
       ],
       "higher_ready": [
         "5m",
@@ -100,36 +100,36 @@
         "1h"
       ],
       "higher_agree": 2,
-      "score": 0,
-      "label": "Mixed / choppy"
+      "score": -2,
+      "label": "Bearish alignment"
     },
     "best_chart": "15m",
     "scorecard": {
-      "windows": 1328,
-      "windows_with_exit_path": 1328,
+      "windows": 1327,
+      "windows_with_exit_path": 1327,
       "rows": [
         {
           "name": "1m",
           "kind": "chart",
           "train": {
-            "trade_count": 121,
-            "wins": 85,
+            "trade_count": 122,
+            "wins": 86,
             "losses": 36,
-            "win_rate": 70.2,
-            "net_pnl": 25.03,
-            "profit_factor": 1.149,
+            "win_rate": 70.5,
+            "net_pnl": 27.43,
+            "profit_factor": 1.164,
             "max_drawdown_pct": 17.34,
-            "ending_equity": 125.03
+            "ending_equity": 127.43
           },
           "val": {
-            "trade_count": 67,
-            "wins": 44,
+            "trade_count": 66,
+            "wins": 43,
             "losses": 23,
-            "win_rate": 65.7,
-            "net_pnl": 16.56,
-            "profit_factor": 1.167,
-            "max_drawdown_pct": 15.75,
-            "ending_equity": 116.56
+            "win_rate": 65.2,
+            "net_pnl": 14.16,
+            "profit_factor": 1.143,
+            "max_drawdown_pct": 16.03,
+            "ending_equity": 114.16
           },
           "overall": {
             "trade_count": 188,
@@ -146,24 +146,24 @@
           "name": "5m",
           "kind": "chart",
           "train": {
-            "trade_count": 79,
-            "wins": 56,
+            "trade_count": 80,
+            "wins": 57,
             "losses": 23,
-            "win_rate": 70.9,
-            "net_pnl": 25.97,
-            "profit_factor": 1.249,
+            "win_rate": 71.2,
+            "net_pnl": 28.37,
+            "profit_factor": 1.273,
             "max_drawdown_pct": 12.65,
-            "ending_equity": 125.97
+            "ending_equity": 128.37
           },
           "val": {
-            "trade_count": 45,
-            "wins": 30,
+            "trade_count": 44,
+            "wins": 29,
             "losses": 15,
-            "win_rate": 66.7,
-            "net_pnl": 20.6,
-            "profit_factor": 1.321,
-            "max_drawdown_pct": 20.11,
-            "ending_equity": 120.6
+            "win_rate": 65.9,
+            "net_pnl": 18.2,
+            "profit_factor": 1.283,
+            "max_drawdown_pct": 20.43,
+            "ending_equity": 118.2
           },
           "overall": {
             "trade_count": 124,
@@ -180,24 +180,24 @@
           "name": "15m",
           "kind": "chart",
           "train": {
-            "trade_count": 70,
-            "wins": 49,
+            "trade_count": 71,
+            "wins": 50,
             "losses": 21,
-            "win_rate": 70.0,
-            "net_pnl": 22.05,
-            "profit_factor": 1.238,
+            "win_rate": 70.4,
+            "net_pnl": 24.45,
+            "profit_factor": 1.264,
             "max_drawdown_pct": 11.74,
-            "ending_equity": 122.05
+            "ending_equity": 124.45
           },
           "val": {
-            "trade_count": 38,
-            "wins": 28,
+            "trade_count": 37,
+            "wins": 27,
             "losses": 10,
-            "win_rate": 73.7,
-            "net_pnl": 35.17,
-            "profit_factor": 1.836,
-            "max_drawdown_pct": 14.82,
-            "ending_equity": 135.17
+            "win_rate": 73.0,
+            "net_pnl": 32.77,
+            "profit_factor": 1.779,
+            "max_drawdown_pct": 15.05,
+            "ending_equity": 132.77
           },
           "overall": {
             "trade_count": 108,
@@ -248,24 +248,24 @@
           "name": "multi-TF",
           "kind": "chart",
           "train": {
-            "trade_count": 72,
-            "wins": 50,
+            "trade_count": 73,
+            "wins": 51,
             "losses": 22,
-            "win_rate": 69.4,
-            "net_pnl": 21.98,
-            "profit_factor": 1.226,
+            "win_rate": 69.9,
+            "net_pnl": 24.38,
+            "profit_factor": 1.251,
             "max_drawdown_pct": 11.75,
-            "ending_equity": 121.98
+            "ending_equity": 124.38
           },
           "val": {
-            "trade_count": 42,
-            "wins": 29,
+            "trade_count": 41,
+            "wins": 28,
             "losses": 13,
-            "win_rate": 69.0,
-            "net_pnl": 24.93,
-            "profit_factor": 1.456,
-            "max_drawdown_pct": 15.84,
-            "ending_equity": 124.93
+            "win_rate": 68.3,
+            "net_pnl": 22.53,
+            "profit_factor": 1.412,
+            "max_drawdown_pct": 16.1,
+            "ending_equity": 122.53
           },
           "overall": {
             "trade_count": 114,
@@ -282,24 +282,24 @@
           "name": "no fair-edge gate",
           "kind": "reader",
           "train": {
-            "trade_count": 70,
-            "wins": 49,
+            "trade_count": 71,
+            "wins": 50,
             "losses": 21,
-            "win_rate": 70.0,
-            "net_pnl": 22.05,
-            "profit_factor": 1.238,
+            "win_rate": 70.4,
+            "net_pnl": 24.45,
+            "profit_factor": 1.264,
             "max_drawdown_pct": 11.74,
-            "ending_equity": 122.05
+            "ending_equity": 124.45
           },
           "val": {
-            "trade_count": 38,
-            "wins": 28,
+            "trade_count": 37,
+            "wins": 27,
             "losses": 10,
-            "win_rate": 73.7,
-            "net_pnl": 35.17,
-            "profit_factor": 1.836,
-            "max_drawdown_pct": 14.82,
-            "ending_equity": 135.17
+            "win_rate": 73.0,
+            "net_pnl": 32.77,
+            "profit_factor": 1.779,
+            "max_drawdown_pct": 15.05,
+            "ending_equity": 132.77
           },
           "overall": {
             "trade_count": 108,
@@ -316,24 +316,24 @@
           "name": "fair edge 3\u00a2",
           "kind": "reader",
           "train": {
-            "trade_count": 30,
-            "wins": 24,
+            "trade_count": 31,
+            "wins": 25,
             "losses": 6,
-            "win_rate": 80.0,
-            "net_pnl": 33.05,
-            "profit_factor": 2.137,
+            "win_rate": 80.6,
+            "net_pnl": 35.45,
+            "profit_factor": 2.219,
             "max_drawdown_pct": 5.37,
-            "ending_equity": 133.05
+            "ending_equity": 135.45
           },
           "val": {
-            "trade_count": 8,
-            "wins": 7,
+            "trade_count": 7,
+            "wins": 6,
             "losses": 1,
-            "win_rate": 87.5,
-            "net_pnl": 19.93,
-            "profit_factor": 5.909,
-            "max_drawdown_pct": 3.27,
-            "ending_equity": 119.93
+            "win_rate": 85.7,
+            "net_pnl": 17.53,
+            "profit_factor": 5.318,
+            "max_drawdown_pct": 3.34,
+            "ending_equity": 117.53
           },
           "overall": {
             "trade_count": 38,
@@ -418,24 +418,24 @@
           "name": "spread \u22644\u00a2",
           "kind": "reader",
           "train": {
-            "trade_count": 70,
-            "wins": 49,
+            "trade_count": 71,
+            "wins": 50,
             "losses": 21,
-            "win_rate": 70.0,
-            "net_pnl": 22.05,
-            "profit_factor": 1.238,
+            "win_rate": 70.4,
+            "net_pnl": 24.45,
+            "profit_factor": 1.264,
             "max_drawdown_pct": 11.74,
-            "ending_equity": 122.05
+            "ending_equity": 124.45
           },
           "val": {
-            "trade_count": 38,
-            "wins": 28,
+            "trade_count": 37,
+            "wins": 27,
             "losses": 10,
-            "win_rate": 73.7,
-            "net_pnl": 35.17,
-            "profit_factor": 1.836,
-            "max_drawdown_pct": 14.82,
-            "ending_equity": 135.17
+            "win_rate": 73.0,
+            "net_pnl": 32.77,
+            "profit_factor": 1.779,
+            "max_drawdown_pct": 15.05,
+            "ending_equity": 132.77
           },
           "overall": {
             "trade_count": 108,
@@ -452,24 +452,24 @@
           "name": "spread \u22646\u00a2",
           "kind": "reader",
           "train": {
-            "trade_count": 70,
-            "wins": 49,
+            "trade_count": 71,
+            "wins": 50,
             "losses": 21,
-            "win_rate": 70.0,
-            "net_pnl": 22.05,
-            "profit_factor": 1.238,
+            "win_rate": 70.4,
+            "net_pnl": 24.45,
+            "profit_factor": 1.264,
             "max_drawdown_pct": 11.74,
-            "ending_equity": 122.05
+            "ending_equity": 124.45
           },
           "val": {
-            "trade_count": 38,
-            "wins": 28,
+            "trade_count": 37,
+            "wins": 27,
             "losses": 10,
-            "win_rate": 73.7,
-            "net_pnl": 35.17,
-            "profit_factor": 1.836,
-            "max_drawdown_pct": 14.82,
-            "ending_equity": 135.17
+            "win_rate": 73.0,
+            "net_pnl": 32.77,
+            "profit_factor": 1.779,
+            "max_drawdown_pct": 15.05,
+            "ending_equity": 132.77
           },
           "overall": {
             "trade_count": 108,
@@ -486,24 +486,24 @@
           "name": "hold to expiry",
           "kind": "exit",
           "train": {
-            "trade_count": 70,
-            "wins": 49,
+            "trade_count": 71,
+            "wins": 50,
             "losses": 21,
-            "win_rate": 70.0,
-            "net_pnl": 22.05,
-            "profit_factor": 1.238,
+            "win_rate": 70.4,
+            "net_pnl": 24.45,
+            "profit_factor": 1.264,
             "max_drawdown_pct": 11.74,
-            "ending_equity": 122.05
+            "ending_equity": 124.45
           },
           "val": {
-            "trade_count": 38,
-            "wins": 28,
+            "trade_count": 37,
+            "wins": 27,
             "losses": 10,
-            "win_rate": 73.7,
-            "net_pnl": 35.17,
-            "profit_factor": 1.836,
-            "max_drawdown_pct": 14.82,
-            "ending_equity": 135.17
+            "win_rate": 73.0,
+            "net_pnl": 32.77,
+            "profit_factor": 1.779,
+            "max_drawdown_pct": 15.05,
+            "ending_equity": 132.77
           },
           "overall": {
             "trade_count": 108,
@@ -520,24 +520,24 @@
           "name": "current TP/SL",
           "kind": "exit",
           "train": {
-            "trade_count": 70,
-            "wins": 31,
+            "trade_count": 71,
+            "wins": 32,
             "losses": 39,
-            "win_rate": 44.3,
-            "net_pnl": -38.51,
-            "profit_factor": 0.436,
+            "win_rate": 45.1,
+            "net_pnl": -37.59,
+            "profit_factor": 0.45,
             "max_drawdown_pct": 39.35,
-            "ending_equity": 61.49
+            "ending_equity": 62.41
           },
           "val": {
-            "trade_count": 38,
-            "wins": 16,
+            "trade_count": 37,
+            "wins": 15,
             "losses": 22,
-            "win_rate": 42.1,
-            "net_pnl": -18.04,
-            "profit_factor": 0.505,
-            "max_drawdown_pct": 21.31,
-            "ending_equity": 81.96
+            "win_rate": 40.5,
+            "net_pnl": -18.96,
+            "profit_factor": 0.48,
+            "max_drawdown_pct": 21.5,
+            "ending_equity": 81.04
           },
           "overall": {
             "trade_count": 108,
@@ -554,24 +554,24 @@
           "name": "TP 85\u00a2 / +25\u00a2 + stall",
           "kind": "exit",
           "train": {
-            "trade_count": 70,
-            "wins": 20,
+            "trade_count": 71,
+            "wins": 21,
             "losses": 50,
-            "win_rate": 28.6,
-            "net_pnl": -45.86,
-            "profit_factor": 0.466,
+            "win_rate": 29.6,
+            "net_pnl": -44.0,
+            "profit_factor": 0.487,
             "max_drawdown_pct": 45.94,
-            "ending_equity": 54.14
+            "ending_equity": 56.0
           },
           "val": {
-            "trade_count": 38,
-            "wins": 13,
+            "trade_count": 37,
+            "wins": 12,
             "losses": 25,
-            "win_rate": 34.2,
-            "net_pnl": -7.76,
-            "profit_factor": 0.816,
-            "max_drawdown_pct": 17.62,
-            "ending_equity": 92.24
+            "win_rate": 32.4,
+            "net_pnl": -9.62,
+            "profit_factor": 0.772,
+            "max_drawdown_pct": 17.92,
+            "ending_equity": 90.38
           },
           "overall": {
             "trade_count": 108,
@@ -588,24 +588,24 @@
           "name": "TP 90\u00a2 / +35\u00a2",
           "kind": "exit",
           "train": {
-            "trade_count": 70,
-            "wins": 21,
+            "trade_count": 71,
+            "wins": 22,
             "losses": 49,
-            "win_rate": 30.0,
-            "net_pnl": -46.13,
-            "profit_factor": 0.445,
+            "win_rate": 31.0,
+            "net_pnl": -44.27,
+            "profit_factor": 0.468,
             "max_drawdown_pct": 46.13,
-            "ending_equity": 53.87
+            "ending_equity": 55.73
           },
           "val": {
-            "trade_count": 38,
-            "wins": 13,
+            "trade_count": 37,
+            "wins": 12,
             "losses": 25,
-            "win_rate": 34.2,
-            "net_pnl": -11.37,
-            "profit_factor": 0.73,
-            "max_drawdown_pct": 18.92,
-            "ending_equity": 88.63
+            "win_rate": 32.4,
+            "net_pnl": -13.23,
+            "profit_factor": 0.686,
+            "max_drawdown_pct": 19.25,
+            "ending_equity": 86.77
           },
           "overall": {
             "trade_count": 108,
@@ -622,24 +622,24 @@
           "name": "SL only on reversal",
           "kind": "exit",
           "train": {
-            "trade_count": 70,
-            "wins": 50,
+            "trade_count": 71,
+            "wins": 51,
             "losses": 20,
-            "win_rate": 71.4,
-            "net_pnl": -17.62,
-            "profit_factor": 0.751,
+            "win_rate": 71.8,
+            "net_pnl": -16.7,
+            "profit_factor": 0.764,
             "max_drawdown_pct": 24.43,
-            "ending_equity": 82.38
+            "ending_equity": 83.3
           },
           "val": {
-            "trade_count": 38,
-            "wins": 30,
+            "trade_count": 37,
+            "wins": 29,
             "losses": 8,
-            "win_rate": 78.9,
-            "net_pnl": 6.45,
-            "profit_factor": 1.225,
-            "max_drawdown_pct": 12.97,
-            "ending_equity": 106.45
+            "win_rate": 78.4,
+            "net_pnl": 5.53,
+            "profit_factor": 1.193,
+            "max_drawdown_pct": 13.07,
+            "ending_equity": 105.53
           },
           "overall": {
             "trade_count": 108,
@@ -656,24 +656,24 @@
           "name": "fair giveback",
           "kind": "exit",
           "train": {
-            "trade_count": 70,
-            "wins": 31,
+            "trade_count": 71,
+            "wins": 32,
             "losses": 39,
-            "win_rate": 44.3,
-            "net_pnl": -38.51,
-            "profit_factor": 0.436,
+            "win_rate": 45.1,
+            "net_pnl": -37.59,
+            "profit_factor": 0.45,
             "max_drawdown_pct": 39.35,
-            "ending_equity": 61.49
+            "ending_equity": 62.41
           },
           "val": {
-            "trade_count": 38,
-            "wins": 16,
+            "trade_count": 37,
+            "wins": 15,
             "losses": 22,
-            "win_rate": 42.1,
-            "net_pnl": -18.04,
-            "profit_factor": 0.505,
-            "max_drawdown_pct": 21.31,
-            "ending_equity": 81.96
+            "win_rate": 40.5,
+            "net_pnl": -18.96,
+            "profit_factor": 0.48,
+            "max_drawdown_pct": 21.5,
+            "ending_equity": 81.04
           },
           "overall": {
             "trade_count": 108,
@@ -690,24 +690,24 @@
           "name": "protective exits",
           "kind": "exit",
           "train": {
-            "trade_count": 70,
-            "wins": 46,
+            "trade_count": 71,
+            "wins": 47,
             "losses": 24,
-            "win_rate": 65.7,
-            "net_pnl": -2.08,
-            "profit_factor": 0.976,
+            "win_rate": 66.2,
+            "net_pnl": -0.22,
+            "profit_factor": 0.997,
             "max_drawdown_pct": 12.49,
-            "ending_equity": 97.92
+            "ending_equity": 99.78
           },
           "val": {
-            "trade_count": 38,
-            "wins": 29,
+            "trade_count": 37,
+            "wins": 28,
             "losses": 9,
-            "win_rate": 76.3,
-            "net_pnl": 28.83,
-            "profit_factor": 1.878,
-            "max_drawdown_pct": 9.36,
-            "ending_equity": 128.83
+            "win_rate": 75.7,
+            "net_pnl": 26.97,
+            "profit_factor": 1.822,
+            "max_drawdown_pct": 9.49,
+            "ending_equity": 126.97
           },
           "overall": {
             "trade_count": 108,
@@ -724,27 +724,27 @@
       "best_chart": "15m",
       "best_exit": "hold to expiry",
       "best_reader": "no fair-edge gate",
-      "takeaway": "Best unseen chart is 15m (+$35.17, 73.7% WR on 38 trades). Best market-reader gate is no fair-edge gate (+$35.17). Best exit rule is hold to expiry (+$35.17, 73.7% WR on 38 trades) on 1328 windows with a full bid path."
+      "takeaway": "Best unseen chart is 15m (+$32.77, 73.0% WR on 37 trades). Best market-reader gate is no fair-edge gate (+$32.77). Best exit rule is hold to expiry (+$32.77, 73.0% WR on 37 trades) on 1327 windows with a full bid path."
     },
-    "fair_yes": 0.01,
-    "fair_no": 0.99,
-    "implied_yes": 0.001,
-    "yes_edge": 0.009,
-    "no_edge": -0.01,
-    "yes_bid": 0.0,
-    "yes_ask": 0.001,
-    "no_bid": 0.999,
-    "no_ask": 1.0,
-    "sigma_usd_per_sqrt_min": 53.72,
-    "minutes_left": 0.57,
+    "fair_yes": 0.2253,
+    "fair_no": 0.7747,
+    "implied_yes": 0.11,
+    "yes_edge": 0.1153,
+    "no_edge": -0.1253,
+    "yes_bid": 0.1,
+    "yes_ask": 0.11,
+    "no_bid": 0.89,
+    "no_ask": 0.9,
+    "sigma_usd_per_sqrt_min": 59.03,
+    "minutes_left": 10.55,
     "btc_book": {
-      "best_bid": 43375.2,
-      "best_ask": 43375.3,
-      "spread": 0.10000000000582077,
-      "mid": 43375.25,
-      "bid_depth": 10.674,
-      "ask_depth": 1.174,
-      "imbalance": 0.8018,
+      "best_bid": 43229.9,
+      "best_ask": 43244.6,
+      "spread": 14.69999999999709,
+      "mid": 43237.25,
+      "bid_depth": 11.004,
+      "ask_depth": 3.068,
+      "imbalance": 0.564,
       "bias": "buy",
       "levels": 10,
       "source": "kraken"
@@ -752,24 +752,24 @@
     "btc_flow": {
       "source": "coinbase",
       "trades": 80,
-      "buy_volume": 0.117038,
-      "sell_volume": 0.188084,
-      "delta": -0.2328,
-      "bias": "sell"
+      "buy_volume": 0.670286,
+      "sell_volume": 0.00841,
+      "delta": 0.9752,
+      "bias": "buy"
     },
-    "btc_bias": "mixed",
-    "btc_spread_usd": 0.1,
+    "btc_bias": "buy",
+    "btc_spread_usd": 14.7,
     "kalshi_book": {
-      "yes_depth": 0,
-      "no_depth": 0,
-      "imbalance": 0.0,
+      "yes_depth": 73349.44,
+      "no_depth": 83865.41,
+      "imbalance": -0.0669,
       "bias": "neutral",
-      "yes_bid": 0.0,
-      "yes_ask": 0.001,
-      "spread": 0.001,
-      "spread_cents": 0.1,
-      "yes_levels": 0,
-      "no_levels": 0,
+      "yes_bid": 0.1,
+      "yes_ask": 0.11,
+      "spread": 0.01,
+      "spread_cents": 1.0,
+      "yes_levels": 20,
+      "no_levels": 20,
       "ok": true
     },
     "buy_rules": "Buys Yes/No when the 1-minute trend is clean, BTC is at least $30 from the strike, the ask is 35\u201375\u00a2, and 2\u201315 minutes remain in the window. Requires the 50-period EMA to agree. Requires the 15-minute trend to agree. Also skips choppy tapes (chop ratio above 0.80). Holds every ticket to official Kalshi settlement (no early exits).",
@@ -781,79 +781,79 @@
     "note": "The dashboard polls Coinbase\u2019s public API every 20 seconds for a live BTC price and 1-minute indicators (CORS is open). Kalshi\u2019s public API blocks browser CORS, so contract quotes, the official Buy/Sell/Wait call, and paper-trade grading refresh with each GitHub Actions run (every 5 minutes)."
   },
   "live": {
-    "btc_price": 43414.16,
-    "strike": 43719.4,
-    "distance": -305.24,
+    "btc_price": 43290.43,
+    "strike": 43435.05,
+    "distance": -144.62,
     "call": "WAIT",
-    "call_label": "WAIT \u2014 Too close to expiry",
-    "reason": "Only 0:34 left in this window. The bot stands aside under 2 minutes.",
+    "call_label": "WAIT \u2014 No Edge",
+    "reason": "EMA 9 < 21 ($43,327 < $43,412); price below the 50-period EMA; MACD histogram is negative; RSI 30. BTC $-144.62 vs the $43,435.05 strike, but No is already 90\u00a2 \u2014 too expensive (bot only buys 35\u00a2\u201375\u00a2).",
     "side": null,
     "ask": null,
     "bid": null,
     "market": {
-      "ticker": "KXBTC15M-26DEC051745-45",
-      "event_ticker": "KXBTC15M-26DEC051745",
+      "ticker": "KXBTC15M-26DEC051800-00",
+      "event_ticker": "KXBTC15M-26DEC051800",
       "title": "BTC price up in next 15 mins?",
-      "subtitle": "Target Price: $43,719.40",
+      "subtitle": "Target Price: $43,435.05",
       "status": "active",
-      "strike": 43719.4,
-      "open_time": "2026-12-05T22:30:00Z",
-      "open_time_pt": "Dec 5, 2026, 2:30 PM PT",
-      "close_time": "2026-12-05T22:45:00Z",
-      "close_time_pt": "Dec 5, 2026, 2:45 PM PT",
-      "remaining_sec": 34,
-      "yes_bid": 0.0,
-      "yes_ask": 0.001,
-      "no_bid": 0.999,
-      "no_ask": 1.0,
-      "last": 0.001,
-      "volume": 5809858.99,
+      "strike": 43435.05,
+      "open_time": "2026-12-05T22:45:00Z",
+      "open_time_pt": "Dec 5, 2026, 2:45 PM PT",
+      "close_time": "2026-12-05T23:00:00Z",
+      "close_time_pt": "Dec 5, 2026, 3:00 PM PT",
+      "remaining_sec": 633,
+      "yes_bid": 0.1,
+      "yes_ask": 0.11,
+      "no_bid": 0.89,
+      "no_ask": 0.9,
+      "last": 0.1,
+      "volume": 1133058.97,
       "result": null,
       "expiration_value": null,
-      "kalshi_url": "https://kalshi.com/markets/kxbtc15m/kxbtc15m-26dec051745-45",
-      "rules": "If the simple average of the sixty seconds of CF Benchmarks' BRTI before 5:45 PM EST on Dec 5, 2026 is at least the simple average of the sixty seconds of CF Benchmarks' BRTI before 5:30 PM EST on December 5, 2026, then the market resolves to Yes."
+      "kalshi_url": "https://kalshi.com/markets/kxbtc15m/kxbtc15m-26dec051800-00",
+      "rules": "If the simple average of the sixty seconds of CF Benchmarks' BRTI before 6:00 PM EST on Dec 5, 2026 is at least the simple average of the sixty seconds of CF Benchmarks' BRTI before 5:45 PM EST on December 5, 2026, then the market resolves to Yes."
     },
     "indicators_1m": {
-      "ema9": 43437.8,
-      "ema21": 43487.85,
-      "ema50": 43545.03,
-      "rsi14": 47.22,
-      "macd_hist": 0.6,
-      "close": 43477.57,
+      "ema9": 43327.48,
+      "ema21": 43411.74,
+      "ema50": 43499.36,
+      "rsi14": 30.3,
+      "macd_hist": -17.45,
+      "close": 43193.26,
       "ready": true,
-      "ema_slope": 6.65,
-      "vwap": 43511.71,
-      "vwap_dist": -34.14,
-      "atr": 79.69,
-      "momentum": 65.2
+      "ema_slope": -94.59,
+      "vwap": 43463.49,
+      "vwap_dist": -270.23,
+      "atr": 83.41,
+      "momentum": -192.28
     },
     "indicators_5m": {
-      "ema9": 43540.62,
-      "ema21": 43521.63,
-      "ema50": 43436.01,
-      "rsi14": 46.49,
-      "macd_hist": -33.16,
-      "close": 43392.55,
+      "ema9": 43513.46,
+      "ema21": 43511.0,
+      "ema50": 43434.78,
+      "rsi14": 46.91,
+      "macd_hist": -38.09,
+      "close": 43404.78,
       "ready": true,
-      "ema_slope": -70.45,
-      "vwap": 43489.79,
-      "vwap_dist": -97.24,
-      "atr": 234.36,
-      "momentum": -177.12
+      "ema_slope": -121.0,
+      "vwap": 43501.49,
+      "vwap_dist": -96.71,
+      "atr": 227.3,
+      "momentum": -323.21
     },
     "indicators_15m": {
-      "ema9": 43532.25,
-      "ema21": 43425.59,
-      "ema50": 43585.61,
-      "rsi14": 55.75,
-      "macd_hist": 41.65,
-      "close": 43727.99,
+      "ema9": 43506.76,
+      "ema21": 43423.7,
+      "ema50": 43578.52,
+      "rsi14": 49.92,
+      "macd_hist": 22.53,
+      "close": 43404.78,
       "ready": true,
-      "ema_slope": 132.65,
-      "vwap": 43702.63,
-      "vwap_dist": 25.36,
-      "atr": 514.69,
-      "momentum": 62.92
+      "ema_slope": 66.55,
+      "vwap": 43604.42,
+      "vwap_dist": -199.64,
+      "atr": 509.69,
+      "momentum": -197.86
     },
     "indicators_1h": {
       "ema9": 43384.08,
@@ -869,8 +869,8 @@
       "atr": 1376.82,
       "momentum": 85.99
     },
-    "last_1m_close": 43477.57,
-    "last_1m_time_pt": "Dec 5, 2026, 2:43 PM PT",
+    "last_1m_close": 43193.26,
+    "last_1m_time_pt": "Dec 5, 2026, 2:48 PM PT",
     "cash": 187.63,
     "equity": 187.63,
     "pnl": 87.63,
@@ -884,11 +884,6 @@
     "contracts_total": 765,
     "position": null,
     "equity_history": [
-      {
-        "t": 1795830223,
-        "t_pt": "Nov 27, 2026, 5:43 PM PT",
-        "equity": 82.59
-      },
       {
         "t": 1795830272,
         "t_pt": "Nov 27, 2026, 5:44 PM PT",
@@ -10883,6 +10878,11 @@
         "t": 1796510666,
         "t_pt": "Dec 5, 2026, 2:44 PM PT",
         "equity": 187.63
+      },
+      {
+        "t": 1796510967,
+        "t_pt": "Dec 5, 2026, 2:49 PM PT",
+        "equity": 187.63
       }
     ],
     "trades": [
@@ -13503,30 +13503,6 @@
       ],
       "checks": [
         {
-          "t": "2026-12-05T16:42:41Z",
-          "t_pt": "Dec 5, 2026, 8:42 AM PT",
-          "ticker": "KXBTC15M-26DEC051145-45",
-          "close_time": "2026-12-05T16:45:00Z",
-          "close_time_pt": "Dec 5, 2026, 8:45 AM PT",
-          "window_label": "8:30 AM \u2013 8:45 AM PT",
-          "action": "WAIT",
-          "label": "WAIT \u2014 No Trade",
-          "reason": "No new Version 2 entry this tick, so the live mirror stands aside.",
-          "reason_full": "No new Version 2 entry this tick, so the live mirror stands aside.",
-          "btc_price": 42784.05,
-          "strike": 42371.7,
-          "yes_ask": 0.985,
-          "no_ask": 0.016,
-          "side": null,
-          "ask": null,
-          "contracts": null,
-          "entry_price": null,
-          "cash": 45.22,
-          "book_id": "v1",
-          "book_label": "Version 1 (Live mirror, paper)",
-          "open_count": 0
-        },
-        {
           "t": "2026-12-05T16:47:40Z",
           "t_pt": "Dec 5, 2026, 8:47 AM PT",
           "ticker": "KXBTC15M-26DEC051200-00",
@@ -15421,6 +15397,30 @@
           "book_id": "v1",
           "book_label": "Version 1 (Live mirror, paper)",
           "open_count": 0
+        },
+        {
+          "t": "2026-12-05T22:49:27Z",
+          "t_pt": "Dec 5, 2026, 2:49 PM PT",
+          "ticker": "KXBTC15M-26DEC051800-00",
+          "close_time": "2026-12-05T23:00:00Z",
+          "close_time_pt": "Dec 5, 2026, 3:00 PM PT",
+          "window_label": "2:45 PM \u2013 3:00 PM PT",
+          "action": "WAIT",
+          "label": "WAIT \u2014 No Trade",
+          "reason": "No new Version 2 entry this tick, so the live mirror stands aside.",
+          "reason_full": "No new Version 2 entry this tick, so the live mirror stands aside.",
+          "btc_price": 43290.43,
+          "strike": 43435.05,
+          "yes_ask": 0.11,
+          "no_ask": 0.9,
+          "side": null,
+          "ask": null,
+          "contracts": null,
+          "entry_price": null,
+          "cash": 156.71,
+          "book_id": "v1",
+          "book_label": "Version 1 (Live mirror, paper)",
+          "open_count": 0
         }
       ],
       "equity": 156.71,
@@ -15452,8 +15452,8 @@
       "live_mirror_id": "v1-live-mirror-2026-12-04",
       "retired": false,
       "net_pnl": 6.71,
-      "updated_at": "2026-12-05T22:44:26Z",
-      "updated_at_pt": "Dec 5, 2026, 2:44 PM PT",
+      "updated_at": "2026-12-05T22:49:27Z",
+      "updated_at_pt": "Dec 5, 2026, 2:49 PM PT",
       "bankroll_lift": 100.0
     },
     "v2": {
@@ -17295,30 +17295,6 @@
         }
       ],
       "checks": [
-        {
-          "t": "2026-12-05T16:42:41Z",
-          "t_pt": "Dec 5, 2026, 8:42 AM PT",
-          "ticker": "KXBTC15M-26DEC051145-45",
-          "close_time": "2026-12-05T16:45:00Z",
-          "close_time_pt": "Dec 5, 2026, 8:45 AM PT",
-          "window_label": "8:30 AM \u2013 8:45 AM PT",
-          "action": "WAIT",
-          "label": "WAIT \u2014 No Edge",
-          "reason": "70 strike, but Yes is already 98\u00a2 \u2014 too expensive (bot only buys 35\u00a2\u201365\u00a2).",
-          "reason_full": "70 strike, but Yes is already 98\u00a2 \u2014 too expensive (bot only buys 35\u00a2\u201365\u00a2).",
-          "btc_price": 42784.05,
-          "strike": 42371.7,
-          "yes_ask": 0.985,
-          "no_ask": 0.016,
-          "side": null,
-          "ask": null,
-          "contracts": null,
-          "entry_price": null,
-          "cash": 187.9,
-          "book_id": "v2",
-          "book_label": "Version 2.2",
-          "open_count": 0
-        },
         {
           "t": "2026-12-05T16:47:40Z",
           "t_pt": "Dec 5, 2026, 8:47 AM PT",
@@ -19214,6 +19190,30 @@
           "book_id": "v2",
           "book_label": "Version 2.2",
           "open_count": 0
+        },
+        {
+          "t": "2026-12-05T22:49:27Z",
+          "t_pt": "Dec 5, 2026, 2:49 PM PT",
+          "ticker": "KXBTC15M-26DEC051800-00",
+          "close_time": "2026-12-05T23:00:00Z",
+          "close_time_pt": "Dec 5, 2026, 3:00 PM PT",
+          "window_label": "2:45 PM \u2013 3:00 PM PT",
+          "action": "WAIT",
+          "label": "WAIT \u2014 No Edge",
+          "reason": "05 strike, but No is already 90\u00a2 \u2014 too expensive (bot only buys 35\u00a2\u201375\u00a2).",
+          "reason_full": "05 strike, but No is already 90\u00a2 \u2014 too expensive (bot only buys 35\u00a2\u201375\u00a2).",
+          "btc_price": 43290.43,
+          "strike": 43435.05,
+          "yes_ask": 0.11,
+          "no_ask": 0.9,
+          "side": null,
+          "ask": null,
+          "contracts": null,
+          "entry_price": null,
+          "cash": 193.53,
+          "book_id": "v2",
+          "book_label": "Version 2.2",
+          "open_count": 0
         }
       ],
       "equity": 193.53,
@@ -19229,8 +19229,8 @@
       "created_at": "2026-11-29T11:35:26Z",
       "events": [],
       "net_pnl": 93.53,
-      "updated_at": "2026-12-05T22:44:26Z",
-      "updated_at_pt": "Dec 5, 2026, 2:44 PM PT"
+      "updated_at": "2026-12-05T22:49:27Z",
+      "updated_at_pt": "Dec 5, 2026, 2:49 PM PT"
     },
     "leader": "v2",
     "leader_label": "Version 2 ahead",
@@ -19249,30 +19249,30 @@
       },
       "v2": {
         "action": "WAIT",
-        "label": "WAIT \u2014 Too close to expiry",
-        "reason": "Only 0:34 left in this window. The bot stands aside under 2 minutes.",
+        "label": "WAIT \u2014 No Edge",
+        "reason": "05 strike, but No is already 90\u00a2 \u2014 too expensive (bot only buys 35\u00a2\u201375\u00a2).",
         "side": null,
         "ask": null,
         "strength": null,
         "base_stake": null
       }
     },
-    "updated_at": "2026-12-05T22:44:26Z",
-    "updated_at_pt": "Dec 5, 2026, 2:44 PM PT"
+    "updated_at": "2026-12-05T22:49:27Z",
+    "updated_at_pt": "Dec 5, 2026, 2:49 PM PT"
   },
   "backtest": {
-    "start": "2026-11-30T22:45:00Z",
-    "end": "2026-12-05T22:30:00Z",
-    "start_pt": "Nov 30, 2026, 2:45 PM PT",
-    "end_pt": "Dec 5, 2026, 2:30 PM PT",
+    "start": "2026-11-30T23:00:00Z",
+    "end": "2026-12-05T22:45:00Z",
+    "start_pt": "Nov 30, 2026, 3:00 PM PT",
+    "end_pt": "Dec 5, 2026, 2:45 PM PT",
     "days": 5.0,
     "windows_scanned": 471,
     "windows_traded": 43,
     "windows_skipped": 428,
     "skip_reasons": {
-      "WAIT \u2014 No Trade": 148,
+      "WAIT \u2014 No Trade": 147,
       "WAIT \u2014 No Edge": 42,
-      "WAIT \u2014 Too choppy": 100,
+      "WAIT \u2014 Too choppy": 101,
       "WAIT \u2014 Too close to strike": 138
     },
     "starting_balance": 100.0,
@@ -19290,11 +19290,6 @@
     "gross_loss": 58.33,
     "net_pnl": 23.1,
     "equity_history": [
-      {
-        "t": 1796078760,
-        "t_pt": "Nov 30, 2026, 2:46 PM PT",
-        "equity": 100.0
-      },
       {
         "t": 1796079660,
         "t_pt": "Nov 30, 2026, 3:01 PM PT",
@@ -21644,6 +21639,11 @@
         "t": 1796508960,
         "t_pt": "Dec 5, 2026, 2:16 PM PT",
         "equity": 123.1
+      },
+      {
+        "t": 1796509860,
+        "t_pt": "Dec 5, 2026, 2:31 PM PT",
+        "equity": 123.1
       }
     ],
     "trades": [
@@ -22940,8 +22940,8 @@
     ],
     "assumption_note": "Each window is evaluated once, 1 minute after it opens, using the real Kalshi Yes/No quotes at that minute and Coinbase 1-minute / 5-minute / 15-minute / 1-hour BTC candles, plus a spot-derived fair probability from realized 1-minute volatility. Trades use Version 2's $4 / $8 edge-weighted stake (no 2\u00d7 press) and the official quadratic taker fee. When a full 15-minute Kalshi bid path is available, early take-profit and cut-loss rules are applied on that path; otherwise the ticket is held to official Yes/No settlement. The live bot can also enter later in a window (on a 5-minute scan) and uses live order-book and taker-flow data as a market reader; those live-only prints are not in this backtest.",
     "fee_note": "Paper PnL includes Kalshi\u2019s taker fee: ceil(0.07 \u00d7 contracts \u00d7 price \u00d7 (1 \u2212 price)), rounded up to the next cent.",
-    "generated_at": "2026-12-05T22:44:26Z",
-    "generated_at_pt": "Dec 5, 2026, 2:44 PM PT",
+    "generated_at": "2026-12-05T22:49:27Z",
+    "generated_at_pt": "Dec 5, 2026, 2:49 PM PT",
     "candle_source_1m": "coinbase",
     "candle_source_5m": "coinbase",
     "candle_source_15m": "coinbase",
@@ -23645,8 +23645,6 @@
       "best_reader": "no fair-edge gate",
       "takeaway": "Best unseen chart is 15m (+$32.77, 73.0% WR on 37 trades). Best market-reader gate is no fair-edge gate (+$32.77). Best exit rule is hold to expiry (+$32.77, 73.0% WR on 37 trades) on 1327 windows with a full bid path."
     },
-    "last_promoted_at": "2026-12-05T20:49:53Z",
-    "last_promoted_at_pt": "Dec 5, 2026, 12:49 PM PT",
     "v1": {
       "label": "Version 1.2 \u00b7 Chart-Confirmed Active",
       "version_n": 30,

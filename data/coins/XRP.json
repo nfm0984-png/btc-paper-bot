@@ -124,6 +124,19 @@
       "yes_ask": null,
       "no_ask": null,
       "fill": null
+    },
+    {
+      "t": "2026-12-05T22:50:18Z",
+      "t_pt": "Dec 5, 2026, 2:50 PM PT",
+      "action": "WAIT",
+      "label": "WAIT \u2014 No Edge",
+      "reason": "EMA 9 < 21 ($1 < $1); price below the 50-period EMA; MACD histogram is negative; RSI 42. XRP $-0.00 vs the $0.73 strike, No ask 68\u00a2, but the 15-minute trend does not agree.",
+      "ticker": "KXXRP15M-26DEC051800-00",
+      "price": 0.7328,
+      "strike": 0.735,
+      "yes_ask": 0.33,
+      "no_ask": 0.68,
+      "fill": null
     }
   ],
   "windows": {},
@@ -144,25 +157,48 @@
     "gross_loss": 0.0,
     "net_pnl": 0.0
   },
-  "market": null,
+  "market": {
+    "ticker": "KXXRP15M-26DEC051800-00",
+    "event_ticker": "KXXRP15M-26DEC051800",
+    "title": "XRP price up in next 15 mins?",
+    "subtitle": "Target Price: $0.7350",
+    "status": "active",
+    "strike": 0.735,
+    "open_time": "2026-12-05T22:45:00Z",
+    "open_time_pt": "Dec 5, 2026, 2:45 PM PT",
+    "close_time": "2026-12-05T23:00:00Z",
+    "close_time_pt": "Dec 5, 2026, 3:00 PM PT",
+    "remaining_sec": 582,
+    "yes_bid": 0.32,
+    "yes_ask": 0.33,
+    "no_bid": 0.67,
+    "no_ask": 0.68,
+    "last": 0.32,
+    "volume": 25072.66,
+    "result": null,
+    "expiration_value": null,
+    "kalshi_url": "https://kalshi.com/markets/kxxrp15m/kxxrp15m-26dec051800-00",
+    "rules": "If the simple average of the sixty seconds of CF Benchmarks' XRPUSDRTI before 6:00 PM EST on Dec 5, 2026 is at least the simple average of the sixty seconds of CF Benchmarks' XRPUSDRTI before 5:45 PM EST on December 5, 2026, then the market resolves to Yes.",
+    "window": "2:45 PM \u2013 3:00 PM PT"
+  },
   "activity": {
     "avg_settled_volume": 236431.0,
-    "live_volume": null,
-    "open_interest": null,
-    "spread": null,
+    "live_volume": 25072.66,
+    "open_interest": 19088.47,
+    "spread": 0.01,
     "thin": false,
     "thin_reasons": []
   },
-  "price": 0.7345,
+  "price": 0.7328,
   "price_src": "coinbase",
   "candle_src": "coinbase",
-  "scale_vs_btc": 1.6933331089388394e-05,
+  "scale_vs_btc": 1.694785112903957e-05,
   "gates_scaled": {
-    "min_strike_gap": 0.0005079999326816518,
-    "ema_flat": 0.00013546664871510715,
-    "min_strike_gap_pct": 0.06916268654617451
+    "min_strike_gap": 0.0005084355338711872,
+    "ema_flat": 0.00013558280903231657,
+    "min_strike_gap_pct": 0.06938257831211615
   },
   "events": [],
-  "updated_at": "2026-12-05T22:45:17Z",
-  "updated_at_pt": "Dec 5, 2026, 2:45 PM PT"
+  "updated_at": "2026-12-05T22:50:18Z",
+  "updated_at_pt": "Dec 5, 2026, 2:50 PM PT"
 }

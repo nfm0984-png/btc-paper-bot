@@ -124,6 +124,19 @@
       "yes_ask": 0.53,
       "no_ask": 0.5,
       "fill": null
+    },
+    {
+      "t": "2026-12-05T22:50:18Z",
+      "t_pt": "Dec 5, 2026, 2:50 PM PT",
+      "action": "WAIT",
+      "label": "WAIT \u2014 No Edge",
+      "reason": "EMA 9 < 21 ($1,330 < $1,333); price below the 50-period EMA; MACD histogram is negative; RSI 37. ETH $-7.79 vs the $1,334.47 strike, but No is already 88\u00a2 \u2014 too expensive (bot only buys 35\u00a2\u201375\u00a2).",
+      "ticker": "KXETH15M-26DEC051800-00",
+      "price": 1326.68,
+      "strike": 1334.47,
+      "yes_ask": 0.13,
+      "no_ask": 0.88,
+      "fill": null
     }
   ],
   "windows": {},
@@ -155,13 +168,13 @@
     "open_time_pt": "Dec 5, 2026, 2:45 PM PT",
     "close_time": "2026-12-05T23:00:00Z",
     "close_time_pt": "Dec 5, 2026, 3:00 PM PT",
-    "remaining_sec": 883,
-    "yes_bid": 0.5,
-    "yes_ask": 0.53,
-    "no_bid": 0.47,
-    "no_ask": 0.5,
-    "last": 0.0,
-    "volume": 0.0,
+    "remaining_sec": 582,
+    "yes_bid": 0.12,
+    "yes_ask": 0.13,
+    "no_bid": 0.87,
+    "no_ask": 0.88,
+    "last": 0.13,
+    "volume": 54773.17,
     "result": null,
     "expiration_value": null,
     "kalshi_url": "https://kalshi.com/markets/kxeth15m/kxeth15m-26dec051800-00",
@@ -169,23 +182,23 @@
     "window": "2:45 PM \u2013 3:00 PM PT"
   },
   "activity": {
-    "avg_settled_volume": 414642.0,
-    "live_volume": 0.0,
-    "open_interest": 0.0,
-    "spread": 0.03,
+    "avg_settled_volume": 387967.0,
+    "live_volume": 54773.17,
+    "open_interest": 31061.64,
+    "spread": 0.01,
     "thin": false,
     "thin_reasons": []
   },
-  "price": 1333.07,
+  "price": 1326.68,
   "price_src": "coinbase",
   "candle_src": "coinbase",
-  "scale_vs_btc": 0.030732900851369618,
+  "scale_vs_btc": 0.030682826331706086,
   "gates_scaled": {
-    "min_strike_gap": 0.9219870255410886,
-    "ema_flat": 0.24586320681095694,
-    "min_strike_gap_pct": 0.06916268654617451
+    "min_strike_gap": 0.9204847899511825,
+    "ema_flat": 0.2454626106536487,
+    "min_strike_gap_pct": 0.06938257831211615
   },
   "events": [],
-  "updated_at": "2026-12-05T22:45:17Z",
-  "updated_at_pt": "Dec 5, 2026, 2:45 PM PT"
+  "updated_at": "2026-12-05T22:50:18Z",
+  "updated_at_pt": "Dec 5, 2026, 2:50 PM PT"
 }
