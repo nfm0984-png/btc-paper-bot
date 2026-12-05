@@ -12084,11 +12084,16 @@
       "t": 1796461400,
       "t_pt": "Dec 5, 2026, 1:03 AM PT",
       "equity": 189.41
+    },
+    {
+      "t": 1796461699,
+      "t_pt": "Dec 5, 2026, 1:08 AM PT",
+      "equity": 189.41
     }
   ],
   "created_at": "2026-11-26T18:33:31Z",
-  "updated_at": "2026-12-05T09:03:20Z",
-  "updated_at_pt": "Dec 5, 2026, 1:03 AM PT",
+  "updated_at": "2026-12-05T09:08:19Z",
+  "updated_at_pt": "Dec 5, 2026, 1:08 AM PT",
   "session": {
     "starting_balance": 40.0,
     "stake": 5.0,
@@ -12234,18 +12239,18 @@
         "label": "Version 1 (Live mirror, paper)",
         "entry": [
           "same V2 signal the live bot uses",
-          "$4 per bet",
+          "$6 per bet",
           "fill if ask \u2264 signal + 3\u00a2 (cap 99\u00a2)",
           "$50 cap",
-          "$10 daily stop"
+          "$12 daily stop"
         ],
         "exit": "hold to official settlement (same as the live bot)",
-        "rules": "Paper mirror of the live bot. It takes the same entries Version 2 signals (the ones the live bot would take), at $4 per bet, and only counts a fill if the actual ask is within the Version 2 signal plus 3\u00a2 (capped at 99\u00a2). Same $50 bankroll cap and $10 net daily loss stop as live_trader.py. Paper only \u2014 it never sends a Kalshi order.",
+        "rules": "Paper mirror of the live bot. It takes the same entries Version 2 signals (the ones the live bot would take), at $6 per bet, and only counts a fill if the actual ask is within the Version 2 signal plus 3\u00a2 (capped at 99\u00a2). Same $50 bankroll cap and $12 net daily loss stop as live_trader.py. Paper only \u2014 it never sends a Kalshi order.",
         "params": {
           "fill_tolerance": 0.03,
-          "stake": 4.0,
+          "stake": 6.0,
           "bankroll_start": 50.0,
-          "daily_loss_stop": 10.0
+          "daily_loss_stop": 12.0
         }
       },
       "v2": {
@@ -12297,7 +12302,7 @@
       "id": "v1",
       "name": "Live mirror (paper)",
       "short_name": "Version 1 (Live mirror, paper)",
-      "badge": "LIVE MIRROR \u00b7 $4 \u00b7 +3\u00a2 FILL",
+      "badge": "LIVE MIRROR \u00b7 $6 \u00b7 +3\u00a2 FILL",
       "starting_balance": 50.0,
       "cash": 51.39,
       "stake": 4.0,
@@ -13075,6 +13080,30 @@
           "book_id": "v1",
           "book_label": "Version 1 (Live mirror, paper)",
           "open_count": 0
+        },
+        {
+          "t": "2026-12-05T09:08:19Z",
+          "t_pt": "Dec 5, 2026, 1:08 AM PT",
+          "ticker": "KXBTC15M-26DEC050415-15",
+          "close_time": "2026-12-05T09:15:00Z",
+          "close_time_pt": "Dec 5, 2026, 1:15 AM PT",
+          "window_label": "1:00 AM \u2013 1:15 AM PT",
+          "action": "WAIT",
+          "label": "WAIT \u2014 No Trade",
+          "reason": "No new Version 2 entry this tick, so the live mirror stands aside.",
+          "reason_full": "No new Version 2 entry this tick, so the live mirror stands aside.",
+          "btc_price": 45080.44,
+          "strike": 45118.66,
+          "yes_ask": 0.26,
+          "no_ask": 0.75,
+          "side": null,
+          "ask": null,
+          "contracts": null,
+          "entry_price": null,
+          "cash": 51.39,
+          "book_id": "v1",
+          "book_label": "Version 1 (Live mirror, paper)",
+          "open_count": 0
         }
       ],
       "equity": 51.39,
@@ -13086,7 +13115,7 @@
       "losses": 1,
       "trade_count": 3,
       "win_rate": 66.7,
-      "next_stake_label": "Next stake: $4 (same as the live bot)",
+      "next_stake_label": "Next stake: $6 (same as the live bot)",
       "created_at": "2026-12-05T06:56:59Z",
       "events": [
         "Opened YES 6x KXBTC15M-26DEC050330-30 @ 63\u00a2 (bought $3.88, $4 live-mirror ticket)",
@@ -13100,8 +13129,8 @@
       "live_mirror_id": "v1-live-mirror-2026-12-04",
       "retired": false,
       "net_pnl": 1.39,
-      "updated_at": "2026-12-05T09:03:20Z",
-      "updated_at_pt": "Dec 5, 2026, 1:03 AM PT"
+      "updated_at": "2026-12-05T09:08:19Z",
+      "updated_at_pt": "Dec 5, 2026, 1:08 AM PT"
     },
     "v2": {
       "id": "v2",
@@ -14846,30 +14875,6 @@
         }
       ],
       "checks": [
-        {
-          "t": "2026-12-05T03:01:41Z",
-          "t_pt": "Dec 4, 2026, 7:01 PM PT",
-          "ticker": "KXBTC15M-26DEC042215-15",
-          "close_time": "2026-12-05T03:15:00Z",
-          "close_time_pt": "Dec 4, 2026, 7:15 PM PT",
-          "window_label": "7:00 PM \u2013 7:15 PM PT",
-          "action": "WAIT",
-          "label": "WAIT \u2014 No Edge",
-          "reason": "93 strike, Yes ask 42\u00a2, but the 15-minute trend does not agree.",
-          "reason_full": "93 strike, Yes ask 42\u00a2, but the 15-minute trend does not agree.",
-          "btc_price": 44119.52,
-          "strike": 43964.93,
-          "yes_ask": 0.42,
-          "no_ask": 0.59,
-          "side": null,
-          "ask": null,
-          "contracts": null,
-          "entry_price": null,
-          "cash": 196.94,
-          "book_id": "v2",
-          "book_label": "Version 2.2",
-          "open_count": 0
-        },
         {
           "t": "2026-12-05T03:02:41Z",
           "t_pt": "Dec 4, 2026, 7:02 PM PT",
@@ -16765,6 +16770,30 @@
           "book_id": "v2",
           "book_label": "Version 2.2",
           "open_count": 0
+        },
+        {
+          "t": "2026-12-05T09:08:19Z",
+          "t_pt": "Dec 5, 2026, 1:08 AM PT",
+          "ticker": "KXBTC15M-26DEC050415-15",
+          "close_time": "2026-12-05T09:15:00Z",
+          "close_time_pt": "Dec 5, 2026, 1:15 AM PT",
+          "window_label": "1:00 AM \u2013 1:15 AM PT",
+          "action": "WAIT",
+          "label": "WAIT \u2014 No Edge",
+          "reason": "66 strike, but No is already 75\u00a2 \u2014 too expensive (bot only buys 35\u00a2\u201365\u00a2).",
+          "reason_full": "66 strike, but No is already 75\u00a2 \u2014 too expensive (bot only buys 35\u00a2\u201365\u00a2).",
+          "btc_price": 45080.44,
+          "strike": 45118.66,
+          "yes_ask": 0.26,
+          "no_ask": 0.75,
+          "side": null,
+          "ask": null,
+          "contracts": null,
+          "entry_price": null,
+          "cash": 195.31,
+          "book_id": "v2",
+          "book_label": "Version 2.2",
+          "open_count": 0
         }
       ],
       "equity": 195.31,
@@ -16778,12 +16807,10 @@
       "win_rate": 75.9,
       "next_stake_label": "Next stake: $4 or $8 by fair-value edge (no press)",
       "created_at": "2026-11-29T11:35:26Z",
-      "events": [
-        "Settled YES on KXBTC15M-26DEC050400-00: Settled NO at BTC 45118.66 vs strike 45147.5. PnL -7.64"
-      ],
+      "events": [],
       "net_pnl": 95.31,
-      "updated_at": "2026-12-05T09:03:20Z",
-      "updated_at_pt": "Dec 5, 2026, 1:03 AM PT"
+      "updated_at": "2026-12-05T09:08:19Z",
+      "updated_at_pt": "Dec 5, 2026, 1:08 AM PT"
     },
     "leader": "v2",
     "leader_label": "Version 2 ahead",
@@ -16802,16 +16829,16 @@
       },
       "v2": {
         "action": "WAIT",
-        "label": "WAIT \u2014 No Trade",
-        "reason": "Choppy / no clean edge: price is below the strike, but the 1-minute trend/momentum is not cleanly bearish (EMAs are flat \u2014 looks choppy); Yes ask 34\u00a2.",
+        "label": "WAIT \u2014 No Edge",
+        "reason": "66 strike, but No is already 75\u00a2 \u2014 too expensive (bot only buys 35\u00a2\u201365\u00a2).",
         "side": null,
         "ask": null,
         "strength": null,
         "base_stake": null
       }
     },
-    "updated_at": "2026-12-05T09:03:20Z",
-    "updated_at_pt": "Dec 5, 2026, 1:03 AM PT"
+    "updated_at": "2026-12-05T09:08:19Z",
+    "updated_at_pt": "Dec 5, 2026, 1:08 AM PT"
   },
   "race_archive": [
     {
