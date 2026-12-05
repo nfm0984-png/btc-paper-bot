@@ -110,7 +110,7 @@
   let closeTimer = null;
   let sessionTimer = null;
 
-  const TABS = ["account", "live", "trades", "learning", "backtest", "rules"];
+  const TABS = ["account", "live", "trades", "coins", "combos", "learning", "backtest", "rules"];
   let TRADE_FILTER = "all";
 
   function parseHash() {

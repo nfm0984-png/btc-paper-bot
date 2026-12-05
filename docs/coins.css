@@ -1,0 +1,49 @@
+/* Coins + Combos tabs */
+.cb-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; margin: 4px 0 12px; }
+.cb-head h2 { font-size: 22px; font-weight: 900; letter-spacing: -0.03em; margin: 0; }
+.cb-head p { font-size: 14px; font-weight: 600; color: #78716C; margin: 4px 0 0; }
+.cb-refresh { border: 0; border-radius: 999px; background: var(--brand-deep); color: #fff; font-weight: 800; font-size: 14px; padding: 9px 16px; cursor: pointer; flex: 0 0 auto; }
+.cb-refresh:disabled { opacity: .6; }
+.cb-summary { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; background: var(--hero); border-radius: 20px; padding: 14px; margin-bottom: 14px; box-shadow: var(--shadow-hero); }
+.cb-sum span { display: block; font-size: 12px; font-weight: 700; color: #FDBA74; }
+.cb-sum b { display: block; font-size: 22px; font-weight: 900; color: #fff; font-variant-numeric: tabular-nums; }
+.cb-sum b.up, .cb-kpis b.up, .cb-trade-pnl.up, span.up { color: var(--green); }
+.cb-sum b.up { color: #4ADE80; } .cb-sum b.down { color: #FCA5A5; }
+.cb-kpis b.down, .cb-trade-pnl.down, span.down { color: var(--red); }
+.cb-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.cb-grid .card { margin-bottom: 0; }
+.cb-card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+.cb-sym { font-size: 24px; font-weight: 900; letter-spacing: -0.03em; }
+.cb-name { font-size: 12px; font-weight: 700; color: var(--muted); }
+.cb-pill { font-size: 12px; font-weight: 800; border-radius: 999px; padding: 4px 10px; background: var(--brand-soft); color: var(--brand-deep); white-space: nowrap; }
+.cb-pill-hot { background: var(--brand-deep); color: #fff; }
+.cb-pill-bad { background: var(--red-soft); color: var(--red-ink); }
+.cb-kpis, .cb-mkt { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-top: 12px; }
+.cb-mkt { background: var(--brand-soft); border-radius: 14px; padding: 10px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.cb-kpis span, .cb-mkt span { display: block; font-size: 11px; font-weight: 700; color: var(--muted); }
+.cb-kpis b { font-size: 18px; font-weight: 900; font-variant-numeric: tabular-nums; }
+.cb-mkt b { font-size: 14px; font-weight: 800; font-variant-numeric: tabular-nums; }
+.cb-pos { margin-top: 10px; border: 1.5px solid var(--brand); border-radius: 14px; padding: 8px 10px; font-size: 14px; }
+.cb-signal { margin-top: 10px; font-size: 14px; }
+.cb-signal-lbl, .cb-trades-h { font-size: 11px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin-top: 6px; }
+.cb-signal p { margin: 4px 0 0; color: #57534E; font-size: 13px; line-height: 1.4; }
+.cb-signal .cb-fill { color: var(--brand-deep); font-weight: 700; }
+.cb-trade, .cb-leg { border-top: 1px solid var(--brand-line); padding: 8px 0; font-size: 14px; }
+.cb-trade-top { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.cb-trade-pnl { margin-left: auto; font-weight: 900; font-variant-numeric: tabular-nums; }
+.cb-trade-sub { font-size: 12px; color: var(--muted); font-weight: 600; margin-top: 2px; }
+.cb-trade-sub a { color: var(--brand-deep); }
+.cb-tag { font-size: 11px; font-weight: 900; border-radius: 6px; padding: 2px 6px; }
+.cb-open { background: var(--amber-soft); color: var(--amber-ink); }
+.cb-win { background: var(--green-soft); color: var(--green-ink); }
+.cb-loss { background: var(--red-soft); color: var(--red-ink); }
+.cb-empty { font-size: 13px; color: var(--muted); font-weight: 600; margin-top: 10px; }
+.cb-note { font-size: 13px; color: var(--muted); margin-top: 14px; line-height: 1.5; }
+.cb-warn { background: var(--amber-soft); color: var(--amber-ink); border-radius: 14px; padding: 10px 12px; font-size: 13px; line-height: 1.45; margin-bottom: 12px; }
+.cb-h3 { font-size: 13px; font-weight: 900; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin: 16px 0 8px; }
+.cb-combo .cb-leg:first-of-type { margin-top: 6px; }
+@media (max-width: 760px) {
+  .cb-grid { grid-template-columns: 1fr; }
+  .cb-summary { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cb-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
