@@ -40,7 +40,7 @@ echo "Paper-trade loop: ticks=${TICKS} single_shot=${SINGLE_SHOT} deadline_in=$(
 
 # Files only the trader writes (the learner never touches them). On a git conflict these are
 # re-applied on top of a clean copy of origin/main so a real-money order/ledger record is never lost.
-TRADER_FILES=(data/state.json data/backtest.json docs/data.json data/live_private.json docs/live.json data/longshot_book.json docs/longshot.json)
+TRADER_FILES=(data/state.json data/backtest.json docs/data.json data/live_private.json docs/live.json data/longshot_book.json docs/longshot.json data/combos.json docs/coins.json data/coins/ETH.json data/coins/SOL.json data/coins/XRP.json data/coins/DOGE.json data/coins/BNB.json data/coins/HYPE.json data/coins/NEAR.json data/coins/ZEC.json)
 
 # Recover from a rebase conflict WITHOUT re-running bot.py (so no order can ever be sent twice):
 # save this tick's trader-owned files, resync the local clone to origin/main, put the saved files back,
@@ -137,6 +137,14 @@ run_tick() {
     TICK_FAILURES=$((TICK_FAILURES + 1))
     return 0
   fi
+
+  # Paper-only coin bots + Combos (coins.py). Isolated: never places orders, a failure never blocks the BTC tick.
+  if [[ -f coins.py ]]; then
+    timeout 150 python3 coins.py || echo "::warning::coins.py failed or timed out on tick ${tick_no}; BTC tick unaffected."
+  fi
+  for f in data/combos.json docs/coins.json data/coins/*.json; do
+    [[ -f "$f" ]] && git add "$f"
+  done
 
   git add data/state.json data/backtest.json docs/data.json
   if [[ -f data/live_private.json ]]; then
