@@ -59,6 +59,19 @@
       "yes_ask": 0.24,
       "no_ask": 0.77,
       "fill": null
+    },
+    {
+      "t": "2026-12-05T22:25:02Z",
+      "t_pt": "Dec 5, 2026, 2:25 PM PT",
+      "action": "WAIT",
+      "label": "WAIT \u2014 No Edge",
+      "reason": "EMA 9 < 21 ($3 < $3); price below the 50-period EMA; MACD histogram is negative; RSI 38. NEAR $-0.02 vs the $2.85 strike, but No is already 96\u00a2 \u2014 too expensive (bot only buys 35\u00a2\u201375\u00a2).",
+      "ticker": "KXNEAR15M-26DEC051730-30",
+      "price": 2.8302,
+      "strike": 2.8548,
+      "yes_ask": 0.037,
+      "no_ask": 0.965,
+      "fill": null
     }
   ],
   "windows": {},
@@ -90,13 +103,13 @@
     "open_time_pt": "Dec 5, 2026, 2:15 PM PT",
     "close_time": "2026-12-05T22:30:00Z",
     "close_time_pt": "Dec 5, 2026, 2:30 PM PT",
-    "remaining_sec": 583,
-    "yes_bid": 0.23,
-    "yes_ask": 0.24,
-    "no_bid": 0.76,
-    "no_ask": 0.77,
-    "last": 0.21,
-    "volume": 6322.4,
+    "remaining_sec": 298,
+    "yes_bid": 0.035,
+    "yes_ask": 0.037,
+    "no_bid": 0.963,
+    "no_ask": 0.965,
+    "last": 0.036,
+    "volume": 20836.27,
     "result": null,
     "expiration_value": null,
     "kalshi_url": "https://kalshi.com/markets/kxnear15m/kxnear15m-26dec051730-30",
@@ -105,22 +118,22 @@
   },
   "activity": {
     "avg_settled_volume": 64877.0,
-    "live_volume": 6322.4,
-    "open_interest": 5027.39,
-    "spread": 0.01,
+    "live_volume": 20836.27,
+    "open_interest": 13747.01,
+    "spread": 0.0,
     "thin": false,
     "thin_reasons": []
   },
-  "price": 2.835,
+  "price": 2.8302,
   "price_src": "coinbase",
   "candle_src": "coinbase",
-  "scale_vs_btc": 6.51176401275341e-05,
+  "scale_vs_btc": 6.494571908303125e-05,
   "gates_scaled": {
-    "min_strike_gap": 0.001953529203826023,
-    "ema_flat": 0.0005209411210202728,
-    "min_strike_gap_pct": 0.06890755569051228
+    "min_strike_gap": 0.0019483715724909374,
+    "ema_flat": 0.00051956575266425,
+    "min_strike_gap_pct": 0.06884218685926569
   },
   "events": [],
-  "updated_at": "2026-12-05T22:20:17Z",
-  "updated_at_pt": "Dec 5, 2026, 2:20 PM PT"
+  "updated_at": "2026-12-05T22:25:02Z",
+  "updated_at_pt": "Dec 5, 2026, 2:25 PM PT"
 }
