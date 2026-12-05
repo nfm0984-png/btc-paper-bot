@@ -58,7 +58,7 @@ V1_LIVE_MIRROR = True
 V1_MIRROR_ID = "v1-live-mirror-2026-12-04"
 V1_MIRROR_LABEL = "Version 1 (Live mirror, paper)"
 V1_MIRROR_NAME = "Live mirror (paper)"
-V1_MIRROR_BADGE = "LIVE MIRROR · $4 · +3¢ FILL"
+V1_MIRROR_BADGE = "LIVE MIRROR · $6 · +3¢ FILL"
 V1_LEGACY_VERSION_LABEL = "Version 1.2"
 V1_LEGACY_METHOD_NAME = "Chart-Confirmed Active"
 RACE_BOOK_KEYS = ("v1", "v2", "every15m", "selective")
@@ -1945,7 +1945,7 @@ def next_stake_label(
     if book_id == "v2":
         return "Next stake: $4 or $8 by fair-value edge (no press)"
     if book_id == "v1" and live_mirror:
-        return "Next stake: $4 (same as the live bot)"
+        return "Next stake: $6 (same as the live bot)"
     return "Next stake: $4–$8 flat (no press)"
 
 
@@ -4163,11 +4163,11 @@ def step_v1_live_mirror(
         if _v1_window_attempted(book, ticker):
             block = "already used this window's one entry"
         elif not sized:
-            block = "price %.2f can't make a $4 ticket" % signal
+            block = "price %.2f can't make a $%.0f ticket" % (signal, LT.STAKE_MIN)
         elif LT.daily_stopped(tt):
-            block = "daily $10 loss stop hit for %s" % today
+            block = "daily $%.0f loss stop hit for %s" % (LT.DAILY_LOSS_STOP, today)
         elif tt["realized_today"] - tt["open_today"] - sized[1] < -LT.DAILY_LOSS_STOP - 1e-9:
-            block = "worst case would pass today's $10 loss stop"
+            block = "worst case would pass today's $%.0f loss stop" % LT.DAILY_LOSS_STOP
         elif tt["open_risk"] + sized[1] > tt["bankroll"] + 1e-9:
             block = "bankroll cap: open $%.2f + ticket $%.2f > $%.2f" % (tt["open_risk"], sized[1], tt["bankroll"])
         elif cash + 1e-9 < (sized[1] if ask is None or ask > limit_px + 1e-9 else min(sized[1], round(sized[0] * float(ask) + LT.taker_fee(sized[0], float(ask)), 2))):
@@ -4658,7 +4658,7 @@ def rules_summary_from_params(p: StrategyParams) -> dict:
         "sizing": (
             "Version 2 tickets stay inside a flat $4–$8 band, including the Kalshi taker fee (no 2× press), "
             "sized by fair-value edge only: $4 when the edge is under 8¢, $8 when it is 8¢ or more. "
-            "Version 1 (live mirror, paper) uses $4 per bet, the same as the live bot. "
+            "Version 1 (live mirror, paper) uses $6 per bet, the same as the live bot. "
             "If cash is under $4 the book skips the trade. "
             "The ongoing $100 book follows Version 2's edge-weighted sizing. Historical 2× PRESS badges stay in the log."
         ),
@@ -4670,7 +4670,7 @@ def rules_summary_from_params(p: StrategyParams) -> dict:
         ),
         "race": (
             "A live Head-to-Head race compares Version 1 (Live mirror, paper) with Version 2. "
-            "Version 1 papers the same entries the live bot would take from Version 2 signals, at $4 per bet, "
+            "Version 1 papers the same entries the live bot would take from Version 2 signals, at $6 per bet, "
             "filled only if the ask is within the signal + 3¢ (capped at 99¢), with a $50 cap and $10 daily stop. "
             "It never sends a Kalshi order. The old Version 1.2 chart book is archived on the Trades tab. "
             "Version 2.2 (Strict + Fair-Value Edge) keeps its $100 book, follows the learned strategy config, "

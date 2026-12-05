@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Paper Version 1 is a live-bot mirror: same V2 entries, $4, +3c fill, $50 cap, $10 stop."""
+"""Paper Version 1 is a live-bot mirror: same V2 entries, $6, +3c fill, $50 cap, $12 stop."""
 from __future__ import annotations
 
 import sys
@@ -46,7 +46,7 @@ def _v2_fresh_buy(now, *, ticker="KXBTC15M-TEST-A", side="yes", price=0.50, stak
 
 def test_mirror_fills_at_ask_when_within_3c():
     now = utc_now()
-    v2 = _v2_fresh_buy(now, price=0.50, stake=8.0)  # V2 $8 still maps to $4 live stake
+    v2 = _v2_fresh_buy(now, price=0.50, stake=8.0)  # V2 $8 still maps to $6 live stake
     m = market(now, yes=0.52, no=0.49)  # 52c ask is +2c, within +3c
     book = bot.new_v1_mirror_book(now)
     out, sig = bot.step_v1_live_mirror(book, v2, m, [], now, btc_price=60540)
@@ -57,7 +57,7 @@ def test_mirror_fills_at_ask_when_within_3c():
     assert pos["entry_price"] == 0.52  # filled at the ask, not the 50c signal
     assert pos["signal_price"] == 0.50
     assert pos["limit_price"] == LT.limit_price(0.50) == 0.53
-    assert pos["stake"] == LT.STAKE_SMALL == 4.0
+    assert pos["stake"] == LT.STAKE_SMALL == 6.0
     assert pos["paper_only"] is True
     assert out["cash"] == bot.round_money(LT.BANKROLL_START - pos["total_in"])
     assert out["starting_balance"] == LT.BANKROLL_START
@@ -104,19 +104,19 @@ def test_mirror_waits_when_v2_did_not_open_this_tick():
 
 def test_daily_stop_and_bankroll_cap_reuse_live_limits():
     now = utc_now()
-    # Already down $10 today -> stop, even on a fillable V2 signal.
+    # Already down $12 today -> stop, even on a fillable V2 signal.
     stopped = bot.new_v1_mirror_book(now)
     stopped["trades"] = [{
-        "ticker": "OLD", "side": "yes", "status": "closed", "pnl": -10.0,
+        "ticker": "OLD", "side": "yes", "status": "closed", "pnl": -12.0,
         "pt_day": now.astimezone(LT.PT).strftime("%Y-%m-%d"),
         "total_in": 4.0, "entry_time": iso_utc(now - timedelta(hours=1)),
     }]
     out, sig = bot.step_v1_live_mirror(stopped, _v2_fresh_buy(now, price=0.50), market(now, yes=0.50), [], now)
     assert sig.action == "WAIT"
-    assert "daily $10 loss stop" in sig.reason
+    assert "daily $12 loss stop" in sig.reason
     assert out["open_positions"] == []
 
-    # Worst-case $4 ticket after -$7 also blocks (same inequality as live_trader).
+    # Worst-case $6 ticket after -$7 also blocks (same inequality as live_trader).
     tight = bot.new_v1_mirror_book(now)
     tight["trades"] = [{
         "ticker": "OLD2", "side": "yes", "status": "closed", "pnl": -7.0,
@@ -124,7 +124,7 @@ def test_daily_stop_and_bankroll_cap_reuse_live_limits():
         "total_in": 4.0, "entry_time": iso_utc(now - timedelta(hours=1)),
     }]
     out2, sig2 = bot.step_v1_live_mirror(tight, _v2_fresh_buy(now, ticker="KXBTC15M-TEST-B", price=0.50), market(now, ticker="KXBTC15M-TEST-B", yes=0.50), [], now)
-    assert "worst case would pass today's $10 loss stop" in sig2.reason
+    assert "worst case would pass today's $12 loss stop" in sig2.reason
     assert out2["open_positions"] == []
 
     # $50 cap: $48 already open from *yesterday* (so the daily stop does not fire first).
@@ -222,13 +222,13 @@ def test_run_race_mirrors_v2_and_does_not_change_v2_path():
 
 def test_constants_stay_in_sync_with_live_trader():
     assert LT.FILL_TOLERANCE == 0.03
-    assert LT.STAKE_SMALL == LT.STAKE_BIG == LT.STAKE_MAX == 4.0
+    assert LT.STAKE_SMALL == LT.STAKE_BIG == LT.STAKE_MAX == 6.0
     assert LT.BANKROLL_START == 50.0
-    assert LT.DAILY_LOSS_STOP == 10.0
+    assert LT.DAILY_LOSS_STOP == 12.0
     assert LT.limit_price(0.62) == 0.65
     gates = bot.v1_mirror_gates_payload()
     assert gates["params"]["fill_tolerance"] == 0.03
-    assert gates["params"]["stake"] == 4.0
+    assert gates["params"]["stake"] == 6.0
 
 
 if __name__ == "__main__":

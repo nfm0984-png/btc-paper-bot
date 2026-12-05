@@ -123,7 +123,7 @@
             <div>
               <div class="card-kicker" id="v1-kicker">Version 1 (Live mirror, paper)</div>
               <div class="card-title" id="v1-title">Live mirror (paper)</div>
-              <div class="card-range" id="v1-range">$50 start · $4 per trade (same as the live bot, +3¢ fill)</div>
+              <div class="card-range" id="v1-range">$50 start · $6 per trade (same as the live bot, +3¢ fill)</div>
             </div>
             <div class="pill-stack">
               <div id="v1-badge" class="pill V1">CHART-CONFIRMED · 1 PER WINDOW</div>
@@ -188,7 +188,7 @@
       <p class="paper-banner"><strong>Paper trades, not on Kalshi.</strong> Every trade in these logs is simulated. Real orders are on the Live tab.</p>
       <div class="section-head">
         <h2>Head-to-head $100 race</h2>
-        <p id="race-trades-range">Version 1 is a paper live-bot mirror ($50 start, $4 per bet, fill if the ask is within the Version 2 signal + 3¢). Version 2 keeps its $100 book and $4 / $8 edge-weighted tickets. The old Version 1.2 chart book is archived below.</p>
+        <p id="race-trades-range">Version 1 is a paper live-bot mirror ($50 start, $6 per bet, $12 daily stop, fill if the ask is within the Version 2 signal + 3¢). Version 2 keeps its $100 book and $4 / $8 edge-weighted tickets. The old Version 1.2 chart book is archived below.</p>
       </div>
       <article class="card" id="race-log-card">
         <div class="card-head">
@@ -337,11 +337,11 @@
 
     <section id="panel-rules" class="panel" role="tabpanel" hidden>
       <article class="card">
-        <p class="note"><strong>Dec 4, 2026:</strong> Version 1 is a paper mirror of the live bot so you can compare it with Version 2: same Version 2 entries, $4 per trade, filled only if the ask is within the signal + 3¢ (capped at 99¢), $50 cap, $10 daily stop. It never sends a Kalshi order. The old Version 1.2 chart book is archived on the Trades tab. Version 2 is the real-money trader on your Kalshi account ($50 bankroll, $4 per trade, one entry per 15-minute window, limit orders up to 3¢ above the signal, $10 daily loss stop). It only sends orders when the repo variable LIVE_TRADING is “on”. The hourly learner can tune Version 2’s signal but can never change these money limits, and the live bot still follows Version 2 only.</p>
+        <p class="note"><strong>Dec 5, 2026:</strong> Version 1 is a paper mirror of the live bot so you can compare it with Version 2: same Version 2 entries, $6 per trade, filled only if the ask is within the signal + 3¢ (capped at 99¢), $50 cap, $12 daily stop. It never sends a Kalshi order. The old Version 1.2 chart book is archived on the Trades tab. Version 2 is the real-money trader on your Kalshi account ($50 bankroll, $6 per trade, one entry per 15-minute window, limit orders up to 3¢ above the signal, $12 daily loss stop). It only sends orders when the repo variable LIVE_TRADING is “on”. The hourly learner can tune Version 2’s signal but can never change these money limits, and the live bot still follows Version 2 only.</p>
         <h2 style="text-transform:none;font-size:20px;letter-spacing:-0.03em;color:var(--ink)">How the bot trades</h2>
         <p class="note" style="margin-bottom:10px">This is a paper bot for Kalshi’s <strong>KXBTC15M</strong> market — “BTC price up in the next 15 mins?” It never places a real order. Yes wins if the CF Benchmarks BRTI average in the last 60 seconds of the window is at or above the strike. No wins if it finishes below.</p>
         <ol class="rules">
-          <li><strong>Head-to-head race.</strong> <strong>Version 1 (Live mirror, paper)</strong> starts at $50 and copies the live bot: same Version 2 entries, $4 per bet, a fill only if the actual ask is within the signal + 3¢, and the same $10 daily stop. <strong>Version 2.2</strong> keeps its $100 book and sizes $4 when fair-value edge is under 8¢ and $8 when it is 8¢ or more (flat $4–$8, no 2× press, plus real Kalshi taker fees). The live bot still follows Version 2 only.</li>
+          <li><strong>Head-to-head race.</strong> <strong>Version 1 (Live mirror, paper)</strong> starts at $50 and copies the live bot: same Version 2 entries, $6 per bet, a fill only if the actual ask is within the signal + 3¢, and the same $12 daily stop. <strong>Version 2.2</strong> keeps its $100 book and sizes $4 when fair-value edge is under 8¢ and $8 when it is 8¢ or more (flat $4–$8, no 2× press, plus real Kalshi taker fees). The live bot still follows Version 2 only.</li>
           <li><strong>Version 1 (Live mirror, paper)</strong> is not the old chart book. It waits for a Version 2 entry, then papers the same ticket the live bot would take, filled at the actual ask when that ask is within the signal + 3¢ (otherwise the check is recorded as unfilled). It holds to official settlement. The old <strong>Version 1.2 · Chart-Confirmed Active</strong> Race 3 book, plus Race 2 and Race 1, stay archived on the Trades tab.</li>
           <li><strong>Version 2.2 · Strict + Fair-Value Edge</strong> follows the learned strategy in <code>strategy_config.json</code>: clean 1m trend (EMA 9/21, EMA 50, MACD, RSI band), the 5-minute trend agrees, BTC $40+ from the strike, a 35¢–75¢ ask, and now <strong>spot fair value at or above the ask</strong>. At most one trade per window. Ticket size is <strong>$4 when fair-value edge is under 8¢</strong> and <strong>$8 when it is 8¢ or more</strong> (no $6, no 2× press). It sells early at the live Kalshi bid only on a confirmed reversal (BTC back through the strike and the 1m EMA + MACD flipped against it); otherwise it holds to settlement.</li>
           <li><strong>Buy Yes</strong> (Version 2) when the 1-minute trend is cleanly bullish (EMA 9 above 21, price above EMA 50, MACD histogram positive, RSI in its bullish band), the learned higher-timeframe chart agrees (currently the 5-minute trend), BTC is far enough from the strike, the Yes ask is inside the learned band, and enough time remains. A spot-fair probability from realized volatility is shown on every check and can be used as an edge gate if the hourly learner promotes one.</li>
@@ -361,7 +361,7 @@
       <div><a href="https://github.com/nfm0984-png/btc-paper-bot">GitHub repo</a> · Bot runs every 5 minutes · Learns every hour · BTC price polls live every 20 seconds</div>
     </footer>
   </div>
-  <script src="app.20261203t050.js?v=20261204-v1mirror"></script>
-  <script src="account.20261203botonly.js?v=20261204-4only3c"></script>
+  <script src="app.20261203t050.js?v=20261205-6and12"></script>
+  <script src="account.20261203botonly.js?v=20261205-6and12"></script>
 </body>
 </html>

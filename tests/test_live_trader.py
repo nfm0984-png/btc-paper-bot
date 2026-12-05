@@ -81,8 +81,8 @@ class TestLive(Base):
         self.assertEqual(c["action"], "WOULD_BUY")
         self.assertEqual(c["order"]["side"], "bid")
         self.assertEqual(c["order"]["time_in_force"], "immediate_or_cancel")
-        self.assertGreaterEqual(c["total"], 4.0 - 1e-9)   # rounded up to at least the $4 stake
-        self.assertLess(c["total"], 4.0 + 1.0)            # at most one extra contract past the stake
+        self.assertGreaterEqual(c["total"], 6.0 - 1e-9)   # rounded up to at least the $6 stake
+        self.assertLess(c["total"], 6.0 + 1.0)            # at most one extra contract past the stake
 
     def test_ledger_is_encrypted(self):
         with self.fake():
@@ -111,8 +111,8 @@ class TestLive(Base):
         st, _ = L.load_state()
         self.assertEqual(st["checks"][-1]["action"], "SKIP")
         t = [x for x in st["trades"] if x.get("ticker") != "PRIOR"][0]
-        self.assertGreaterEqual(t["planned_total"], 4.0 - 1e-9)  # $4 only, rounded up to at least the stake
-        self.assertLess(t["planned_total"], 4.0 + 1.0)
+        self.assertGreaterEqual(t["planned_total"], 6.0 - 1e-9)  # $6 only, rounded up to at least the stake
+        self.assertLess(t["planned_total"], 6.0 + 1.0)
 
     def test_dry_run_never_sends_even_when_on(self):
         os.environ["LIVE_TRADING"] = "on"
@@ -124,13 +124,13 @@ class TestLive(Base):
     def test_daily_stop_and_bankroll(self):
         os.environ["LIVE_TRADING"] = "on"
         st = L.new_state()
-        st["trades"] = [{"ticker": "X%d" % i, "side": "yes", "status": "settled", "pnl": -5.0, "pt_day": "2026-12-03", "total": 5} for i in range(2)]
+        st["trades"] = [{"ticker": "X%d" % i, "side": "yes", "status": "settled", "pnl": -6.0, "pt_day": "2026-12-03", "total": 6} for i in range(2)]
         L.save_state(st)
         with self.fake():
             L.step(v2(), NOW)
         st, _ = L.load_state()
         self.assertEqual(self.sent, [])
-        self.assertIn("daily $10 loss stop", st["checks"][-1]["reason"])
+        self.assertIn("daily $12 loss stop", st["checks"][-1]["reason"])
         self.assertTrue(st["daily_stop"]["hit"])
 
     def test_worst_case_blocks_before_stop(self):
@@ -139,22 +139,24 @@ class TestLive(Base):
         st["trades"] = [{"ticker": "A", "side": "yes", "status": "settled", "pnl": -7.0, "pt_day": "2026-12-03", "total": 7}]
         L.save_state(st)
         with self.fake():
-            L.step(v2(stake=8.0), NOW)  # $4 ticket after -$7 would take today to -11
+            L.step(v2(stake=8.0), NOW)  # $6 ticket after -$7 would take today to -13
         self.assertEqual(self.sent, [])
 
-    def test_flat_day_allows_four_dollar_tickets(self):
-        """Dec 4, 2026 (Noel): every live bet is $4, so a flat day no longer blocks the old $15 tier."""
+    def test_flat_day_allows_six_dollar_tickets(self):
+        """Dec 5, 2026 (Noel): every live bet is $6; a flat day is still inside the $12 stop."""
         os.environ["LIVE_TRADING"] = "on"
-        with self.fake():
-            L.step(v2(ticker="KXBTC15M-26DEC031500-00", stake=8.0), NOW)
-        self.assertEqual(len(self.sent), 1)
-        st, _ = L.load_state()
-        t = [x for x in st["trades"]][0]
-        self.assertGreaterEqual(t["planned_total"], 4.0 - 1e-9)
-        self.assertLess(t["planned_total"], 4.0 + 1.0)
-        with self.fake():
-            L.step(v2(ticker="KXBTC15M-26DEC031515-00", stake=4.0), NOW)
-        self.assertEqual(len(self.sent), 2)
+        for ticker, stake in (("KXBTC15M-26DEC031500-00", 8.0), ("KXBTC15M-26DEC031515-00", 4.0)):
+            # Fresh ledger: two open ~$6 tickets in one day can trip the $12 worst-case stop,
+            # but a single $6 ticket from a flat day must still go out.
+            L.save_state(L.new_state())
+            self.sent.clear()
+            with self.fake():
+                L.step(v2(ticker=ticker, stake=stake), NOW)
+            self.assertEqual(len(self.sent), 1, self.sent)
+            st, _ = L.load_state()
+            t = st["trades"][0]
+            self.assertGreaterEqual(t["planned_total"], 6.0 - 1e-9)
+            self.assertLess(t["planned_total"], 6.0 + 1.0)
 
     def test_balance_too_low(self):
         os.environ["LIVE_TRADING"] = "on"
@@ -203,8 +205,8 @@ class TestLive(Base):
             for tier in (4.0, 15.0):
                 s = L.size(p, tier)
                 if s:
-                    self.assertGreaterEqual(s[1], 4.0 - 1e-9)
-                    self.assertLessEqual(s[1], 4.0 + 1.0)  # STAKE_MAX is $4; 15 is capped
+                    self.assertGreaterEqual(s[1], 6.0 - 1e-9)
+                    self.assertLessEqual(s[1], 6.0 + 1.0)  # STAKE_MAX is $6; 15 is capped
 
     def test_account_sync_and_account_stop(self):
         os.environ["LIVE_TRADING"] = "on"
@@ -214,7 +216,7 @@ class TestLive(Base):
             if path.startswith("/portfolio/settlements"):
                 return 200, {"settlements": [
                     {"ticker": "KXBTC15M-26DEC031400-00", "market_result": "no", "settled_time": "2026-12-03T19:15:05Z",
-                     "yes_count_fp": "20.00", "yes_total_cost_dollars": "11.00", "no_count_fp": "0", "no_total_cost_dollars": "0",
+                     "yes_count_fp": "20.00", "yes_total_cost_dollars": "12.00", "no_count_fp": "0", "no_total_cost_dollars": "0",
                      "revenue_dollars": "0", "fee_cost": "0.40"},
                     {"ticker": "KXNBA-X", "market_result": "yes", "settled_time": "2026-12-03T19:00:00Z", "revenue_dollars": "5"}], "cursor": ""}, None
             if path.startswith("/portfolio/fills"):
@@ -235,8 +237,8 @@ class TestLive(Base):
         # ... while the private working ledger keeps them.
         self.assertIn("settlements", st["account"])
         self.assertIn("fills", st["account"])
-        self.assertEqual(st["risk"]["account_pnl_today"], -11.40)
-        self.assertEqual(self.sent, [])                       # account lost $11.40 today -> stop
+        self.assertEqual(st["risk"]["account_pnl_today"], -12.40)
+        self.assertEqual(self.sent, [])                       # account lost $12.40 today -> stop
         self.assertTrue(st["daily_stop"]["hit"])
 
 
@@ -251,11 +253,11 @@ class TestFillsAndLedger(Base):
         self.assertEqual(o["time_in_force"], "immediate_or_cancel")
         n = int(o["count"])
         worst = round(n * 0.65 + L.taker_fee(n, 0.65), 2)
-        self.assertGreaterEqual(worst, 4.0 - 1e-9)                # rounded up to at least the $4 stake at the NEW limit
-        self.assertEqual(L.size_at_limit(0.65, 4.0)[0], n)
-        self.assertEqual(n, 6)                                    # 5 would cost under $4 at the limit -> under the stake
+        self.assertGreaterEqual(worst, 6.0 - 1e-9)                # rounded up to at least the $6 stake at the NEW limit
+        self.assertEqual(L.size_at_limit(0.65, 6.0)[0], n)
+        self.assertEqual(n, 9)                                    # 8 would cost under $6 at the limit -> under the stake
         # one fewer contract must still be under the stake
-        self.assertLess(round(5 * 0.65 + L.taker_fee(5, 0.65), 2), 4.0)
+        self.assertLess(round(8 * 0.65 + L.taker_fee(8, 0.65), 2), 6.0)
 
     def test_limit_cap_99c_and_big_tier(self):
         self.assertEqual(L.limit_price(0.95), 0.98)
@@ -263,14 +265,14 @@ class TestFillsAndLedger(Base):
         self.assertEqual(L.limit_price(0.99), 0.99)
         for px in (0.35, 0.5, 0.62, 0.75, 0.93):
             lp = L.limit_price(px)
-            for tier in (4.0, 15.0):  # 15 is capped at STAKE_MAX ($4)
+            for tier in (4.0, 15.0):  # both are capped at STAKE_MAX ($6)
                 s = L.size_at_limit(lp, tier)
                 if s:
-                    self.assertGreaterEqual(s[1], 4.0 - 1e-9)    # at least the $4 stake
-                    self.assertLess(s[1], 4.0 + 1.0)             # at most one extra contract past it
+                    self.assertGreaterEqual(s[1], 6.0 - 1e-9)    # at least the $6 stake
+                    self.assertLess(s[1], 6.0 + 1.0)             # at most one extra contract past it
                     if s[0] > 1:
                         prev = round((s[0] - 1) * lp + L.taker_fee(s[0] - 1, lp), 2)
-                        self.assertLess(prev, 4.0)
+                        self.assertLess(prev, 6.0)
 
     def test_no_side_limit(self):
         os.environ["LIVE_TRADING"] = "on"
@@ -287,8 +289,8 @@ class TestFillsAndLedger(Base):
         self.assertEqual(o["price"], "0.5200")                    # NO cost 48c -> YES leg 52c
         n = int(o["count"])
         tot = round(n * 0.48 + L.taker_fee(n, 0.48), 2)
-        self.assertGreaterEqual(tot, 4.0 - 1e-9)                  # $4 only, rounded up at the 48c NO limit
-        self.assertLess(round((n - 1) * 0.48 + L.taker_fee(n - 1, 0.48), 2), 4.0)
+        self.assertGreaterEqual(tot, 6.0 - 1e-9)                  # $6 only, rounded up at the 48c NO limit
+        self.assertLess(round((n - 1) * 0.48 + L.taker_fee(n - 1, 0.48), 2), 6.0)
 
     def test_unfilled_recorded_and_not_counted(self):
         os.environ["LIVE_TRADING"] = "on"
@@ -312,8 +314,8 @@ class TestFillsAndLedger(Base):
         self.assertEqual(t["status"], "sent")
         self.assertGreater(t["fill_count"], 0)
         self.assertEqual(st["checks"][-1]["action"], "BUY")
-        self.assertGreaterEqual(t["planned_total"], 4.0 - 1e-9)  # rounded up to at least the $4 stake
-        self.assertLess(t["planned_total"], 4.0 + 1.0)
+        self.assertGreaterEqual(t["planned_total"], 6.0 - 1e-9)  # rounded up to at least the $6 stake
+        self.assertLess(t["planned_total"], 6.0 + 1.0)
 
     def test_stripped_ledger_reload_does_not_break_sync(self):
         """Regression: a stripped ledger (no settlements/fills) used to raise KeyError in sync_account every tick."""
@@ -363,7 +365,7 @@ class TestFillsAndLedger(Base):
         self.assertNotIn("live_trader", src)
         self.assertNotIn("FILL_TOLERANCE", src)
         self.assertEqual(L.FILL_TOLERANCE, 0.03)
-        self.assertEqual((L.BANKROLL_START, L.STAKE_SMALL, L.STAKE_BIG, L.STAKE_MAX, L.DAILY_LOSS_STOP), (50.0, 4.0, 4.0, 4.0, 10.0))
+        self.assertEqual((L.BANKROLL_START, L.STAKE_SMALL, L.STAKE_BIG, L.STAKE_MAX, L.DAILY_LOSS_STOP), (50.0, 6.0, 6.0, 6.0, 12.0))
 
     def test_display_baseline_does_not_change_trading_cap(self):
         """Reset of the 'Since live start' baseline is display-only; the $50 cap and other limits stay put."""
@@ -374,9 +376,9 @@ class TestFillsAndLedger(Base):
         self.assertEqual(st["start_at_pt"], L.DISPLAY_START_AT_PT)
         self.assertEqual(st["totals"]["bankroll"], 50.0)          # trading cap equals the $50 display baseline at $0 bot P&L
         self.assertEqual(st["limits"]["bankroll_start"], 50.0)
-        self.assertEqual(st["limits"]["daily_loss_stop"], 10.0)
-        self.assertEqual(st["limits"]["stake_small"], 4.0)
-        self.assertEqual(st["limits"]["stake_big"], 4.0)
+        self.assertEqual(st["limits"]["daily_loss_stop"], 12.0)
+        self.assertEqual(st["limits"]["stake_small"], 6.0)
+        self.assertEqual(st["limits"]["stake_big"], 6.0)
         self.assertEqual(st["limits"]["fill_tolerance"], 0.03)
         pub = L._read_enc(L.LIVE_PATH)
         self.assertEqual(pub["start_balance"], L.DISPLAY_START_BALANCE)
