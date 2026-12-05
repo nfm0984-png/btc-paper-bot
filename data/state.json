@@ -2106,11 +2106,6 @@
   ],
   "equity_history": [
     {
-      "t": 1795776825,
-      "t_pt": "Nov 27, 2026, 2:53 AM PT",
-      "equity": 85.85
-    },
-    {
       "t": 1795778924,
       "t_pt": "Nov 27, 2026, 3:28 AM PT",
       "equity": 85.85
@@ -12104,11 +12099,16 @@
       "t": 1796471503,
       "t_pt": "Dec 5, 2026, 3:51 AM PT",
       "equity": 189.41
+    },
+    {
+      "t": 1796471803,
+      "t_pt": "Dec 5, 2026, 3:56 AM PT",
+      "equity": 189.41
     }
   ],
   "created_at": "2026-11-26T18:33:31Z",
-  "updated_at": "2026-12-05T11:51:43Z",
-  "updated_at_pt": "Dec 5, 2026, 3:51 AM PT",
+  "updated_at": "2026-12-05T11:56:43Z",
+  "updated_at_pt": "Dec 5, 2026, 3:56 AM PT",
   "session": {
     "starting_balance": 40.0,
     "stake": 5.0,
@@ -13983,6 +13983,30 @@
           "book_id": "v1",
           "book_label": "Version 1 (Live mirror, paper)",
           "open_count": 0
+        },
+        {
+          "t": "2026-12-05T11:56:43Z",
+          "t_pt": "Dec 5, 2026, 3:56 AM PT",
+          "ticker": "KXBTC15M-26DEC050700-00",
+          "close_time": "2026-12-05T12:00:00Z",
+          "close_time_pt": "Dec 5, 2026, 4:00 AM PT",
+          "window_label": "3:45 AM \u2013 4:00 AM PT",
+          "action": "WAIT",
+          "label": "WAIT \u2014 No Trade",
+          "reason": "No new Version 2 entry this tick, so the live mirror stands aside.",
+          "reason_full": "No new Version 2 entry this tick, so the live mirror stands aside.",
+          "btc_price": 43227.8,
+          "strike": 43769.18,
+          "yes_ask": 0.018,
+          "no_ask": 0.983,
+          "side": null,
+          "ask": null,
+          "contracts": null,
+          "entry_price": null,
+          "cash": 51.39,
+          "book_id": "v1",
+          "book_label": "Version 1 (Live mirror, paper)",
+          "open_count": 0
         }
       ],
       "equity": 51.39,
@@ -14008,8 +14032,8 @@
       "live_mirror_id": "v1-live-mirror-2026-12-04",
       "retired": false,
       "net_pnl": 1.39,
-      "updated_at": "2026-12-05T11:51:43Z",
-      "updated_at_pt": "Dec 5, 2026, 3:51 AM PT"
+      "updated_at": "2026-12-05T11:56:43Z",
+      "updated_at_pt": "Dec 5, 2026, 3:56 AM PT"
     },
     "v2": {
       "id": "v2",
@@ -15754,30 +15778,6 @@
         }
       ],
       "checks": [
-        {
-          "t": "2026-12-05T05:50:30Z",
-          "t_pt": "Dec 4, 2026, 9:50 PM PT",
-          "ticker": "KXBTC15M-26DEC050100-00",
-          "close_time": "2026-12-05T06:00:00Z",
-          "close_time_pt": "Dec 4, 2026, 10:00 PM PT",
-          "window_label": "9:45 PM \u2013 10:00 PM PT",
-          "action": "WAIT",
-          "label": "WAIT \u2014 Too close to strike",
-          "reason": "BTC $-13.21 vs the $44,473.47 strike. That\u2019s inside a $30 band, so settlement could still flip either way.",
-          "reason_full": "BTC $-13.21 vs the $44,473.47 strike. That\u2019s inside a $30 band, so settlement could still flip either way.",
-          "btc_price": 44460.26,
-          "strike": 44473.47,
-          "yes_ask": 0.41,
-          "no_ask": 0.6,
-          "side": null,
-          "ask": null,
-          "contracts": null,
-          "entry_price": null,
-          "cash": 196.94,
-          "book_id": "v2",
-          "book_label": "Version 2.2",
-          "open_count": 0
-        },
         {
           "t": "2026-12-05T05:55:30Z",
           "t_pt": "Dec 4, 2026, 9:55 PM PT",
@@ -17673,6 +17673,30 @@
           "book_id": "v2",
           "book_label": "Version 2.2",
           "open_count": 0
+        },
+        {
+          "t": "2026-12-05T11:56:43Z",
+          "t_pt": "Dec 5, 2026, 3:56 AM PT",
+          "ticker": "KXBTC15M-26DEC050700-00",
+          "close_time": "2026-12-05T12:00:00Z",
+          "close_time_pt": "Dec 5, 2026, 4:00 AM PT",
+          "window_label": "3:45 AM \u2013 4:00 AM PT",
+          "action": "WAIT",
+          "label": "WAIT \u2014 No Edge",
+          "reason": "18 strike, but No is already 98\u00a2 \u2014 too expensive (bot only buys 35\u00a2\u201365\u00a2).",
+          "reason_full": "18 strike, but No is already 98\u00a2 \u2014 too expensive (bot only buys 35\u00a2\u201365\u00a2).",
+          "btc_price": 43227.8,
+          "strike": 43769.18,
+          "yes_ask": 0.018,
+          "no_ask": 0.983,
+          "side": null,
+          "ask": null,
+          "contracts": null,
+          "entry_price": null,
+          "cash": 195.31,
+          "book_id": "v2",
+          "book_label": "Version 2.2",
+          "open_count": 0
         }
       ],
       "equity": 195.31,
@@ -17688,8 +17712,8 @@
       "created_at": "2026-11-29T11:35:26Z",
       "events": [],
       "net_pnl": 95.31,
-      "updated_at": "2026-12-05T11:51:43Z",
-      "updated_at_pt": "Dec 5, 2026, 3:51 AM PT"
+      "updated_at": "2026-12-05T11:56:43Z",
+      "updated_at_pt": "Dec 5, 2026, 3:56 AM PT"
     },
     "leader": "v2",
     "leader_label": "Version 2 ahead",
@@ -17708,16 +17732,16 @@
       },
       "v2": {
         "action": "WAIT",
-        "label": "WAIT \u2014 No Trade",
-        "reason": "Choppy / no clean edge: price is below the strike, but the 1-minute trend/momentum is not cleanly bearish (RSI 21 is oversold / stretched); Yes ask 11\u00a2.",
+        "label": "WAIT \u2014 No Edge",
+        "reason": "18 strike, but No is already 98\u00a2 \u2014 too expensive (bot only buys 35\u00a2\u201365\u00a2).",
         "side": null,
         "ask": null,
         "strength": null,
         "base_stake": null
       }
     },
-    "updated_at": "2026-12-05T11:51:43Z",
-    "updated_at_pt": "Dec 5, 2026, 3:51 AM PT"
+    "updated_at": "2026-12-05T11:56:43Z",
+    "updated_at_pt": "Dec 5, 2026, 3:56 AM PT"
   },
   "race_archive": [
     {
