@@ -293,10 +293,29 @@
       "yes_ask": 0.994,
       "no_ask": 0.007,
       "fill": null
+    },
+    {
+      "t": "2026-12-05T23:46:50Z",
+      "t_pt": "Dec 5, 2026, 3:46 PM PT",
+      "action": "BUY_YES",
+      "label": "BUY YES @ 73\u00a2",
+      "reason": "EMA 9 > 21 ($0 > $0); price above the 50-period EMA; MACD histogram is positive; RSI 68. DOGE +$0.00 vs the $0.04 strike, Yes ask 73\u00a2 \u2014 Buy Yes. Spot-fair edge -23\u00a2. Edge-weighted $4 ticket (spot-fair edge -23\u00a2; $4 under 8\u00a2, $8 at 8\u00a2+). Chart notes: RSI 68 in the heart of the bullish band.",
+      "ticker": "KXDOGE15M-26DEC051900-00",
+      "price": 0.04439,
+      "strike": 0.044196,
+      "yes_ask": 0.73,
+      "no_ask": 0.29,
+      "fill": "No fill: Kalshi YES ask 80\u00a2 above the 76\u00a2 limit (signal 73\u00a2 +3\u00a2)"
     }
   ],
   "windows": {},
-  "no_fills": [],
+  "no_fills": [
+    {
+      "t_pt": "Dec 5, 2026, 3:46 PM PT",
+      "ticker": "KXDOGE15M-26DEC051900-00",
+      "note": "No fill: Kalshi YES ask 80\u00a2 above the 76\u00a2 limit (signal 73\u00a2 +3\u00a2)"
+    }
+  ],
   "created_at": "2026-12-05T21:53:44Z",
   "created_at_pt": "Dec 5, 2026, 1:53 PM PT",
   "error": null,
@@ -314,47 +333,47 @@
     "net_pnl": 0.0
   },
   "market": {
-    "ticker": "KXDOGE15M-26DEC051845-45",
-    "event_ticker": "KXDOGE15M-26DEC051845",
+    "ticker": "KXDOGE15M-26DEC051900-00",
+    "event_ticker": "KXDOGE15M-26DEC051900",
     "title": "DOGE price up in next 15 mins?",
-    "subtitle": "Target Price: $0.0439139",
+    "subtitle": "Target Price: $0.0441965",
     "status": "active",
-    "strike": 0.043913,
-    "open_time": "2026-12-05T23:30:00Z",
-    "open_time_pt": "Dec 5, 2026, 3:30 PM PT",
-    "close_time": "2026-12-05T23:45:00Z",
-    "close_time_pt": "Dec 5, 2026, 3:45 PM PT",
-    "remaining_sec": 188,
-    "yes_bid": 0.993,
-    "yes_ask": 0.994,
-    "no_bid": 0.006,
-    "no_ask": 0.007,
-    "last": 0.993,
-    "volume": 41706.77,
+    "strike": 0.044196,
+    "open_time": "2026-12-05T23:45:00Z",
+    "open_time_pt": "Dec 5, 2026, 3:45 PM PT",
+    "close_time": "2026-12-06T00:00:00Z",
+    "close_time_pt": "Dec 5, 2026, 4:00 PM PT",
+    "remaining_sec": 790,
+    "yes_bid": 0.71,
+    "yes_ask": 0.73,
+    "no_bid": 0.27,
+    "no_ask": 0.29,
+    "last": 0.73,
+    "volume": 3401.57,
     "result": null,
     "expiration_value": null,
-    "kalshi_url": "https://kalshi.com/markets/kxdoge15m/kxdoge15m-26dec051845-45",
-    "rules": "If the simple average of the sixty seconds of CF Benchmarks' DOGEUSDRTI before 6:45 PM EST on Dec 5, 2026 is at least the simple average of the sixty seconds of CF Benchmarks' DOGEUSDRTI before 6:30 PM EST on December 5, 2026, then the market resolves to Yes.",
-    "window": "3:30 PM \u2013 3:45 PM PT"
+    "kalshi_url": "https://kalshi.com/markets/kxdoge15m/kxdoge15m-26dec051900-00",
+    "rules": "If the simple average of the sixty seconds of CF Benchmarks' DOGEUSDRTI before 7:00 PM EST on Dec 5, 2026 is at least the simple average of the sixty seconds of CF Benchmarks' DOGEUSDRTI before 6:45 PM EST on December 5, 2026, then the market resolves to Yes.",
+    "window": "3:45 PM \u2013 4:00 PM PT"
   },
   "activity": {
-    "avg_settled_volume": 111535.0,
-    "live_volume": 41706.77,
-    "open_interest": 16865.99,
-    "spread": 0.0,
+    "avg_settled_volume": 108456.0,
+    "live_volume": 3401.57,
+    "open_interest": 2719.93,
+    "spread": 0.02,
     "thin": false,
     "thin_reasons": []
   },
-  "price": 0.04414,
+  "price": 0.04439,
   "price_src": "coinbase",
   "candle_src": "coinbase",
-  "scale_vs_btc": 1.0302129674731378e-06,
+  "scale_vs_btc": 1.033875673597135e-06,
   "gates_scaled": {
-    "min_strike_gap": 3.090638902419414e-05,
-    "ema_flat": 8.241703739785102e-06,
-    "min_strike_gap_pct": 0.0700190054920574
+    "min_strike_gap": 3.101627020791405e-05,
+    "ema_flat": 8.27100538877708e-06,
+    "min_strike_gap_pct": 0.06987220141453943
   },
   "events": [],
-  "updated_at": "2026-12-05T23:41:52Z",
-  "updated_at_pt": "Dec 5, 2026, 3:41 PM PT"
+  "updated_at": "2026-12-05T23:46:50Z",
+  "updated_at_pt": "Dec 5, 2026, 3:46 PM PT"
 }
