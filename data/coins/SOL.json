@@ -30,8 +30,8 @@
     "signal_ask": 0.69,
     "window": "4:15 PM \u2013 4:30 PM PT",
     "open_time_pt": "Dec 5, 2026, 4:15 PM PT",
-    "mark": 4.32,
-    "pnl": 0.03,
+    "mark": 5.96,
+    "pnl": 1.67,
     "pnl_kind": "unrealized"
   },
   "trades": [
@@ -452,6 +452,19 @@
       "yes_ask": 0.73,
       "no_ask": 0.28,
       "fill": null
+    },
+    {
+      "t": "2026-12-06T00:26:52Z",
+      "t_pt": "Dec 5, 2026, 4:26 PM PT",
+      "action": "HOLD",
+      "label": "HOLD YES",
+      "reason": "Holding YES from 70\u00a2; live bid 99\u00a2. No exit trigger yet \u2014 still watching until settlement or a flip.",
+      "ticker": "KXSOL15M-26DEC051930-30",
+      "price": 57.09,
+      "strike": 56.8142,
+      "yes_ask": 0.994,
+      "no_ask": 0.007,
+      "fill": null
     }
   ],
   "windows": {
@@ -472,8 +485,8 @@
   "created_at": "2026-12-05T21:53:44Z",
   "created_at_pt": "Dec 5, 2026, 1:53 PM PT",
   "error": null,
-  "equity": 50.03,
-  "pnl": 0.03,
+  "equity": 51.67,
+  "pnl": 1.67,
   "stats": {
     "trade_count": 0,
     "wins": 0,
@@ -496,13 +509,13 @@
     "open_time_pt": "Dec 5, 2026, 4:15 PM PT",
     "close_time": "2026-12-06T00:30:00Z",
     "close_time_pt": "Dec 5, 2026, 4:30 PM PT",
-    "remaining_sec": 495,
-    "yes_bid": 0.72,
-    "yes_ask": 0.73,
-    "no_bid": 0.27,
-    "no_ask": 0.28,
-    "last": 0.74,
-    "volume": 33901.47,
+    "remaining_sec": 188,
+    "yes_bid": 0.993,
+    "yes_ask": 0.994,
+    "no_bid": 0.006,
+    "no_ask": 0.007,
+    "last": 0.993,
+    "volume": 101445.37,
     "result": null,
     "expiration_value": null,
     "kalshi_url": "https://kalshi.com/markets/kxsol15m/kxsol15m-26dec051930-30",
@@ -511,22 +524,22 @@
   },
   "activity": {
     "avg_settled_volume": 189307.0,
-    "live_volume": 33901.47,
-    "open_interest": 17637.72,
-    "spread": 0.01,
+    "live_volume": 101445.37,
+    "open_interest": 38506.77,
+    "spread": 0.0,
     "thin": false,
     "thin_reasons": []
   },
-  "price": 56.93,
+  "price": 57.09,
   "price_src": "coinbase",
   "candle_src": "coinbase",
-  "scale_vs_btc": 0.0013186399825632852,
+  "scale_vs_btc": 0.001321064487801153,
   "gates_scaled": {
-    "min_strike_gap": 0.03955919947689856,
-    "ema_flat": 0.010549119860506282,
-    "min_strike_gap_pct": 0.06948743979781935
+    "min_strike_gap": 0.03963193463403459,
+    "ema_flat": 0.010568515902409224,
+    "min_strike_gap_pct": 0.06942009920132175
   },
   "events": [],
-  "updated_at": "2026-12-06T00:21:45Z",
-  "updated_at_pt": "Dec 5, 2026, 4:21 PM PT"
+  "updated_at": "2026-12-06T00:26:52Z",
+  "updated_at_pt": "Dec 5, 2026, 4:26 PM PT"
 }
