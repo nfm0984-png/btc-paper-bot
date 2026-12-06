@@ -1,15 +1,50 @@
 {
   "paper_only": true,
   "starting_balance": 50.0,
-  "cash": 50.0,
+  "cash": 45.02,
   "stake": 5.0,
-  "open": [],
+  "open": [
+    {
+      "id": "2026-12-06T00:45:00Z-BNB-NEAR",
+      "status": "open",
+      "close_time": "2026-12-06T00:45:00Z",
+      "window": "4:30 PM \u2013 4:45 PM PT",
+      "legs": [
+        {
+          "coin": "BNB",
+          "ticker": "KXBNB15M-26DEC051945-45",
+          "side": "yes",
+          "entry_price": 0.58,
+          "entry_time_pt": "Dec 5, 2026, 4:32 PM PT",
+          "window": "4:30 PM \u2013 4:45 PM PT",
+          "kalshi_url": "https://kalshi.com/markets/kxbnb15m/kxbnb15m-26dec051945-45",
+          "strike": 427.76
+        },
+        {
+          "coin": "NEAR",
+          "ticker": "KXNEAR15M-26DEC051945-45",
+          "side": "yes",
+          "entry_price": 0.75,
+          "entry_time_pt": "Dec 5, 2026, 4:32 PM PT",
+          "window": "4:30 PM \u2013 4:45 PM PT",
+          "kalshi_url": "https://kalshi.com/markets/kxnear15m/kxnear15m-26dec051945-45",
+          "strike": 2.8213
+        }
+      ],
+      "price": 0.435,
+      "contracts": 11,
+      "fee": 0.19,
+      "total_in": 4.98,
+      "potential_payout": 11.0,
+      "opened_pt": "Dec 5, 2026, 4:32 PM PT"
+    }
+  ],
   "closed": [],
   "created_at_pt": "Dec 5, 2026, 1:53 PM PT",
   "wins": 0,
   "losses": 0,
   "pnl": 0.0,
   "equity": 50.0,
-  "updated_at_pt": "Dec 5, 2026, 4:28 PM PT",
+  "updated_at_pt": "Dec 5, 2026, 4:32 PM PT",
   "note": "Combos pair two coin bots' real Kalshi entries from the same 15-minute window. Price = the two legs' Kalshi entry prices multiplied; it pays $1 per contract only if both legs settle in our favor. These coins usually move together with Bitcoin, so the legs are correlated: a combo is closer to one bet made twice than two independent bets."
 }
